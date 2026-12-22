@@ -1,0 +1,24 @@
+:root{--ink:#111;--mute:#4b4f56;--paper:#eceef1;--card:#fff;--surf:#fff;--surf2:#dfe2e7;--soft:#f6f7f9;--line:#cfd3d9;--bd2:#7a808a;--sh:#0b6b43;--shbg:#d3ecdf;--onsh:#07331f;--ad:#9c5300;--db:#1a47c2;--r:18px}
+body{background:#eceef1;font-weight:400}
+.wrap{max-width:1180px}
+.hd{background:transparent}.hd .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px}.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}.hd nav{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600}.pill.dk{background:#111;color:#fff;border-color:#111}.pill.big{min-height:64px;padding:0 44px;font-size:22px}
+.btn{border-radius:99px;background:#111;border-color:#111;color:#fff}.btn.line{background:transparent;color:#111}
+.hero{padding:70px 0 60px}.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{margin:0;font-size:clamp(42px,6.8vw,96px);line-height:1.04;font-weight:300;letter-spacing:-.065em}.hero h1 strong{font-weight:800}
+.hero .sub{font-size:20px;max-width:26em;margin:26px 0 8px}.mute{color:var(--mute);margin:0}
+.hc{background:#111;color:#fff;border-radius:28px;padding:30px;display:grid;gap:6px;align-content:end;min-height:320px}.hc p{margin:0;color:#c3c7ce}.hc b{font:400 clamp(56px,7vw,92px)/1 Newsreader,serif;letter-spacing:-.02em}.hc b small{font:600 20px Pretendard;margin-left:8px;letter-spacing:0}.hc span{color:#d6d9de;margin-bottom:18px}.hc .pill.dk{background:#fff;color:#111}
+.stm{padding:90px 0}.stm p{margin:0;text-align:center;font-size:clamp(34px,5.6vw,78px);line-height:1.12;font-weight:300;letter-spacing:-.05em}
+.sec h2{font-size:clamp(30px,4.4vw,56px);font-weight:300;letter-spacing:-.05em;line-height:1.1;max-width:16em}.sec .lead{font-size:18px}
+.sec.alt{background:#e3e6ea;border:0}
+.card{border:0;border-radius:var(--r)}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.st li{background:#fff;border-radius:24px;padding:28px;min-height:200px}.st b{display:block;font-size:34px;font-weight:300;letter-spacing:-.04em;margin-bottom:10px}.st p{margin:0;color:var(--mute)}
+.bn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}.bn li{padding:20px 0;border-top:1px solid #111}.bn b{font-size:19px}.bn p{margin:4px 0 0;color:var(--mute)}
+.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}.wk li:nth-child(even){margin-top:48px}.wk a{display:block;text-decoration:none}.wk img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:22px;background:#fff}.wk b{display:block;font-size:22px;margin-top:10px}.wk span{color:var(--mute)}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.pc{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column}.pc.hot{background:#111;color:#fff}.pc.hot .ul li,.pc.hot .pd{color:#d6d9de}.pc.hot .pill.dk{background:#fff;color:#111}
+.pn{margin:0;font-weight:700;letter-spacing:.06em}.pp{margin:14px 0 0;font:400 clamp(64px,8vw,104px)/1 Newsreader,serif;letter-spacing:-.04em}.pp small{font:600 22px Pretendard;margin-left:6px;letter-spacing:0}.pd{margin:6px 0 16px;color:var(--mute)}.pc .ul{flex:1;margin-bottom:22px}
+.fq details{border-top:1px solid #111;padding:6px 0}.fq summary{cursor:pointer;font-size:20px;font-weight:600;min-height:56px;display:flex;align-items:center}.fq p{margin:0 0 16px;color:var(--mute);font-size:17px}.fq{max-width:860px}
+.fin{padding:100px 0;text-align:center}.fin p{margin:0 0 28px;font-size:clamp(40px,7vw,96px);font-weight:300;letter-spacing:-.06em;line-height:1}
+.q6 div{border-top:1px solid #111}
+.chip{border-color:#111}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hc{min-height:0}.st,.bn,.pl{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.wk li:nth-child(even){margin-top:0}.hd nav .pill:not(.dk){display:none}}
