@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시안 02 매출 계산기</title><meta name="description" content="광고 화면, 주문 표, 매출 대시보드까지 눌러 보는 시안으로 만들어 드립니다. 가격·기간·수정 횟수는 시작 전에 정합니다."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2312161c%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27 fill=%27%23f5a524%27/%3E%3C/svg%3E"><link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../base.css"></head><body class="hx-b"><a class="skip" href="#main">본문 바로가기</a><header class="hd"><div class="wrap"><a class="logo" href="../index.html" aria-label="ONPAGE 처음으로">ONPAGE<b>.</b></a><a class="btn sm" href="../index.html#ask">상담 신청</a></div></header><main id="main"><section class="hero" id="top"><div class="wrap"><h1>이 홈페이지가 월 얼마를 더 벌게 하는지 계산해 드립니다</h1><p class="sub">사장님 가게 숫자로 예시 계산을 해 보고, 제작비를 몇 개월에 회수하는지 확인하세요.</p><div class="acts"><a class="btn" href="#calc">바로 써 보기</a></div></div></section><section class="sec alt p-calc" id="calc"><div class="wrap">
+<h2>홈페이지가 월 얼마를 더 벌게 하는지 먼저 계산해 보세요</h2>
+<p class="lead">사장님 가게 숫자로 바꿔 보세요. 예시 계산이며 결과를 보장하지 않습니다. 매출과 이익은 따로 보여 드립니다.</p>
+<div class="cc-grid">
+<form class="card cc-in" onsubmit="return false">
+<div class="fld"><label for="cc-k">업종</label><select id="cc-k"><option value="bread">빵집</option><option value="cafe">카페</option><option value="pilates">필라테스</option><option value="tax">세무회계</option></select></div>
+<div class="fld"><label for="cc-v">월 홈페이지 방문 수 (예시)</label><input id="cc-v" type="number" inputmode="numeric" min="0" step="100"></div>
+<div class="fld"><label for="cc-p">주문·신청 객단가 (원)</label><input id="cc-p" type="number" inputmode="numeric" min="0" step="1000"></div>
+<div class="fld"><label for="cc-m">남는 비율 (이익률 %)</label><input id="cc-m" type="number" inputmode="numeric" min="1" max="100"></div>
+<div class="fld"><label for="cc-u">첫 화면 개선으로 늘어나는 전환율 (%p)</label><select id="cc-u"><option value="0.5">0.5%p</option><option value="1" selected>1%p</option><option value="2">2%p</option></select></div>
+<div class="fld"><label for="cc-c">제작비 (원)</label><input id="cc-c" type="number" inputmode="numeric" min="0" step="10000" value="490000"></div>
+</form>
+<div class="card cc-out" aria-live="polite">
+<p>추가 주문·신청</p><b id="cc-o1">-</b>
+<p>월 추가 매출</p><b id="cc-o2">-</b>
+<p>월 추가 이익</p><b id="cc-o3" class="g">-</b>
+<p>제작비 회수</p><b id="cc-o4">-</b>
+<small id="cc-f"></small>
+</div></div>
+<style>
+.cc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.cc-in,.cc-out{padding:22px}
+.cc-out p{margin:14px 0 0;color:var(--mute);font-size:14px}.cc-out p:first-child{margin-top:0}.cc-out b{display:block;font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums}.cc-out b.g{color:var(--sh)}
+.cc-out small{display:block;margin-top:18px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:760px){.cc-grid{grid-template-columns:1fr}}
+</style>
+<script>(function(){
+var D={bread:[1200,14000,55],cafe:[2000,9000,65],pilates:[600,120000,70],tax:[300,150000,75]},g=function(i){return document.getElementById(i)};
+function set(){var d=D[g("cc-k").value];g("cc-v").value=d[0];g("cc-p").value=d[1];g("cc-m").value=d[2];calc()}
+function W(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function calc(){var v=+g("cc-v").value||0,p=+g("cc-p").value||0,m=Math.min(100,+g("cc-m").value||0),u=+g("cc-u").value,c=+g("cc-c").value||0;
+ var o=v*u/100,s=o*p,pr=s*m/100;
+ g("cc-o1").textContent="월 "+o.toFixed(1)+"건";g("cc-o2").textContent=W(s);g("cc-o3").textContent=W(pr);
+ g("cc-o4").textContent=pr>0?(c/pr<=1?"1개월 이내":(c/pr).toFixed(1)+"개월"):"계산 불가";
+ g("cc-f").textContent="계산식: 방문 "+v.toLocaleString("ko-KR")+" × "+u+"%p × 객단가 "+W(p)+" × 이익률 "+m+"%. 방문 수와 객단가는 예시값이며 실제 가게 숫자로 바꿔야 정확합니다."}
+g("cc-k").onchange=set;["cc-v","cc-p","cc-m","cc-c"].forEach(function(i){g(i).oninput=calc});g("cc-u").onchange=calc;set();
+})();</script>
+</div></section>
+</main><footer class="ft"><div class="wrap">ONPAGE.는 자리 표시용 이름입니다. 화면의 숫자와 후기는 모두 예시이며 매출 증가를 보장하지 않습니다.</div></footer></body></html>

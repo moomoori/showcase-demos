@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시안 05 첫 화면 비교</title><meta name="description" content="광고 화면, 주문 표, 매출 대시보드까지 눌러 보는 시안으로 만들어 드립니다. 가격·기간·수정 횟수는 시작 전에 정합니다."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2312161c%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%275%27 fill=%27%23f5a524%27/%3E%3C/svg%3E"><link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../base.css"></head><body class="hx-e"><a class="skip" href="#main">본문 바로가기</a><header class="hd"><div class="wrap"><a class="logo" href="../index.html" aria-label="ONPAGE 처음으로">ONPAGE<b>.</b></a><a class="btn sm" href="../index.html#ask">상담 신청</a></div></header><main id="main"><section class="hero" id="top"><div class="wrap"><h1>손님이 첫 화면에서 처음 하는 일을 바꿉니다</h1><p class="sub">정보를 읽게 하는 화면과 바로 주문하게 하는 화면을 나란히 보세요.</p><div class="acts"><a class="btn" href="#ba">바로 써 보기</a></div></div></section><section class="sec p-ba" id="ba"><div class="wrap">
+<h2>손님이 첫 화면에서 처음 하는 일이 달라집니다</h2>
+<p class="lead">같은 가게, 같은 빵집이라도 첫 화면 순서가 다르면 손님이 하는 행동이 다릅니다. 구성도 예시입니다.</p>
+<div class="ba-sw" role="group" aria-label="첫 화면 비교"><button class="chip" id="ba-a" aria-pressed="true">흔한 첫 화면</button><button class="chip" id="ba-b" aria-pressed="false">제품이 먼저인 첫 화면</button></div>
+<div class="ba-grid">
+<div class="ba-wire card" id="ba-w" aria-hidden="true"></div>
+<div class="card ba-txt"><p class="ba-k" id="ba-k"></p><ol id="ba-o"></ol><p class="ba-r" id="ba-r"></p></div>
+</div>
+<style>
+.ba-sw{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ba-wire{padding:14px;display:grid;gap:8px;min-height:340px;align-content:start}.ba-wire div{border:1.5px solid #8a949f;border-radius:4px;background:#eef1f4;padding:8px 10px;font-size:13px;color:var(--mute)}
+.ba-wire .big{min-height:130px;background:var(--adbg);border-color:var(--ad);color:#5a3000;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ba-wire .cta{background:var(--ad);color:#fff;border-color:var(--ad);text-align:center;font-weight:700;padding:12px}
+.ba-wire .sm{min-height:56px}
+.ba-txt{padding:22px}.ba-k{font-weight:800;font-size:20px;margin:0 0 8px}.ba-txt ol{margin:0 0 12px;padding-left:22px}.ba-txt li{margin:4px 0}.ba-r{margin:0;padding:12px;background:#f2f4f6;border-radius:var(--r);font-weight:600}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}.ba-wire{min-height:0}}
+</style>
+<script>(function(){
+var V={a:{k:"정보를 먼저 읽게 하는 첫 화면",w:'<div>로고 · 메뉴 6개</div><div class="sm">인사말 · 가게 소개 글</div><div class="sm">위치 · 영업시간 · 전화번호</div><div>지도</div><div class="sm">대표 상품 (작게)</div>',o:["손님은 인사말을 읽는다","전화번호를 찾는다","전화로 주문·남은 수량을 묻는다"],r:"주문까지 거치는 단계가 많고, 사장님은 전화를 받아야 합니다."},
+b:{k:"제품이 먼저 보이는 첫 화면",w:'<div>로고 · 전화 버튼</div><div class="big">오늘 구운 빵 사진<br>남은 수량 12개</div><div class="cta">미리 주문하기</div><div class="sm">위치 · 영업시간은 아래로</div>',o:["손님은 제품 사진을 본다","남은 수량을 확인한다","바로 주문 버튼을 누른다"],r:"주문이 표로 쌓이고, 남은 수량 문의 전화가 줄어듭니다."}};
+var a=document.getElementById("ba-a"),b=document.getElementById("ba-b");
+function s(x){var v=V[x];document.getElementById("ba-w").innerHTML=v.w;document.getElementById("ba-k").textContent=v.k;document.getElementById("ba-o").innerHTML=v.o.map(function(t){return "<li>"+t+"</li>"}).join("");document.getElementById("ba-r").textContent=v.r;a.setAttribute("aria-pressed",x=="a");b.setAttribute("aria-pressed",x=="b")}
+a.onclick=function(){s("a")};b.onclick=function(){s("b")};s("a");
+})();</script>
+</div></section>
+</main><footer class="ft"><div class="wrap">ONPAGE.는 자리 표시용 이름입니다. 화면의 숫자와 후기는 모두 예시이며 매출 증가를 보장하지 않습니다.</div></footer></body></html>
