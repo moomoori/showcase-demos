@@ -64,7 +64,110 @@ function frame(t){const k=reduce?.5:(Math.sin(t/1100)+1)/2,x=k*140;car.setAttrib
 const x0=550+x,x1=868,n=14;let p=`M${x0} 128`;for(let i=0;i<n;i++){p+=` L${x0+(x1-x0)*(i+.5)/n} ${i%2?120:136}`}p+=` L${x1} 128`;sp.setAttribute('d',p);
 if(!reduce)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);rows();
-</script><!--xq--><style>
+</script><!--sec--><style>
+/* 옆으로 넘기기: 비슷한 카드 묶음만 */
+[data-sw]{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--cw);gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px)*-1);padding:2px var(--bleed,0px) 6px;scroll-padding-inline:var(--bleed,0px)}
+[data-sw]::-webkit-scrollbar{display:none}
+[data-sw]>*{scroll-snap-align:start;min-width:0}
+.sw-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sw-cnt{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7}
+.sw-cnt b{opacity:1}
+.sw-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.75;display:grid;place-items:center;transition:opacity .2s}
+.sw-nav button:hover{opacity:1}
+.sw-nav button:disabled{opacity:.2;cursor:default}
+.sw-nav svg{width:16px;height:16px}
+.sw-nav.solo{display:none}
+</style><script>
+// 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
+function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
+  const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
+    nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
+    nav.querySelector('.sw-p').disabled=sw.scrollLeft<4;nav.querySelector('.sw-n').disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  if(!sw._sw){sw._sw=1;nav.querySelector('.sw-p').onclick=()=>sw.scrollBy({left:-step(),behavior:'smooth'});nav.querySelector('.sw-n').onclick=()=>sw.scrollBy({left:step(),behavior:'smooth'});
+    sw.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd)}
+  if(!sw._mo){sw._mo=new MutationObserver(ms=>{if(ms.some(m=>m.target===sw||m.attributeName==='hidden')){sw.scrollLeft=0;requestAnimationFrame(upd)}});sw._mo.observe(sw,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+  sw._upd=upd;upd()})}
+swipeInit();
+</script><style>
+.px{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:#1d2623}
+.px section{padding:clamp(40px,6vw,76px) 0;border-top:2px solid #1d2623}
+.px h2{font:900 clamp(26px,3.4vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 8px}
+.px .lead{color:#46524d;max-width:38em;margin:0 0 24px}
+.px .fd{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:start}
+.px .gl{display:grid;gap:0;border:2px solid #1d2623}
+.px .gl button{display:block;text-align:left;border:0;border-bottom:2px solid #1d2623;background:none;padding:18px 20px;font:700 18px Pretendard;color:#1d2623;cursor:pointer}
+.px .gl button:last-child{border-bottom:0}
+.px .gl button small{display:block;font:500 14px Pretendard;color:#46524d;margin-top:2px}
+.px .gl button[aria-pressed=true]{background:#1d2623;color:#fff}.px .gl button[aria-pressed=true] small{color:#dfe4e1}
+.px .rec{border:2px solid #1d2623;padding:24px;min-height:100%}
+.px .rec .n{font:300 clamp(40px,5vw,60px)/1 Jost;letter-spacing:.01em}
+.px .rec h3{font:900 24px Pretendard;margin:8px 0 6px}
+.px .rec ul{list-style:none;margin:14px 0 0;padding:0}.px .rec li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #1d262355;font-size:15px}
+.px .rec li b{font-weight:700}
+.px .tr{background:#fff;border:2px solid #1d2623;padding:0;display:flex;flex-direction:column}
+.px .tr .ph{height:150px;background:#c9a173;display:grid;place-items:center;border-bottom:2px solid #1d2623}
+.px .tr .ph svg{width:62%;height:auto}
+.px .tr div.b{padding:18px 20px 22px}.px .tr h3{font:900 20px Pretendard;margin:0 0 2px}.px .tr small{color:#46524d;font-size:13px}.px .tr p{margin:10px 0 0;font-size:15px;color:#1d2623}
+.px [data-sw]{--cw:calc((100% - 32px)/3);--gap:16px}
+.px .fl{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #1d2623}
+.px .fl div{padding:22px;border-right:2px solid #1d2623}.px .fl div:last-child{border-right:0}
+.px .fl b{font:300 40px/1 Jost;display:block;margin-bottom:8px}.px .fl h3{font:800 18px Pretendard;margin:0 0 6px}.px .fl p{margin:0;font-size:15px;color:#46524d}
+.px .rv{border-top:4px solid #b4532e;padding-top:16px}.px .rv q{display:block;font:800 21px/1.4 Pretendard;letter-spacing:-.02em;quotes:none}.px .rv span{display:block;margin-top:10px;font-size:13px;color:#46524d}
+.px .fm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:760px}
+.px .fm label{display:block;font:700 13px Pretendard;color:#46524d;margin-bottom:6px}
+.px .fm input,.px .fm select{width:100%;border:0;border-bottom:2px solid #1d2623;background:transparent;padding:10px 2px;font:600 17px Pretendard;color:#1d2623;border-radius:0}
+.px .fm .w2{grid-column:1/-1}
+.px .fm button{grid-column:1/-1;justify-self:start;border:0;background:#b4532e;color:#fff;padding:15px 30px;font:800 16px Pretendard;cursor:pointer}
+.px .fm .ok{grid-column:1/-1;display:none;font-weight:700}
+@media(max-width:860px){.px .fd{grid-template-columns:1fr}.px .fl{grid-template-columns:1fr 1fr}.px .fl div:nth-child(2){border-right:0}.px .fl div:nth-child(-n+2){border-bottom:2px solid #1d2623}.px [data-sw],.px #pxrv{--cw:78%;--bleed:18px}.px .fm{grid-template-columns:1fr}}
+</style>
+<div class="px">
+<section id="px-find"><h2>나에게 맞는 수업은 어떤 걸까요</h2><p class="lead">몸 상태에 가까운 쪽을 눌러 보세요. 추천 수업과 첫 주 시간이 바로 나와요. 모두 예시입니다.</p>
+<div class="fd"><div class="gl" id="pxg"></div><div class="rec" id="pxr" aria-live="polite"></div></div></section>
+
+<section id="px-team"><h2>수업을 맡는 강사</h2><p class="lead">강사 이름과 경력은 시안용 예시이며 실제 정보로 교체됩니다.</p>
+<div data-sw id="pxtm">
+<article class="tr"><div class="ph"><svg viewBox="0 0 120 80" fill="none" stroke="#1d2623" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="20" r="10" fill="#e9ecea"/><path d="M60 30V54M60 38L38 48M60 38L84 30M60 54L44 72M60 54L78 72"/></svg></div><div class="b"><h3>한 강사 (예시)</h3><small>리포머 입문 · 자세 교정</small><p>처음 오시는 분의 자세를 가장 오래 봐 드려요. 입문반 전담이에요.</p></div></article>
+<article class="tr"><div class="ph"><svg viewBox="0 0 120 80" fill="none" stroke="#1d2623" stroke-width="3" stroke-linecap="round"><circle cx="44" cy="22" r="10" fill="#e9ecea"/><path d="M44 32V50L70 50M44 40L22 50M70 50L96 38M44 50L40 72"/></svg></div><div class="b"><h3>오 강사 (예시)</h3><small>리포머 그룹 · 체력</small><p>호흡과 속도를 맞춰 땀이 나는 그룹 수업을 이끌어요.</p></div></article>
+<article class="tr"><div class="ph"><svg viewBox="0 0 120 80" fill="none" stroke="#1d2623" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="48" r="10" fill="#e9ecea"/><path d="M40 52H92M92 52L104 36M62 52L58 70M80 52L84 70M40 44L56 30"/></svg></div><div class="b"><h3>윤 강사 (예시)</h3><small>리포머 심화 · 회복</small><p>통증 이력이 있는 분은 동작 범위부터 같이 정해요.</p></div></article>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="px-first"><h2>첫 수업은 이렇게 진행돼요</h2><p class="lead">체험 수업 50분의 흐름이에요.</p>
+<div class="fl"><div><b>0분</b><h3>도착</h3><p>양말과 편한 옷이면 충분해요. 기구와 락커를 안내해 드려요.</p></div><div><b>10분</b><h3>자세 체크</h3><p>서 있는 자세와 불편한 곳을 강사가 먼저 확인해요.</p></div><div><b>20분</b><h3>리포머 수업</h3><p>캐리지 움직임과 호흡을 익히며 기초 동작을 해요.</p></div><div><b>50분</b><h3>상담</h3><p>맞는 수강권을 권해 드려요. 그 자리에서 정하지 않아도 돼요.</p></div></div></section>
+
+<section id="px-rev"><h2>다녀간 분들 이야기</h2><p class="lead">아래 후기는 시안용 예시 문장이며 실제 후기가 아닙니다.</p>
+<div data-sw id="pxrv">
+<div class="rv"><q>자리가 몇 개 남았는지 보이니까 퇴근길에 바로 잡아요.</q><span>김* 님 · 월 8회 (예시)</span></div>
+<div class="rv"><q>입문 수업은 강사가 계속 옆에서 봐 줘서 처음인데도 안 불안했어요.</q><span>이* 님 · 체험 후 등록 (예시)</span></div>
+<div class="rv"><q>시간표를 전화로 안 물어봐도 돼서 편해요.</q><span>박* 님 · 월 12회 (예시)</span></div>
+<div class="rv"><q>취소가 3시간 전까지라 일정이 바뀌어도 부담이 없어요.</q><span>최* 님 · 월 8회 (예시)</span></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="px-trial"><h2>체험 수업 신청</h2><p class="lead">연락받을 방법과 원하는 시간대만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="pxf"><div><label for="px1">이름</label><input id="px1" required placeholder="예: 김서연"></div>
+<div><label for="px2">희망 시간대</label><select id="px2"><option>평일 오전</option><option>평일 저녁</option><option>토요일</option></select></div>
+<div class="w2"><label for="px3">연락받을 방법</label><input id="px3" required placeholder="이메일 또는 전화번호"></div>
+<div class="w2"><label for="px4">불편한 곳이 있나요 (선택)</label><input id="px4" placeholder="예: 허리, 어깨"></div>
+<button type="submit">체험 수업 신청</button><div class="ok" id="pxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+</div>
+<script>
+(function(){
+var G=[["허리·자세가 불편해요","앉아서 일하는 시간이 길어요",{n:"입문",t:"리포머 입문",c:"5명 이하",w:"주 2회",l:[["화 07:00","자세 체크 포함"],["목 19:00","호흡과 코어"]]}],
+["체력을 키우고 싶어요","땀이 나는 수업이 좋아요",{n:"그룹",t:"리포머 그룹",c:"5명 이하",w:"주 3회",l:[["월 09:30","전신 순환"],["수 19:00","하체·코어"],["토 10:00","전신 마무리"]]}],
+["통증 뒤 회복 중이에요","범위를 천천히 늘리고 싶어요",{n:"회복",t:"리포머 심화 · 회복",c:"소그룹",w:"주 2회",l:[["화 20:30","동작 범위 확인"],["금 12:10","매트로 이어 하기"]]}]],sel=0;
+var g=document.getElementById('pxg'),r=document.getElementById('pxr');
+function draw(){g.innerHTML=G.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==sel)+'">'+x[0]+'<small>'+x[1]+'</small></button>'}).join('');
+var d=G[sel][2];r.innerHTML='<div class="n">'+d.n+'</div><h3>'+d.t+'</h3><div style="color:#46524d;font-size:15px">'+d.c+' · '+d.w+' 권장 (예시)</div><ul>'+d.l.map(function(l){return '<li><b>'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'}
+g.onclick=function(e){var b=e.target.closest('button');if(b){sel=+b.dataset.i;draw()}};draw();
+document.getElementById('pxf').onsubmit=function(e){e.preventDefault();document.getElementById('pxok').style.display='block'};
+})();
+</script>
+<!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#1d2623}
 .xq .k{font:600 12px/1 Jost;letter-spacing:.14em;color:#46524d;margin-bottom:14px}
 .xq h2{font:800 clamp(26px,3.2vw,38px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#1d2623}
@@ -73,7 +176,7 @@ requestAnimationFrame(frame);rows();
 .xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #c3cbc7}
 .xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
 .xq .r p{margin:0;color:#46524d;font-size:16px;line-height:1.7;max-width:40em}
-.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #b4532e;font-size:16px;line-height:1.7;color:#1d2623}
+.xq .no{margin:26px 0 0;padding-top:14px;border-top:4px solid #b4532e;font-size:16px;line-height:1.7;color:#1d2623}
 .xq .no b{font-weight:800}
 .xq .ex{margin-top:18px;font-size:13px;color:#46524d}
 .xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#1d2623;color:#fff;border:none;border-radius:999px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -91,6 +194,6 @@ body{padding-bottom:84px}
 function st(){try{var o=q('#ok');return {l:o.disabled?'시간을 고르면 바로 신청돼요':o.textContent,s:'소그룹 5명 이하 · 예시 시간표',b:o.disabled?'시간 고르기':'예약 신청'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
-var hide=[".bar"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+var hide=[".bar","#pxf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){var o=q('#ok');if(o.disabled){q('#rows').scrollIntoView({block:'center',behavior:'smooth'})}else{o.click();q('#res').scrollIntoView({block:'center',behavior:'smooth'})}};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>

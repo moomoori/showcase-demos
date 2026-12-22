@@ -63,7 +63,116 @@ $('mw').oninput=e=>{mw=+e.target.value;$('mx').textContent=mw.toFixed(1);shop()}
 $('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;bag.includes(i)?bag=bag.filter(x=>x!=i):bag.push(i);shop()};
 $('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;bag=bag.filter(x=>x!=+b.dataset.r);shop()};
 $('go').onclick=()=>{$('done').style.display='block';$('done').textContent=bag.length?'주문이 접수된 것처럼 보여 드리는 시안 화면이에요.':'먼저 장비를 담아 주세요.'};shop();
-</script><!--xq--><style>
+</script><!--sec--><style>
+/* 옆으로 넘기기: 비슷한 카드 묶음만 */
+[data-sw]{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--cw);gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px)*-1);padding:2px var(--bleed,0px) 6px;scroll-padding-inline:var(--bleed,0px)}
+[data-sw]::-webkit-scrollbar{display:none}
+[data-sw]>*{scroll-snap-align:start;min-width:0}
+.sw-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sw-cnt{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7}
+.sw-cnt b{opacity:1}
+.sw-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.75;display:grid;place-items:center;transition:opacity .2s}
+.sw-nav button:hover{opacity:1}
+.sw-nav button:disabled{opacity:.2;cursor:default}
+.sw-nav svg{width:16px;height:16px}
+.sw-nav.solo{display:none}
+</style><script>
+// 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
+function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
+  const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
+    nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
+    nav.querySelector('.sw-p').disabled=sw.scrollLeft<4;nav.querySelector('.sw-n').disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  if(!sw._sw){sw._sw=1;nav.querySelector('.sw-p').onclick=()=>sw.scrollBy({left:-step(),behavior:'smooth'});nav.querySelector('.sw-n').onclick=()=>sw.scrollBy({left:step(),behavior:'smooth'});
+    sw.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd)}
+  if(!sw._mo){sw._mo=new MutationObserver(ms=>{if(ms.some(m=>m.target===sw||m.attributeName==='hidden')){sw.scrollLeft=0;requestAnimationFrame(upd)}});sw._mo.observe(sw,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+  sw._upd=upd;upd()})}
+swipeInit();
+</script><style>
+.mx{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:#e8efe6}
+.mx section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid #34493a}
+.mx h2{font:900 clamp(26px,3.4vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 8px}
+.mx .lead{color:#a3b5a6;max-width:38em;margin:0 0 24px}
+.mx [data-sw]{--cw:calc((100% - 32px)/3);--gap:16px}
+.mx .set{background:#1f2f23;border:1px solid #34493a;padding:22px;display:flex;flex-direction:column;gap:12px}
+.mx .set h3{font:900 21px Pretendard;margin:0}.mx .set small{color:#a3b5a6;font-size:13px}
+.mx .set .kg{font:400 44px/1 Anton;color:#ff7a1a}.mx .set .kg i{font:600 14px Pretendard;color:#a3b5a6;font-style:normal;margin-left:4px}
+.mx .set .br{height:8px;background:#101a12}.mx .set .br span{display:block;height:100%;background:#ff7a1a}
+.mx .set ul{list-style:none;margin:0;padding:0}.mx .set li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #34493a;font-size:14px}
+.mx .set .pr{display:flex;justify-content:space-between;border-top:2px solid #e8efe6;padding-top:10px;font-weight:800}
+.mx .ng{display:flex;gap:8px;margin-bottom:20px}
+.mx .ng button{border:1px solid #34493a;background:#1f2f23;color:#e8efe6;padding:10px 20px;font:700 15px Pretendard;cursor:pointer}
+.mx .ng button[aria-pressed=true]{background:#ff7a1a;border-color:#ff7a1a;color:#161616}
+.mx .st{height:44px;display:flex;background:#101a12;border:1px solid #34493a}
+.mx .st span{display:block;height:100%;transition:width .3s}
+.mx .lg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:#a3b5a6}.mx .lg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.mx .tot{margin-top:14px;font:400 38px Anton}.mx .tot small{font:600 14px Pretendard;color:#a3b5a6;margin-left:8px}
+.mx .cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.mx .cmp label{display:block;font-weight:700;margin-bottom:8px}
+.mx .cmp input[type=range]{width:100%;accent-color:#ff7a1a}
+.mx .bars div{margin-top:14px}.mx .bars b{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.mx .bars .t{height:26px;background:#101a12;border:1px solid #34493a}.mx .bars .t span{display:block;height:100%;transition:width .3s}
+.mx .verdict{margin-top:20px;border-top:2px solid #ff7a1a;padding-top:12px;font-weight:700}
+.mx .rv{background:#1f2f23;border-top:3px solid #ff7a1a;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.mx .rv q{display:block;font:800 19px/1.45 Pretendard;letter-spacing:-.02em;quotes:none}.mx .rv span{font-size:13px;color:#a3b5a6}
+.mx .fm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:760px}
+.mx .fm label{display:block;font:700 13px Pretendard;color:#a3b5a6;margin-bottom:6px}
+.mx .fm input,.mx .fm select{width:100%;border:0;border-bottom:2px solid #e8efe6;background:transparent;padding:10px 2px;font:600 17px Pretendard;color:#e8efe6;border-radius:0}
+.mx .fm select option{color:#161616}
+.mx .fm .w2{grid-column:1/-1}
+.mx .fm button{grid-column:1/-1;justify-self:start;border:0;background:#ff7a1a;color:#161616;padding:15px 30px;font:900 16px Pretendard;cursor:pointer}
+.mx .fm .ok{grid-column:1/-1;display:none;font-weight:700;color:#9be2b0}
+@media(max-width:860px){.mx [data-sw],.mx #mxrv{--cw:78%;--bleed:18px}.mx .cmp{grid-template-columns:1fr}.mx .fm{grid-template-columns:1fr}}
+</style>
+<div class="mx">
+<section id="mx-set"><h2>처음이면 이 세트부터</h2><p class="lead">자주 찾는 패킹 세트예요. 무게와 가격은 모두 예시이고, 8kg 한도 기준으로 짰어요.</p>
+<div data-sw id="mxs">
+<article class="set"><div><h3>1박 솔로 세트</h3><small>혼자 · 1박 · 3계절</small></div><div class="kg">5.1<i>kg</i></div><div class="br"><span style="width:64%"></span></div><ul><li><span>1인 텐트</span><span>1.3kg</span></li><li><span>3계절 침낭</span><span>1.1kg</span></li><li><span>에어 매트</span><span>0.5kg</span></li><li><span>버너·코펠</span><span>0.9kg</span></li><li><span>배낭·기타</span><span>1.3kg</span></li></ul><div class="pr"><span>예시 합계</span><span>428,000원</span></div></article>
+<article class="set"><div><h3>2인 커플 세트</h3><small>둘이 · 1박 · 3계절</small></div><div class="kg">3.6<i>kg / 1인</i></div><div class="br"><span style="width:45%"></span></div><ul><li><span>2인 텐트</span><span>1.8kg</span></li><li><span>침낭 2개</span><span>2.2kg</span></li><li><span>매트 2개</span><span>1.0kg</span></li><li><span>버너·코펠</span><span>1.2kg</span></li><li><span>조명·기타</span><span>1.0kg</span></li></ul><div class="pr"><span>예시 합계</span><span>742,000원</span></div></article>
+<article class="set"><div><h3>입문 경량 세트</h3><small>혼자 · 당일·1박 · 여름</small></div><div class="kg">3.9<i>kg</i></div><div class="br"><span style="width:49%"></span></div><ul><li><span>비비색 텐트</span><span>0.9kg</span></li><li><span>여름 침낭</span><span>0.7kg</span></li><li><span>인플레이터 매트</span><span>0.4kg</span></li><li><span>버너·컵</span><span>0.6kg</span></li><li><span>배낭·기타</span><span>1.3kg</span></li></ul><div class="pr"><span>예시 합계</span><span>316,000원</span></div></article>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="mx-nt"><h2>며칠 가느냐에 따라 달라져요</h2><p class="lead">장비는 그대로여도 식량과 물이 더해져요. 박 수를 고르면 한도와 얼마나 가까운지 보여 드려요(예시 계산).</p>
+<div class="ng" id="mxn"></div><div class="st" id="mxb"></div><div class="lg"><span><i style="background:#ff7a1a"></i>장비 5.1kg</span><span><i style="background:#ffb020"></i>식량</span><span><i style="background:#4fb0c6"></i>물</span></div><div class="tot" id="mxt"></div></section>
+
+<section id="mx-rent"><h2>사는 게 나을까요, 빌리는 게 나을까요</h2><p class="lead">1년에 몇 번 가는지 정하면 손익분기가 나와요. 금액은 예시입니다.</p>
+<div class="cmp"><div><label for="mxr">1년에 <b id="mxrn">4</b>번 갑니다</label><input type="range" id="mxr" min="1" max="20" value="4"><div class="verdict" id="mxv"></div></div><div class="bars" id="mxc"></div></div></section>
+
+<section id="mx-rev"><h2>다녀온 분들 이야기</h2><p class="lead">아래 후기는 시안용 예시 문장이며 실제 후기가 아닙니다.</p>
+<div data-sw id="mxrv">
+<div class="rv"><q>사기 전에 무게부터 합쳐 보니까 8kg을 넘길 뻔한 걸 알았어요.</q><span>김* 님 · 1박 솔로 세트 (예시)</span></div>
+<div class="rv"><q>빌리는 쪽이 더 싸다고 먼저 알려 줘서 오히려 믿음이 갔어요.</q><span>이* 님 · 대여 이용 (예시)</span></div>
+<div class="rv"><q>처음이라 뭘 사야 할지 몰랐는데 세트로 시작하니 편했어요.</q><span>박* 님 · 입문 경량 세트 (예시)</span></div>
+<div class="rv"><q>장비마다 무게가 적혀 있어서 비교하기 쉬웠어요.</q><span>최* 님 · 2인 커플 세트 (예시)</span></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="mx-ask"><h2>장비 상담</h2><p class="lead">가는 곳과 인원만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="cmf"><div><label for="mx1">가고 싶은 곳</label><input id="mx1" required placeholder="예: 소백산 1박"></div>
+<div><label for="mx2">인원</label><select id="mx2"><option>혼자</option><option>2명</option><option>3~4명</option></select></div>
+<div class="w2"><label for="mx3">연락받을 방법</label><input id="mx3" required placeholder="이메일 또는 전화번호"></div>
+<button type="submit">패킹 상담 요청</button><div class="ok" id="mxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},w=function(n){return Math.round(n).toLocaleString()+'원'},nn=1;
+function nights(){$('mxn').innerHTML=[1,2,3].map(function(n){return '<button type="button" data-n="'+n+'" aria-pressed="'+(n==nn)+'">'+n+'박</button>'}).join('');
+var g=5.1,f=0.6*(nn+0.5),h2=nn==1?1:nn==2?2:3,tt=g+f+h2,p=function(x){return x/10*100};
+$('mxb').innerHTML='<span style="width:'+p(g)+'%;background:#ff7a1a"></span><span style="width:'+p(f)+'%;background:#ffb020"></span><span style="width:'+p(h2)+'%;background:#4fb0c6"></span>';
+$('mxb').setAttribute('role','img');$('mxb').setAttribute('aria-label','합계 '+tt.toFixed(1)+'킬로그램');
+$('mxt').innerHTML=tt.toFixed(1)+'kg<small>'+(tt>8?'한도 8kg 넘음 · 물 보급 지점을 확인하세요':'한도 8kg 안 · 여유 '+(8-tt).toFixed(1)+'kg')+'</small>'}
+$('mxn').onclick=function(e){var b=e.target.closest('button');if(b){nn=+b.dataset.n;nights()}};nights();
+function rent(){var n=+$('mxr').value,buy=428000+n*10000,rt=n*69000,m=Math.max(buy,rt);$('mxrn').textContent=n;
+$('mxc').innerHTML='<div><b><span>구매 (세트 + 관리비)</span><span>'+w(buy)+'</span></b><div class="t"><span style="width:'+buy/m*100+'%;background:#ff7a1a"></span></div></div><div><b><span>대여 (회당 69,000원)</span><span>'+w(rt)+'</span></b><div class="t"><span style="width:'+rt/m*100+'%;background:#4fb0c6"></span></div></div>';
+$('mxv').textContent=n<=7?'1년에 7번 이하라면 빌리는 쪽이 더 싸요.':'8번 이상 가면 사는 쪽이 더 싸요.'}
+$('mxr').oninput=rent;rent();
+$('cmf').onsubmit=function(e){e.preventDefault();$('mxok').style.display='block'};
+})();
+</script>
+<!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#e8efe6}
 .xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#a3b5a6;margin-bottom:14px}
 .xq h2{font:900 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#e8efe6}
@@ -72,7 +181,7 @@ $('go').onclick=()=>{$('done').style.display='block';$('done').textContent=bag.l
 .xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #34493a}
 .xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
 .xq .r p{margin:0;color:#a3b5a6;font-size:16px;line-height:1.7;max-width:40em}
-.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #ff7a1a;font-size:16px;line-height:1.7;color:#e8efe6}
+.xq .no{margin:26px 0 0;padding-top:14px;border-top:4px solid #ff7a1a;font-size:16px;line-height:1.7;color:#e8efe6}
 .xq .no b{font-weight:800}
 .xq .ex{margin-top:18px;font-size:13px;color:#a3b5a6}
 .xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#1f2f23;color:#e8efe6;border:1px solid #34493a;border-radius:10px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -90,6 +199,6 @@ body{padding-bottom:84px}
 function st(){try{return {l:q('#tot').textContent,s:'배낭 '+q('#wt').textContent+' / 한도 8.0kg',b:'장비 주문하기'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
-var hide=["#go"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+var hide=["#go","#cmf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>

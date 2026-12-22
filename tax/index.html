@@ -58,7 +58,110 @@ $('qr').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
 const sep=document.createElement('div');sep.className='sep';$('log').appendChild(sep);ln(`<span>상담</span><span>${s}</span>`);ln('<span>접수된 것처럼 보여 드리는 시안이에요. 실제로 접수되지 않아요.</span>');
 const st=document.createElement('div');st.className='stamp';st.innerHTML='접수<br>(예시)';$('log').appendChild(st);const bc=document.createElement('div');bc.className='bc';$('log').appendChild(bc);$('rs').hidden=false}}
 $('rs').onclick=start;start();
-</script><!--xq--><style>
+</script><!--sec--><style>
+/* 옆으로 넘기기: 비슷한 카드 묶음만 */
+[data-sw]{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--cw);gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px)*-1);padding:2px var(--bleed,0px) 6px;scroll-padding-inline:var(--bleed,0px)}
+[data-sw]::-webkit-scrollbar{display:none}
+[data-sw]>*{scroll-snap-align:start;min-width:0}
+.sw-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sw-cnt{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7}
+.sw-cnt b{opacity:1}
+.sw-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.75;display:grid;place-items:center;transition:opacity .2s}
+.sw-nav button:hover{opacity:1}
+.sw-nav button:disabled{opacity:.2;cursor:default}
+.sw-nav svg{width:16px;height:16px}
+.sw-nav.solo{display:none}
+</style><script>
+// 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
+function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
+  const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
+    nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
+    nav.querySelector('.sw-p').disabled=sw.scrollLeft<4;nav.querySelector('.sw-n').disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  if(!sw._sw){sw._sw=1;nav.querySelector('.sw-p').onclick=()=>sw.scrollBy({left:-step(),behavior:'smooth'});nav.querySelector('.sw-n').onclick=()=>sw.scrollBy({left:step(),behavior:'smooth'});
+    sw.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd)}
+  if(!sw._mo){sw._mo=new MutationObserver(ms=>{if(ms.some(m=>m.target===sw||m.attributeName==='hidden')){sw.scrollLeft=0;requestAnimationFrame(upd)}});sw._mo.observe(sw,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+  sw._upd=upd;upd()})}
+swipeInit();
+</script><style>
+.tx{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:#eef2f6}
+.tx section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid #4c5a68}
+.tx h2{font:900 clamp(26px,3.4vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 8px}
+.tx .lead{color:#a9b4bf;max-width:38em;margin:0 0 24px}
+.tx .pp{background:#fff;color:#1c1f23;font-family:Consolas,"Courier New",Pretendard,monospace;padding:24px 22px;max-width:560px}
+.tx .pp h3{margin:0 0 4px;text-align:center;font:700 16px Consolas,"Courier New",Pretendard,monospace;letter-spacing:.1em}
+.tx .pp .sb{text-align:center;font-size:12px;color:#555;border-bottom:2px dashed #999;padding:4px 0 12px;margin-bottom:8px}
+.tx .cal div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #c8ccd2;font-size:14px}
+.tx .cal b{flex:none;min-width:62px}.tx .cal span{text-align:right}
+.tx .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.tx .fe .row{margin-bottom:16px}.tx .fe label{display:block;font-weight:700;margin-bottom:8px}
+.tx .fe select{width:100%;padding:12px;font:700 16px Pretendard;border:2px solid #ffcf40;background:#2f3a45;color:#fff;border-radius:0}
+.tx .fe input[type=range]{width:100%;accent-color:#ffcf40}
+.tx .ln{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.tx .tt{display:flex;justify-content:space-between;border-top:2px dashed #999;margin-top:8px;padding-top:12px;font-weight:700}.tx .tt b{font-size:24px}
+.tx [data-sw]{--cw:calc((100% - 32px)/3);--gap:16px}
+.tx .sp{background:#fff;color:#1c1f23;padding:22px;border-top:6px solid #d1261b;min-height:180px}
+.tx .sp .n{font:900 40px/1 Pretendard;color:#d1261b;margin-bottom:8px}.tx .sp h3{font:800 19px Pretendard;margin:0 0 6px}.tx .sp p{margin:0;font-size:15px;color:#444}
+.tx .rv{background:#fff;color:#1c1f23;padding:22px;border-top:6px solid #ffcf40;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.tx .rv q{display:block;font:800 19px/1.45 Pretendard;letter-spacing:-.02em;quotes:none}.tx .rv span{font-size:13px;color:#555}
+.tx .fm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:760px}
+.tx .fm label{display:block;font:700 13px Pretendard;color:#a9b4bf;margin-bottom:6px}
+.tx .fm input,.tx .fm select{width:100%;border:0;border-bottom:2px solid #eef2f6;background:transparent;padding:10px 2px;font:600 17px Pretendard;color:#eef2f6;border-radius:0}
+.tx .fm select option{color:#1c1f23}
+.tx .fm .w2{grid-column:1/-1}
+.tx .fm button{grid-column:1/-1;justify-self:start;border:0;background:#ffcf40;color:#1c1f23;padding:15px 30px;font:900 16px Pretendard;cursor:pointer}
+.tx .fm .ok{grid-column:1/-1;display:none;font-weight:700;color:#ffcf40}
+@media(max-width:860px){.tx .two{grid-template-columns:1fr}.tx [data-sw],.tx #txrv{--cw:78%;--bleed:18px}.tx .fm{grid-template-columns:1fr}}
+</style>
+<div class="tx">
+<section id="tx-cal"><h2>놓치기 쉬운 신고 일정</h2><p class="lead">일반적인 기준이에요. 업종과 상황에 따라 날짜가 달라질 수 있어서 상담 때 내 일정으로 다시 짚어 드려요.</p>
+<div class="pp" role="group" aria-label="신고 일정 영수증"><h3>BARUN CALENDAR</h3><div class="sb">예시 화면 · 일반 기준</div>
+<div class="cal"><div><b>매월 10일</b><span>원천세 신고·납부(직원이 있는 경우)</span></div><div><b>1월 25일</b><span>부가가치세 확정 신고(2기)</span></div><div><b>3월 31일</b><span>법인세 신고(12월 결산 법인)</span></div><div><b>5월 31일</b><span>종합소득세 신고(개인사업자)</span></div><div><b>7월 25일</b><span>부가가치세 확정 신고(1기)</span></div></div></div></section>
+
+<section id="tx-fee"><h2>수수료는 어떻게 정해질까요</h2><p class="lead">월 거래 건수와 직원 수에 따라 달라져요. 아래는 계산 방식을 보여 드리는 예시이고 실제 견적은 상담에서 서류를 보고 드려요.</p>
+<div class="two"><div class="fe"><div class="row"><label for="txk">사업 유형</label><select id="txk"><option value="0">개인사업자(간이)</option><option value="1" selected>개인사업자(일반)</option><option value="2">법인</option></select></div>
+<div class="row"><label for="txn">월 거래 건수 <b id="txnv">50</b>건</label><input type="range" id="txn" min="10" max="300" step="10" value="50"></div>
+<div class="row"><label for="txe">직원 수 <b id="txev">0</b>명</label><input type="range" id="txe" min="0" max="10" value="0"></div></div>
+<div class="pp" aria-live="polite"><h3>ESTIMATE</h3><div class="sb">예시 견적 · 실제와 다를 수 있음</div><div id="txl"></div><div class="tt"><span>월 기장료(예시)</span><b id="txt"></b></div></div></div></section>
+
+<section id="tx-step"><h2>상담부터 신고까지</h2><p class="lead">처음 맡기실 때 거치는 순서예요.</p>
+<div data-sw id="txst">
+<div class="sp"><div class="n">1</div><h3>상담 30분</h3><p>서류를 체크한 만큼 먼저 보고, 맡기실지 정하기 전에는 비용이 없어요.</p></div>
+<div class="sp"><div class="n">2</div><h3>견적서</h3><p>거래 건수와 장부 상태를 보고 문서로 견적을 드려요.</p></div>
+<div class="sp"><div class="n">3</div><h3>자료 전달</h3><p>카드·계좌·세금계산서는 연결하고, 종이 영수증은 사진으로 받아요.</p></div>
+<div class="sp"><div class="n">4</div><h3>기장·신고</h3><p>일정이 되면 먼저 연락드리고, 신고 결과를 문서로 보내요.</p></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="tx-rev"><h2>맡기신 분들 이야기</h2><p class="lead">아래 후기는 시안용 예시 문장이며 실제 후기가 아닙니다.</p>
+<div data-sw id="txrv">
+<div class="rv"><q>서류 목록을 먼저 받아서 뭘 챙겨야 하는지 헤매지 않았어요.</q><span>김* 님 · 카페 운영 (예시)</span></div>
+<div class="rv"><q>비용이 어떻게 정해지는지 처음부터 문서로 보여 줘서 안심됐어요.</q><span>이* 님 · 온라인 쇼핑몰 (예시)</span></div>
+<div class="rv"><q>신고 기한 전에 먼저 연락이 와서 놓치지 않았어요.</q><span>박* 님 · 프리랜서 (예시)</span></div>
+<div class="rv"><q>30분 상담에서 부족한 서류만 콕 집어 줘서 빨랐어요.</q><span>최* 님 · 학원 운영 (예시)</span></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="tx-ask"><h2>상담 신청</h2><p class="lead">사업 유형과 연락 방법만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="txf"><div><label for="tx1">이름 또는 상호</label><input id="tx1" required placeholder="예: 새벽식당"></div>
+<div><label for="tx2">사업 유형</label><select id="tx2"><option>개인사업자</option><option>법인</option><option>프리랜서</option><option>창업 준비</option></select></div>
+<div class="w2"><label for="tx3">연락받을 방법</label><input id="tx3" required placeholder="이메일 또는 전화번호"></div>
+<button type="submit">30분 상담 신청</button><div class="ok" id="txok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},w=function(n){return Math.round(n).toLocaleString()+'원'},B=[60000,90000,200000],N=['개인사업자(간이)','개인사업자(일반)','법인'];
+function fee(){var k=+$('txk').value,n=+$('txn').value,e=+$('txe').value;$('txnv').textContent=n;$('txev').textContent=e;
+var b=B[k],a=Math.max(0,n-50)*300,p=e*15000;
+$('txl').innerHTML='<div class="ln"><span>기본('+N[k]+')</span><span>'+w(b)+'</span></div><div class="ln"><span>건수 추가(50건 초과분)</span><span>'+w(a)+'</span></div><div class="ln"><span>직원 급여 처리</span><span>'+w(p)+'</span></div>';
+$('txt').textContent=w(b+a+p)}
+['txk','txn','txe'].forEach(function(i){$(i).oninput=fee});fee();
+$('txf').onsubmit=function(e){e.preventDefault();$('txok').style.display='block'};
+})();
+</script>
+<!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#ffffff}
 .xq .k{font:600 12px/1 Consolas,"Courier New",Pretendard,monospace;letter-spacing:.14em;color:#a9b4bf;margin-bottom:14px}
 .xq h2{font:900 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#ffffff}
@@ -67,7 +170,7 @@ $('rs').onclick=start;start();
 .xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #4c5a68}
 .xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
 .xq .r p{margin:0;color:#a9b4bf;font-size:16px;line-height:1.7;max-width:40em}
-.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #d1261b;font-size:16px;line-height:1.7;color:#ffffff}
+.xq .no{margin:26px 0 0;padding-top:14px;border-top:4px solid #d1261b;font-size:16px;line-height:1.7;color:#ffffff}
 .xq .no b{font-weight:800}
 .xq .ex{margin-top:18px;font-size:13px;color:#a9b4bf}
 .xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#ffffff;color:#1c1f23;border:none;border-radius:0;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -85,6 +188,6 @@ body{padding-bottom:84px}.wrap{min-height:0!important}
 function st(){try{var p=q('.pt');return {l:p?p.textContent:'신고 유형부터 골라 보세요',s:'필요한 서류가 영수증에 찍혀요',b:p?'상담 시간 고르기':'서류 확인하기'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
-var hide=["#qr","#sp"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+var hide=["#qr","#sp","#txf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){var p=q('.pt');(p?q('#sp'):q('#qr')).scrollIntoView({block:'center',behavior:'smooth'})};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>

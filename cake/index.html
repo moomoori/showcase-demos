@@ -73,7 +73,112 @@ const price=Math.round(SZ[z][1]*[1,1.6,2.2][t]/100)*100+tp.size*2000+(c==2?2000:
 $('tot').textContent=w(price);$('det').textContent=`${S[s][0]} · ${CR[c][0]} · ${SZ[z][0]} · ${TI[t]}`}
 $('in').oninput=()=>draw();
 $('go').onclick=()=>$('done').style.display='block';draw();
-</script><!--xq--><style>
+</script><!--sec--><style>
+/* 옆으로 넘기기: 비슷한 카드 묶음만 */
+[data-sw]{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--cw);gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px)*-1);padding:2px var(--bleed,0px) 6px;scroll-padding-inline:var(--bleed,0px)}
+[data-sw]::-webkit-scrollbar{display:none}
+[data-sw]>*{scroll-snap-align:start;min-width:0}
+.sw-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sw-cnt{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7}
+.sw-cnt b{opacity:1}
+.sw-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.75;display:grid;place-items:center;transition:opacity .2s}
+.sw-nav button:hover{opacity:1}
+.sw-nav button:disabled{opacity:.2;cursor:default}
+.sw-nav svg{width:16px;height:16px}
+.sw-nav.solo{display:none}
+</style><script>
+// 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
+function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
+  const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
+    nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
+    nav.querySelector('.sw-p').disabled=sw.scrollLeft<4;nav.querySelector('.sw-n').disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  if(!sw._sw){sw._sw=1;nav.querySelector('.sw-p').onclick=()=>sw.scrollBy({left:-step(),behavior:'smooth'});nav.querySelector('.sw-n').onclick=()=>sw.scrollBy({left:step(),behavior:'smooth'});
+    sw.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd)}
+  if(!sw._mo){sw._mo=new MutationObserver(ms=>{if(ms.some(m=>m.target===sw||m.attributeName==='hidden')){sw.scrollLeft=0;requestAnimationFrame(upd)}});sw._mo.observe(sw,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+  sw._upd=upd;upd()})}
+swipeInit();
+</script><style>
+.kx{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:#3b1d27}
+.kx section{padding:clamp(40px,6vw,76px) 0;border-top:3px solid #3b1d27}
+.kx h2{font:900 clamp(26px,3.4vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 8px}
+.kx .lead{color:#6e4452;max-width:38em;margin:0 0 24px}
+.kx [data-sw]{--cw:calc((100% - 36px)/3);--gap:18px}
+.kx .cs{background:#fff;border:2px dashed #c97a8c;padding:16px 16px 20px}
+.kx .cs svg{width:100%;height:190px;display:block;background:#f0a8b8;border-bottom:8px solid #d98aa0}
+.kx .cs h3{font:900 19px Pretendard;margin:14px 0 2px}.kx .cs small{color:#6e4452;font-size:13px}
+.kx .cs .pr{display:flex;justify-content:space-between;margin-top:10px;font-weight:800;font-size:15px}
+.kx .dy{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.kx .dy button{border:2px solid #3b1d27;background:#fff;color:#3b1d27;padding:12px 4px;font:800 16px Pretendard;cursor:pointer;border-radius:3px;line-height:1.25}
+.kx .dy button small{display:block;font:600 12px Pretendard;color:#6e4452;margin-top:3px}
+.kx .dy button[aria-pressed=true]{background:#3b1d27;color:#fff}.kx .dy button[aria-pressed=true] small{color:#f0d0d8}
+.kx .dy button:disabled{background:#f3d6dc;color:#8d6573;border-style:dashed;cursor:not-allowed;text-decoration:line-through}
+.kx .pk{margin-top:16px;background:#fff;border:2px dashed #c97a8c;padding:18px 20px;font-weight:700;min-height:62px}
+.kx .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0}
+.kx .tb button{border:2px solid #3b1d27;border-bottom:0;background:#fff;padding:11px 20px;font:800 15px Pretendard;color:#3b1d27;cursor:pointer;border-radius:3px 3px 0 0}
+.kx .tb button[aria-pressed=true]{background:#3b1d27;color:#fff}
+.kx .tp{border:2px solid #3b1d27;background:#fff;padding:24px;min-height:150px}
+.kx .tp ul{margin:0;padding-left:20px}.kx .tp li{margin:6px 0;font-size:16px}
+.kx .rv{background:#fff;border:2px solid #3b1d27;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.kx .rv q{display:block;font:800 19px/1.45 Pretendard;letter-spacing:-.02em;quotes:none}.kx .rv span{font-size:13px;color:#6e4452}
+.kx .fm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:760px;background:#fff;border:2px dashed #c97a8c;padding:26px}
+.kx .fm label{display:block;font:700 13px Pretendard;color:#6e4452;margin-bottom:6px}
+.kx .fm input,.kx .fm select{width:100%;border:0;border-bottom:2px solid #3b1d27;background:transparent;padding:10px 2px;font:700 17px Pretendard;color:#3b1d27;border-radius:0}
+.kx .fm .w2{grid-column:1/-1}
+.kx .fm button{grid-column:1/-1;justify-self:start;border:0;background:#c2243f;color:#fff;padding:15px 28px;font:900 16px Pretendard;cursor:pointer;border-radius:3px}
+.kx .fm .ok{grid-column:1/-1;display:none;font-weight:700}
+@media(max-width:860px){.kx [data-sw],.kx #kxrv{--cw:78%;--bleed:18px}.kx .dy{grid-template-columns:repeat(4,1fr)}.kx .fm{grid-template-columns:1fr;padding:20px}}
+</style>
+<div class="kx">
+<section id="kx-ex"><h2>이렇게 만들어 갔어요</h2><p class="lead">지난 주문을 예시로 그린 그림이에요. 실제 사진이 아니며 금액도 예시입니다.</p>
+<div data-sw id="kxc"></div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="kx-day"><h2>언제 찾으러 갈까요</h2><p class="lead">날짜를 누르면 수령 가능 시간이 나와요. 회색 날짜는 제작이 가득 찬 날(예시)입니다.</p>
+<div class="dy" id="kxd"></div><div class="pk" id="kxp" role="status">날짜를 먼저 골라 주세요.</div></section>
+
+<section id="kx-info"><h2>받은 뒤에 알아 둘 것</h2><p class="lead">보관과 알레르기는 주문 전에 한 번만 읽어 두세요.</p>
+<div class="tb" id="kxt"></div><div class="tp" id="kxb"></div></section>
+
+<section id="kx-rev"><h2>이런 날에 주문했어요</h2><p class="lead">아래 후기는 시안용 예시 문장이며 실제 후기가 아닙니다.</p>
+<div data-sw id="kxrv">
+<div class="rv"><q>아이 생일 전날 주문했는데 문구가 그림처럼 딱 올라와 있었어요.</q><span>김* 님 · 2호 딸기 케이크 (예시)</span></div>
+<div class="rv"><q>고르면서 가격이 바로 보여서 예산 맞추기가 편했어요.</q><span>이* 님 · 1호 초코 케이크 (예시)</span></div>
+<div class="rv"><q>수령 시간을 미리 골라 두니 퇴근길에 기다리지 않고 받았어요.</q><span>박* 님 · 2호 레드벨벳 (예시)</span></div>
+<div class="rv"><q>알레르기를 메모에 적었더니 확인 전화를 먼저 주셨어요.</q><span>최* 님 · 1호 바닐라 (예시)</span></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="kx-biz"><h2>회사 행사·단체 주문</h2><p class="lead">개수와 수령일만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="kxf"><div><label for="kx1">행사명 또는 회사명</label><input id="kx1" required placeholder="예: 3팀 송년회"></div>
+<div><label for="kx2">필요한 개수</label><select id="kx2"><option>5개 이하</option><option>6~20개</option><option>21~50개</option><option>50개 이상</option></select></div>
+<div><label for="kx3">수령 희망일</label><input id="kx3" type="date"></div>
+<div><label for="kx4">연락받을 방법</label><input id="kx4" required placeholder="이메일 또는 전화번호"></div>
+<button type="submit">단체 주문 견적 요청</button><div class="ok" id="kxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+</div>
+<script>
+(function(){
+var ink='#3b1d27',$=function(i){return document.getElementById(i)};
+function cake(sh,cr,tiers,tp){var g='',y0=170,b=96;for(var i=0;i<tiers;i++){var w=b-i*26,x=100-w/2,y=y0-34*(i+1);
+g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="5" fill="'+sh+'" stroke="'+ink+'" stroke-width="2.5"/><rect x="'+(x+1)+'" y="'+(y+18)+'" width="'+(w-2)+'" height="6" fill="'+cr+'" stroke="'+ink+'" stroke-width="1.5"/><path d="M'+(x-2)+' '+y+'H'+(x+w+2)+'V'+(y+7)+'Q'+(x+w*.8)+' '+(y+18)+' '+(x+w*.6)+' '+(y+7)+'Q'+(x+w*.4)+' '+(y+18)+' '+(x+w*.2)+' '+(y+7)+'Q'+(x+w*.1)+' '+(y+12)+' '+(x-2)+' '+(y+7)+'Z" fill="'+cr+'" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/>'}
+var ty=y0-34*tiers,tw=b-(tiers-1)*26;
+if(tp=='s')for(var k=0;k<3;k++)g+='<path d="M'+(100-tw/2+22+k*(tw-44)/2)+' '+(ty-2)+'c-8-6-9 5 0 10c9-5 8-16 0-10z" fill="#d8283d" stroke="'+ink+'" stroke-width="2"/>';
+else for(var k=0;k<4;k++)g+='<circle cx="'+(100-tw/2+16+k*(tw-32)/3)+'" cy="'+(ty-5)+'" r="6" fill="#2f3f8f" stroke="'+ink+'" stroke-width="2"/>';
+return '<svg viewBox="0 0 200 190" role="img" aria-hidden="true"><ellipse cx="100" cy="174" rx="'+(b/2+22)+'" ry="9" fill="#fff" stroke="'+ink+'" stroke-width="2.5"/>'+g+'</svg>'}
+var C=[["1호 딸기 생크림","2~3인 · 문구 \"생일 축하해\"","28,000원",["#f2d9a0","#fff",1,'s']],["2호 초코 2단","4~6인 · 문구 \"합격 축하\"","61,000원",["#6b3a24","#4a2a1c",2,'b']],["3호 레드벨벳 3단","8~10인 · 문구 \"결혼기념일\"","120,000원",["#9c2a3a","#f6e7b8",3,'s']],["2호 바닐라 치즈크림","4~6인 · 문구 \"고마워요\"","40,000원",["#f2d9a0","#f6e7b8",1,'b']]];
+$('kxc').innerHTML=C.map(function(c){return '<article class="cs">'+cake.apply(null,c[3])+'<h3>'+c[0]+'</h3><small>'+c[1]+'</small><div class="pr"><span>예시 금액</span><span>'+c[2]+'</span></div></article>'}).join('');
+var D=['일','월','화','수','목','금','토'],now=new Date(2026,11,22),sd=-1,full={2:1,5:1};
+function days(){$('kxd').innerHTML=Array.from({length:7},function(_,i){var d=new Date(now.getTime()+(i+1)*864e5);return '<button type="button" data-i="'+i+'" '+(full[i]?'disabled':'')+' aria-pressed="'+(i==sd)+'">'+(d.getMonth()+1)+'/'+d.getDate()+'<small>'+D[d.getDay()]+(full[i]?' · 마감':' · 가능')+'</small></button>'}).join('')}
+$('kxd').onclick=function(e){var b=e.target.closest('button');if(b&&!b.disabled){sd=+b.dataset.i;days();$('kxp').textContent=(sd<1?'1일 전 주문이라 1~2단까지 가능해요 · ':'')+'수령 가능 시간(예시): 11:00 · 14:00 · 17:00'}};days();
+var T=[["보관",["받은 뒤 냉장 보관, 4시간 이상 실온에 두지 마세요.","생크림 케이크는 당일 드시는 게 가장 맛있어요.","남은 케이크는 밀폐해서 이틀 안에 드세요."]],["알레르기",["달걀·우유·밀이 들어가요.","견과류는 토핑마다 달라요. 주문 메모에 적어 주세요.","알레르기가 있으면 확인 전화를 드려요."]],["초와 포장",["초와 포크는 인원 수만큼 넣어 드려요.","손잡이 상자는 무료예요.","선물용 리본은 주문 메모에 적어 주세요."]]],tt=0;
+function tabs(){$('kxt').innerHTML=T.map(function(t,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==tt)+'">'+t[0]+'</button>'}).join('');$('kxb').innerHTML='<ul>'+T[tt][1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+$('kxt').onclick=function(e){var b=e.target.closest('button');if(b){tt=+b.dataset.i;tabs()}};tabs();
+$('kxf').onsubmit=function(e){e.preventDefault();$('kxok').style.display='block'};
+})();
+</script>
+<!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#3b1d27}
 .xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#6e4452;margin-bottom:14px}
 .xq h2{font:900 clamp(26px,3.2vw,38px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#3b1d27}
@@ -82,7 +187,7 @@ $('go').onclick=()=>$('done').style.display='block';draw();
 .xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #e3b9c4}
 .xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
 .xq .r p{margin:0;color:#6e4452;font-size:16px;line-height:1.7;max-width:40em}
-.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #c2243f;font-size:16px;line-height:1.7;color:#3b1d27}
+.xq .no{margin:26px 0 0;padding-top:14px;border-top:4px solid #c2243f;font-size:16px;line-height:1.7;color:#3b1d27}
 .xq .no b{font-weight:800}
 .xq .ex{margin-top:18px;font-size:13px;color:#6e4452}
 .xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#ffffff;color:#3b1d27;border:3px solid #3b1d27;border-radius:16px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -100,6 +205,6 @@ body{padding-bottom:84px}
 function st(){try{return {l:q('#tot').textContent,s:q('#det').textContent,b:'이 케이크로 주문'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
-var hide=["#go"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+var hide=["#go","#kxf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>
