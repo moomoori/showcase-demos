@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새벽볶음 로스터리 · 원두 정기배송 시안 (예시)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#22140e;--ink:#f3ede4;--kraft:#b98a55;--kraft2:#a27643;--red:#d2341c;--mu:#b9a999}
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);border-bottom:1px solid #4a3326}
+.nav b{font:400 24px Anton;letter-spacing:.08em}.nav span{font-size:13px;color:var(--mu)}
+.wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:clamp(28px,5vw,80px);padding:clamp(24px,4vw,56px);max-width:1180px;margin:0 auto;align-items:start}
+.bagcol{position:sticky;top:20px}
+.bag{position:relative;background:var(--kraft);border-radius:6px 6px 14px 14px;padding:56px 28px 56px;min-height:520px;box-shadow:inset 0 0 0 1px #0002;color:#2a1a10}
+.bag:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:var(--kraft2);border-radius:6px 6px 0 0;border-bottom:2px dashed #0003}
+.bag:after{content:"";position:absolute;left:50%;top:10px;width:70px;height:14px;margin-left:-35px;border-radius:7px;background:#0002}
+.lab{background:#fbfaf6;padding:22px 20px;border:2px solid #2a1a10}
+.lab small{font-size:12px;letter-spacing:.14em;color:#6b5a4c}
+.lab h1{font:900 34px/1.1 Pretendard;letter-spacing:-.03em;margin:6px 0 10px}
+.lab .no{font-size:14px;color:#4a3a2c}
+.rl{display:flex;gap:4px;margin:16px 0 4px}.rl i{flex:1;height:12px;background:#e4ddd2}.rl i.on{background:#2a1a10}
+.rt{display:flex;justify-content:space-between;font-size:12px;color:#6b5a4c}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;font-size:13px}.meta b{display:block;font:700 18px Pretendard}
+.bn{display:block;width:150px;margin:26px auto 0}
+.stamp{position:absolute;right:18px;bottom:18px;background:#fbfaf6;border:3px solid #b01d0c;color:#8a1408;font:900 15px Pretendard;padding:6px 10px;transform:rotate(-8deg);text-align:center;line-height:1.2}
+.main h2{font:900 clamp(30px,4vw,48px)/1.1 Pretendard;letter-spacing:-.03em;margin-bottom:8px}
+.main>p{color:var(--mu);max-width:34em}
+.list{margin:26px 0;border-top:1px solid #4a3326}
+.bean{display:grid;grid-template-columns:1fr auto;gap:4px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #4a3326;color:inherit;padding:16px 8px;cursor:pointer;font:inherit}
+.bean:hover{background:#2d1c14}.bean[aria-pressed=true]{background:var(--ink);color:#22140e}
+.bean b{font-size:19px}.bean .pr{font-weight:800}.bean small{grid-column:1/-1;color:inherit;opacity:1;font-size:13px}
+.bean[aria-pressed=false] small{color:var(--mu)}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-bottom:22px}
+.opt h3{font-size:13px;color:var(--mu);margin-bottom:8px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid #6b5242;background:none;color:var(--ink);padding:9px 14px;font:600 15px Pretendard;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--kraft);color:#22140e;border-color:var(--kraft)}
+.qty{display:flex;align-items:center;border:1px solid #6b5242;width:max-content}.qty button{width:42px;height:42px;background:none;border:0;color:var(--ink);font-size:20px;cursor:pointer}.qty span{min-width:40px;text-align:center;font-weight:800}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:20px}
+.sum .n{font:400 56px Anton;line-height:1}.sum small{display:block;color:var(--mu);font-size:13px;margin-top:6px}
+.go{border:0;background:var(--red);color:#fff;font:800 17px Pretendard;padding:16px 30px;cursor:pointer}
+.done{display:none;margin-top:14px;padding:14px;border:1px solid var(--kraft);color:var(--ink)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.bagcol{position:static}.bag{min-height:0;padding-bottom:70px}}
+</style></head><body>
+<div class="nav"><b>SAEBYEOK ROASTERY</b><span>시안 예시 · 가상의 로스터리</span></div>
+<div class="wrap">
+<div class="bagcol"><div class="bag"><div class="lab"><small>SINGLE ORIGIN · 200g</small><h1 id="hd">에티오피아 구지</h1><div class="no" id="nt">자스민, 복숭아, 꿀</div>
+<div class="rl" id="rl"></div><div class="rt"><span>라이트</span><span>다크</span></div>
+<div class="meta"><div>로스팅일<b>2026.12.21</b></div><div>분쇄<b id="bg">홀빈</b></div></div></div><svg class="bn" viewBox="0 0 100 100" role="img" aria-label="로스팅 단계에 따라 색이 바뀌는 원두 그림"><g transform="rotate(-35 50 50)"><ellipse id="bf" cx="50" cy="50" rx="30" ry="42" fill="#b87a3c" stroke="#2a1a10" stroke-width="3"/><path d="M50 10 C38 32 62 68 50 90" fill="none" stroke="#2a1a10" stroke-width="3.5" stroke-linecap="round"/></g></svg><div class="stamp">오늘<br>볶음</div></div></div>
+<div class="main"><h2>봉투를 고르면 라벨이 바뀝니다</h2><p>원두를 누르면 왼쪽 봉투 라벨이 바뀌고, 아래에서 분쇄·주기·수량을 고르면 월 금액이 계산돼요. 가격과 원두 이름은 모두 예시입니다.</p>
+<div class="list" id="tb"></div>
+<div class="opt"><div><h3>분쇄</h3><div class="seg" id="gr"></div></div><div><h3>배송 주기</h3><div class="seg" id="cy"></div></div><div><h3>수량 (200g)</h3><div class="qty"><button type="button" id="m" aria-label="줄이기">−</button><span id="q">2</span><button type="button" id="p" aria-label="늘리기">+</button></div></div></div>
+<div class="sum"><div><div class="n" id="tot">0원</div><small id="det"></small></div><button class="go" id="go" type="button">정기배송 신청</button></div>
+<div class="done" id="done">신청이 접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></div></div>
+<script>
+const B=[["에티오피아 구지","자스민, 복숭아, 꿀",14000,1],["콜롬비아 우일라","붉은 사과, 캐러멜, 카카오",12500,3],["과테말라 안티구아","다크초콜릿, 견과, 흑설탕",13000,4],["브라질 세하도","땅콩, 밀크초콜릿, 보리",11500,5]];
+const G=["홀빈","핸드드립","에스프레소"],C=["매주","2주마다","4주마다"];let b=0,g=0,c=1,q=2;const $=i=>document.getElementById(i),w=n=>n.toLocaleString()+"원";
+function seg(id,a,v,f){$(id).innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==v}">${x}</button>`).join('');$(id).onclick=e=>{const t=e.target.closest('button');if(t){f(+t.dataset.i);draw()}}}
+function draw(){$('tb').innerHTML=B.map((x,i)=>`<button type="button" class="bean" data-i="${i}" aria-pressed="${i==b}"><b>${x[0]}</b><span class="pr">${w(x[2])}</span><small>${x[1]} · 로스팅 ${x[3]}/5</small></button>`).join('');
+seg('gr',G,g,v=>g=v);seg('cy',C,c,v=>c=v);
+$('bf').setAttribute('fill',['#c48a45','#9a6230','#6e4424','#4a2c17','#2d1a0d'][B[b][3]-1]);$('hd').textContent=B[b][0];$('nt').textContent=B[b][1];$('bg').textContent=G[g];$('rl').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=B[b][3]?'on':''}"></i>`).join('');
+$('q').textContent=q;const sub=B[b][2]*q,dc=Math.round(sub*.05),ship=sub-dc>=30000?0:3000,t=sub-dc+ship;
+$('tot').textContent=w(t);$('det').textContent=`${B[b][0]} ${q}봉 ${w(sub)} − 정기배송 5% ${w(dc)} + 배송 ${ship?w(ship):'무료'} · ${C[c]} (예시)`}
+$('tb').onclick=e=>{const t=e.target.closest('.bean');if(t){b=+t.dataset.i;draw()}};
+$('m').onclick=()=>{q=Math.max(1,q-1);draw()};$('p').onclick=()=>{q=Math.min(8,q+1);draw()};$('go').onclick=()=>$('done').style.display='block';draw();
+</script><!--xq--><style>
+.xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#f3ede4}
+.xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#b9a999;margin-bottom:14px}
+.xq h2{font:900 clamp(26px,3.2vw,38px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#f3ede4}
+.xq .sy{margin:0 0 56px}.xq .sy h2{margin-bottom:18px}.xq .sy ul{list-style:none;margin:0;padding:0;border-top:2px solid #f3ede4}.xq .sy li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #4a3326;font-size:17px;line-height:1.6}.xq .sy li:before{content:"";flex:none;width:8px;height:8px;margin-top:11px;background:#d2341c}
+.xq .qa{border-top:2px solid #f3ede4}
+.xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #4a3326}
+.xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
+.xq .r p{margin:0;color:#b9a999;font-size:16px;line-height:1.7;max-width:40em}
+.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #d2341c;font-size:16px;line-height:1.7;color:#f3ede4}
+.xq .no b{font-weight:800}
+.xq .ex{margin-top:18px;font-size:13px;color:#b9a999}
+.xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#fbfaf6;color:#22140e;border:none;border-radius:0;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xb.on{transform:translate(-50%,0)}
+.xb .tx{flex:1;min-width:0}
+.xb .xl{display:block;font:800 22px/1.2 Pretendard;letter-spacing:-.02em;}
+.xb .xh{display:block;font:700 12.5px/1.3 Pretendard;opacity:.8;margin-bottom:2px}
+.xb .xs{display:block;font-size:12.5px;line-height:1.35;opacity:.85;margin-top:2px}
+.xb button{flex:none;min-height:48px;padding:0 24px;border:0;background:#d2341c;color:#fff;font:800 16px Pretendard;border-radius:0;cursor:pointer}
+body{padding-bottom:84px}
+@media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){.xb{transition:none}}
+</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><p class="k">이런 불편, 이 화면이 풀어 드립니다</p><h2>이런 적 있으셨다면</h2><ul><li>봉투를 열어 보니 분쇄가 내 머신과 맞지 않았다</li><li>정기배송을 신청했는데 언제 오는지 알 수 없다</li><li>원두 이름만으로는 맛이 짐작되지 않는다</li></ul></div><p class="k">봉투 뒷면 · 주문 전 걱정</p><h2>받기 전에 가장 많이 묻는 세 가지</h2><div class="qa"><div class="r"><b>주문하면 언제 오나요?</b><p>주문 다음 날 볶아서 이틀 안에 보내요. 로스팅일은 봉투 라벨에 찍혀서 옵니다.</p></div><div class="r"><b>분쇄를 잘못 골랐어요</b><p>발송 전이면 문의 한 번으로 바꿔 드려요. 발송 뒤에는 다음 회차부터 바꿔 드립니다.</p></div><div class="r"><b>입맛에 안 맞으면요?</b><p>첫 봉투는 반쯤 마셔 보고 다른 원두로 한 번 교환해 드려요. 정기배송은 다음 회차 전에 건너뛰거나 해지할 수 있어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 에스프레소 머신 없이 캡슐만 쓰시는 분, 가장 싼 원두만 찾으시는 분께는 맞지 않아요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 원두 구독, 월 얼마?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+function st(){try{var t=q('#tot');return {l:t.textContent,s:q('#det').textContent,b:'정기배송 신청'}}catch(e){return null}}
+function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
+function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
+var hide=["#go"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결 인테리어 · 평면도 견적 시안 (예시)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bp:#0a3d8f;--ln:#cfe3ff;--dim:#8fb4ee;--hl:#ffe36e}
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,sans-serif;background:var(--bp);color:var(--ln);line-height:1.55;word-break:keep-all;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:32px 32px;-webkit-font-smoothing:antialiased}
+.m{font-family:Consolas,"Courier New",Pretendard,monospace;letter-spacing:.02em}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.frame{border:2px solid var(--ln);margin:18px auto;max-width:1240px;position:relative}
+header{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--ln)}
+header .t{padding:18px 22px}header h1{font:800 clamp(30px,4.6vw,60px)/1.05 Pretendard;letter-spacing:-.04em;color:#fff}
+header .tb{border-left:2px solid var(--ln);padding:14px 20px;font-size:12px;min-width:230px}
+header .tb div{display:flex;justify-content:space-between;border-bottom:1px solid #cfe3ff55;padding:3px 0}
+.sec{padding:26px 22px;border-bottom:2px solid var(--ln)}
+.sec>h2{font:700 13px Consolas,Pretendard,monospace;letter-spacing:.06em;color:var(--hl);margin-bottom:14px}
+.plan{display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+svg.fp{width:100%;background:#0a3d8f;border:1px dashed var(--dim)}
+.rm{cursor:pointer}.rm rect{fill:transparent;stroke:var(--ln);stroke-width:3}.rm text{fill:var(--ln);font:700 15px Pretendard;text-anchor:middle}
+.rm .s{font:12px Consolas,monospace;fill:var(--dim)}
+.rm.on rect{fill:#ffe36e30;stroke:var(--hl)}.rm.on text{fill:var(--hl)}
+.rm:hover rect{fill:#ffffff18}
+.ctl label{display:block;font-size:12px;letter-spacing:.04em;color:var(--dim);margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--hl)}
+.big{font:700 54px Consolas,monospace;color:#fff;line-height:1}
+.g{display:flex;gap:6px;flex-wrap:wrap}.g button{font:700 14px Pretendard;border:1.5px solid var(--ln);background:none;color:var(--ln);padding:8px 14px;cursor:pointer}
+.g button[aria-pressed=true]{background:var(--ln);color:var(--bp)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #cfe3ff66;padding:8px 10px;text-align:left}th{color:var(--hl);font-size:12px;letter-spacing:.04em}td:last-child,th:last-child{text-align:right}
+tfoot td{font-weight:800;color:#fff}
+.gantt{display:grid;grid-template-columns:110px repeat(8,1fr);gap:0;font-size:12px}
+.gantt>div{border-bottom:1px solid #cfe3ff44;padding:7px 4px;min-height:30px}.gantt .h{color:var(--dim);text-align:center}
+.gantt .bar{background:var(--hl);margin:6px 0;height:14px;padding:0}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--hl);color:#0a2a66;border:0;padding:14px 26px;font:800 16px Pretendard;cursor:pointer}
+.done{display:none;border:1px solid var(--hl);color:var(--hl);padding:10px 14px;font-weight:700}
+.note{font-size:12px;color:var(--dim)}
+@media(max-width:860px){.plan{grid-template-columns:1fr}header{grid-template-columns:1fr}header .tb{border-left:0;border-top:2px solid var(--ln)}.gantt{font-size:11px;grid-template-columns:70px repeat(8,1fr)}}
+</style></head><body>
+<div class="frame"><header><div class="t"><div class="m" style="font-size:12px;color:var(--dim)">DWG NO. 001 · 시안 예시 · 가상의 인테리어 업체 「결」</div><h1>방을 눌러<br>공사 범위를 그리세요</h1></div>
+<div class="tb m"><div><span>PROJECT</span><span>견적 시안</span></div><div><span>SCALE</span><span>1 : 50</span></div><div><span>UNIT</span><span>만 원 · 예시</span></div><div><span>DATE</span><span>2026.12.21</span></div></div></header>
+
+<section class="sec"><h2>01 · FLOOR PLAN — 방을 눌러 포함/제외</h2><div class="plan">
+<svg class="fp" viewBox="0 0 520 380" id="fp" role="group" aria-label="평면도">
+<g class="rm on" data-k="0" tabindex="0"><rect x="20" y="20" width="270" height="190"/><text x="155" y="108">거실</text><text class="s" x="155" y="130" id="s0"></text></g>
+<g class="rm on" data-k="1" tabindex="0"><rect x="290" y="20" width="210" height="130"/><text x="395" y="78">주방</text><text class="s" x="395" y="100" id="s1"></text></g>
+<g class="rm on" data-k="2" tabindex="0"><rect x="20" y="210" width="170" height="150"/><text x="105" y="278">안방</text><text class="s" x="105" y="300" id="s2"></text></g>
+<g class="rm" data-k="3" tabindex="0"><rect x="190" y="210" width="150" height="150"/><text x="265" y="278">작은방</text><text class="s" x="265" y="300" id="s3"></text></g>
+<g class="rm" data-k="4" tabindex="0"><rect x="290" y="150" width="210" height="60"/><text x="395" y="186">욕실</text><text class="s" x="395" y="203" id="s4"></text></g>
+<g class="rm" data-k="5" tabindex="0"><rect x="340" y="210" width="160" height="150"/><text x="420" y="278">베란다</text><text class="s" x="420" y="300" id="s5"></text></g>
+<path d="M140 20v-8M20 20h-8" stroke="#cfe3ff"/></svg>
+<div class="ctl"><label class="m">AREA 전용면적</label><div class="m" style="font-size:34px;color:#fff"><span id="py">25</span>평</div><input type="range" id="p" min="12" max="60" value="25" aria-label="평수">
+<label class="m">GRADE 마감 등급</label><div class="g" id="gr"></div>
+<label class="m">ESTIMATE 예상 비용</label><div class="big" id="tot"></div><div class="note" id="rng"></div>
+<div class="cta" style="margin-top:20px"><button class="btn" id="go">이 조건으로 방문 상담 신청</button></div><div class="done" id="done" style="margin-top:12px"></div></div></div></section>
+
+<section class="sec"><h2>02 · 공정별 내역</h2><table><thead><tr><th>공정</th><th>비중</th><th>금액(만 원)</th></tr></thead><tbody id="tb"></tbody><tfoot><tr><td colspan="2">합계</td><td id="sm"></td></tr></tfoot></table><p class="note" style="margin-top:10px">단가는 예시이며 철거 후 추가 공사가 생길 수 있습니다. 변경 전에 금액을 먼저 안내합니다.</p></section>
+
+<section class="sec"><h2>03 · 공사 일정표 (주)</h2><div class="gantt" id="gt"></div></section>
+<section class="sec" style="border:0"><h2>04 · NOTES</h2><p class="m" style="font-size:13px;max-width:56em">1. 이 도면은 시안용 예시이며 실제 견적서가 아닙니다. 2. 신청은 접수되지 않습니다. 3. 결 인테리어는 가상의 브랜드입니다. 4. 시공 사진과 후기는 실제 사례로 교체됩니다.</p></section></div>
+<script>
+const R=[["거실",.30,6],["주방",.2,8],["안방",.16,5],["작은방",.12,4],["욕실",.14,9],["베란다",.08,3]],GR=[["실속",1],["표준",1.25],["프리미엄",1.6]],PR=[["철거·폐기물",.1,0,1],["목공·도장",.28,1,3],["설비·전기",.22,2,4],["바닥·타일·도배",.4,3,6]];
+let on=new Set([0,1,2]),g=1;const $=i=>document.getElementById(i);
+function r(){const p=+$('p').value;$('py').textContent=p;
+const wsum=[...on].reduce((a,i)=>a+R[i][1]*R[i][2]/6,0),tot=Math.round(p*40*GR[g][1]*(on.size?(.35+wsum*1.25):0)/10)*10;
+document.querySelectorAll('.rm').forEach(e=>e.classList.toggle('on',on.has(+e.dataset.k)));
+R.forEach((x,i)=>$('s'+i).textContent=on.has(i)?Math.round(tot*(R[i][1]*R[i][2]/6)/(wsum||1)*.6/10)*10+'만':'제외');
+$('gr').innerHTML=GR.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==g}">${x[0]}</button>`).join('');
+$('tot').textContent=tot.toLocaleString()+'만';$('rng').textContent=`범위 ${Math.round(tot*.9/10)*10}만 ~ ${Math.round(tot*1.12/10)*10}만 원 · 선택한 방 ${on.size}곳 (예시)`;
+$('tb').innerHTML=PR.map(x=>`<tr><td>${x[0]}</td><td>${Math.round(x[1]*100)}%</td><td>${Math.round(tot*x[1]).toLocaleString()}</td></tr>`).join('');$('sm').textContent=tot.toLocaleString();
+const wk=Math.max(1,Math.round(2+p/12+on.size*.7));let h='<div></div>'+Array.from({length:8},(_,i)=>`<div class="h m">W${i+1}</div>`).join('');
+PR.forEach((x,i)=>{const st=Math.min(7,Math.round(i*wk/5)),len=Math.max(1,Math.round(wk*(i==0?.15:i==3?.35:.25)));h+=`<div>${x[0]}</div>`+Array.from({length:8},(_,c)=>`<div class="${c>=st&&c<st+len?'bar':''}"></div>`).join('')});$('gt').innerHTML=h}
+document.getElementById('fp').onclick=e=>{const g=e.target.closest('.rm');if(!g)return;const k=+g.dataset.k;on.has(k)?on.delete(k):on.add(k);r()};
+document.getElementById('fp').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.rm');if(g){e.preventDefault();const k=+g.dataset.k;on.has(k)?on.delete(k):on.add(k);r()}}};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=+b.dataset.i;r()};$('p').oninput=r;
+$('go').onclick=()=>{$('done').style.display='block';$('done').textContent=`${$('py').textContent}평 · ${on.size}개 공간 · ${GR[g][0]} 조건으로 상담이 접수된 것처럼 보여 드리는 시안이에요.`};r();
+</script><!--xq--><style>
+.xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#e6f0ff}
+.xq .k{font:600 12px/1 Consolas,"Courier New",Pretendard,monospace;letter-spacing:.14em;color:#8fb4ee;margin-bottom:14px}
+.xq h2{font:800 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#e6f0ff}
+.xq .sy{margin:0 0 56px}.xq .sy h2{margin-bottom:18px}.xq .sy ul{list-style:none;margin:0;padding:0;border-top:2px solid #e6f0ff}.xq .sy li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #cfe3ff;font-size:17px;line-height:1.6}.xq .sy li:before{content:"";flex:none;width:8px;height:8px;margin-top:11px;background:#ffe36e}
+.xq .qa{border-top:2px solid #e6f0ff}
+.xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #cfe3ff}
+.xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
+.xq .r p{margin:0;color:#8fb4ee;font-size:16px;line-height:1.7;max-width:40em}
+.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #ffe36e;font-size:16px;line-height:1.7;color:#e6f0ff}
+.xq .no b{font-weight:800}
+.xq .ex{margin-top:18px;font-size:13px;color:#8fb4ee}
+.xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#0a3d8f;color:#e6f0ff;border:1px solid #cfe3ff;border-radius:0;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xb.on{transform:translate(-50%,0)}
+.xb .tx{flex:1;min-width:0}
+.xb .xl{display:block;font:800 22px/1.2 Pretendard;letter-spacing:-.02em;}
+.xb .xh{display:block;font:700 12.5px/1.3 Pretendard;opacity:.8;margin-bottom:2px}
+.xb .xs{display:block;font-size:12.5px;line-height:1.35;opacity:.85;margin-top:2px}
+.xb button{flex:none;min-height:48px;padding:0 24px;border:0;background:#ffe36e;color:#0a3d8f;font:800 16px Pretendard;border-radius:0;cursor:pointer}
+body{padding-bottom:84px}
+@media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){.xb{transition:none}}
+</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><p class="k">이런 불편, 이 화면이 풀어 드립니다</p><h2>이런 적 있으셨다면</h2><ul><li>견적을 받으려면 먼저 방문 약속부터 잡아야 한다</li><li>총액만 있고 어느 공정에 얼마가 드는지 알 수 없다</li><li>어디까지 포함인지 몰라 업체끼리 비교가 안 된다</li></ul></div><p class="k">05 · FAQ — 상담 신청 전에</p><h2>방문 상담 전에 확인할 것</h2><div class="qa"><div class="r"><b>방문 상담은 비용이 드나요?</b><p>무료예요. 실측과 상담까지는 비용이 없고, 계약 전에는 어떤 결제도 하지 않아요.</p></div><div class="r"><b>도면 견적과 실제가 다르면요?</b><p>이 화면은 평수와 등급으로 계산한 범위예요. 실측 뒤 공정별 확정 견적서를 드리고, 숫자가 바뀐 이유를 항목마다 적어 드려요.</p></div><div class="r"><b>공사 중에 추가 비용이 생기나요?</b><p>견적서에 없는 공정은 승인 전에는 시작하지 않아요. 추가가 생기면 금액과 이유를 먼저 보내 드립니다.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 도배 한 칸, 전등 교체 같은 소규모 수리는 동네 시공 업체가 더 빠르고 저렴해요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">우리 집 공사, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+function st(){try{return {l:q('#tot').textContent,s:q('#rng').textContent,b:'방문 상담 신청'}}catch(e){return null}}
+function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
+function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
+var hide=["#go"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>

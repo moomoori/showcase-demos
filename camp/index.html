@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산마루 캠핑 · 배낭 패킹 시안 (예시)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#18241b;--pn:#1f2f23;--ln:#34493a;--tx:#e8efe6;--mu:#a3b5a6;--or:#ff7a1a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;word-break:keep-all;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.4'><path d='M-20 120C80 60 160 150 260 110S440 40 540 120'/><path d='M-20 160C80 100 160 190 260 150S440 80 540 160'/><path d='M-20 200C80 140 160 230 260 190S440 120 540 200'/><path d='M-20 300C100 260 180 360 280 320S460 250 540 320'/><path d='M-20 340C100 300 180 400 280 360S460 290 540 360'/><path d='M-20 380C100 340 180 440 280 400S460 330 540 400'/><circle cx='400' cy='430' r='30'/><circle cx='400' cy='430' r='60'/><circle cx='400' cy='430' r='90'/></svg>")}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:18px clamp(18px,4vw,56px);border-bottom:1px solid var(--ln)}
+.top b{font:400 28px Anton;letter-spacing:.08em}.top span{font-size:13px;color:var(--mu)}
+.app{display:grid;grid-template-columns:1fr minmax(300px,380px);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,44px) clamp(18px,4vw,56px)}
+h1{font:900 clamp(32px,4.6vw,56px)/1.05 Pretendard;letter-spacing:-.04em;grid-column:1/-1;max-width:14em}
+h1 em{font-style:normal;color:var(--or)}
+.sub{grid-column:1/-1;color:var(--mu);margin-top:-10px;max-width:38em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:12px}
+#cat{display:flex;flex-wrap:wrap;gap:8px}
+#cat label{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);padding:7px 12px;cursor:pointer;background:var(--pn);font-size:14px}
+#cat input{accent-color:var(--or)}
+.rg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu)}.rg input{accent-color:var(--or);width:140px}
+#gr{border-top:1px solid var(--ln)}
+.cd{display:grid;grid-template-columns:1fr 84px 96px 112px;gap:10px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--ln)}
+.cd h3{font-size:17px}.cd small{color:var(--mu);font-size:13px}
+.cd .w{font:700 22px 'Public Sans',Pretendard;color:var(--or);text-align:right}.cd .w i{font:600 12px Pretendard;color:var(--mu);font-style:normal}
+.cd .pr{font-weight:700;text-align:right}
+.cd button{border:2px solid var(--or);background:none;color:var(--or);padding:8px;font:800 14px Pretendard;cursor:pointer}
+.cd button.in{background:var(--or);color:#161616}
+.bag{background:var(--pn);border:1px solid var(--ln);padding:22px;position:sticky;top:16px;align-self:start}
+.bag h2{font:900 22px Pretendard}
+.pk{display:block;width:150px;margin:14px auto 6px}
+.nums{display:flex;justify-content:space-between;align-items:baseline}
+.nums b{font:400 52px Anton;line-height:1}.nums span{font-size:13px;color:var(--mu)}
+.wa{min-height:22px;font-size:14px;margin:6px 0 8px}
+.li{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding:7px 0;font-size:14px}.li button{background:none;border:0;color:var(--mu);cursor:pointer}
+.sum{border-top:2px solid var(--tx);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.sum b{font-size:22px}
+.go{width:100%;margin-top:12px;border:0;background:var(--or);color:#161616;padding:15px;font:900 16px Pretendard;cursor:pointer}
+.done{display:none;font-size:13px;color:#9be2b0;margin-top:8px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.bag{position:static}.cd{grid-template-columns:1fr 70px 100px}.cd button{grid-column:1/-1}}
+</style></head><body>
+<div class="top"><b>SANMARU</b><span>시안 예시 · 가상의 캠핑 쇼핑몰</span></div>
+<div class="app"><h1>배낭에 담으면 <em>무게</em>가 바로 계산돼요</h1><p class="sub">1박 백패킹 권장 한도를 8kg으로 가정한 예시예요. 장비를 담을수록 오른쪽 배낭이 차오릅니다.</p>
+<div><div class="ctl"><div id="cat"></div><label class="rg">최대 무게 <input type="range" id="mw" min="0.2" max="3.5" step="0.1" value="3.5" aria-label="최대 무게"><span><span id="mx">3.5</span>kg</span></label></div><div id="gr"></div></div>
+<aside class="bag"><h2>내 배낭</h2>
+<svg class="pk" viewBox="0 0 150 190" role="img" aria-label="배낭 그림, 담긴 무게만큼 채워집니다"><defs><clipPath id="cp"><path d="M30 60 Q30 20 75 20 Q120 20 120 60 V170 Q120 182 108 182 H42 Q30 182 30 170Z"/></clipPath></defs>
+<path d="M30 60 Q30 20 75 20 Q120 20 120 60 V170 Q120 182 108 182 H42 Q30 182 30 170Z" fill="#101a12" stroke="#a3b5a6" stroke-width="3"/>
+<g clip-path="url(#cp)"><rect id="fl" x="0" y="182" width="150" height="0" fill="#ff7a1a"/></g>
+<path d="M30 60 Q30 20 75 20 Q120 20 120 60V170Q120 182 108 182H42Q30 182 30 170Z" fill="none" stroke="#a3b5a6" stroke-width="3"/>
+<path d="M46 98 H104 V140 H46Z" fill="none" stroke="#e8efe6" stroke-width="3" opacity=".8"/><path d="M60 20 Q75 4 90 20" fill="none" stroke="#a3b5a6" stroke-width="4"/><path d="M30 80 Q8 110 28 150M120 80 Q142 110 122 150" fill="none" stroke="#a3b5a6" stroke-width="4"/></svg>
+<div class="nums"><b id="wt">0.0kg</b><span>한도 8.0kg</span></div><div class="wa" id="wa"></div><div id="ls"></div>
+<div class="sum"><span>합계 (예시 가격)</span><b id="tot">0원</b></div><button class="go" id="go" type="button">장비 주문하기</button><div class="done" id="done"></div></aside></div>
+<script>
+const P=[["텐트","2인 백패킹 텐트",159000,1.8,"3계절 · 설치 5분"],["텐트","4인 돔 텐트",279000,4.2,"가족용"],["침낭·매트","3계절 침낭",99000,1.1,"컴포트 5℃"],["침낭·매트","에어 매트",49000,0.5,"R값 3.2"],["조명","LED 랜턴",29000,0.1,"300루멘"],["조리","미니 버너",39000,0.2,"접이식"],["조리","티타늄 컵",19000,0.08,"450ml"],["가방","50L 배낭",129000,1.6,"등판 조절"],["조리","코펠 세트",45000,0.6,"2인용"],["가방","데이 팩 20L",59000,0.5,"방수"]];
+const CATS=[...new Set(P.map(p=>p[0]))];let on=new Set(CATS),mw=3.5,bag=[];const $=i=>document.getElementById(i),w=n=>n.toLocaleString()+"원";
+$('cat').innerHTML=CATS.map(c=>`<label><input type="checkbox" data-c="${c}" checked> ${c}</label>`).join('');
+function shop(){const L=P.map((p,i)=>[p,i]).filter(([p])=>on.has(p[0])&&p[3]<=mw).sort((a,b)=>a[0][3]-b[0][3]);
+$('gr').innerHTML=L.map(([p,i])=>`<article class="cd"><div><h3>${p[1]}</h3><small>${p[0]} · ${p[4]}</small></div><div class="w">${p[3]}<i> kg</i></div><div class="pr">${w(p[2])}</div><button type="button" data-i="${i}" class="${bag.includes(i)?'in':''}">${bag.includes(i)?'담김 ✓':'담기'}</button></article>`).join('')||'<p style="color:var(--mu);padding:16px 0">조건에 맞는 장비가 없어요.</p>';
+const tw=bag.reduce((a,i)=>a+P[i][3],0),tp=bag.reduce((a,i)=>a+P[i][2],0),pc=Math.min(1,tw/8);
+$('fl').setAttribute('y',182-162*pc);$('fl').setAttribute('height',162*pc);$('fl').setAttribute('fill',tw>8?'#e0322b':tw>6?'#ffb020':'#ff7a1a');
+$('wt').textContent=tw.toFixed(1)+'kg';$('wa').textContent=tw>8?'한도를 넘었어요. 무거운 장비를 빼 보세요.':tw>6?'꽤 무거워요. 6kg 아래면 오래 걷기 편해요.':bag.length?'가볍게 잘 꾸리고 있어요.':'장비를 담아 보세요.';
+$('ls').innerHTML=bag.map(i=>`<div class="li"><span>${P[i][1]} <small style="color:var(--mu)">${P[i][3]}kg</small></span><button type="button" data-r="${i}" aria-label="빼기">✕</button></div>`).join('');$('tot').textContent=w(tp)}
+$('cat').onchange=e=>{const c=e.target.dataset.c;e.target.checked?on.add(c):on.delete(c);shop()};
+$('mw').oninput=e=>{mw=+e.target.value;$('mx').textContent=mw.toFixed(1);shop()};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;bag.includes(i)?bag=bag.filter(x=>x!=i):bag.push(i);shop()};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;bag=bag.filter(x=>x!=+b.dataset.r);shop()};
+$('go').onclick=()=>{$('done').style.display='block';$('done').textContent=bag.length?'주문이 접수된 것처럼 보여 드리는 시안 화면이에요.':'먼저 장비를 담아 주세요.'};shop();
+</script><!--xq--><style>
+.xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#e8efe6}
+.xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#a3b5a6;margin-bottom:14px}
+.xq h2{font:900 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#e8efe6}
+.xq .sy{margin:0 0 56px}.xq .sy h2{margin-bottom:18px}.xq .sy ul{list-style:none;margin:0;padding:0;border-top:2px solid #e8efe6}.xq .sy li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #34493a;font-size:17px;line-height:1.6}.xq .sy li:before{content:"";flex:none;width:8px;height:8px;margin-top:11px;background:#ff7a1a}
+.xq .qa{border-top:2px solid #e8efe6}
+.xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #34493a}
+.xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
+.xq .r p{margin:0;color:#a3b5a6;font-size:16px;line-height:1.7;max-width:40em}
+.xq .no{margin:26px 0 0;padding-left:16px;border-left:4px solid #ff7a1a;font-size:16px;line-height:1.7;color:#e8efe6}
+.xq .no b{font-weight:800}
+.xq .ex{margin-top:18px;font-size:13px;color:#a3b5a6}
+.xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#1f2f23;color:#e8efe6;border:1px solid #34493a;border-radius:10px;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xb.on{transform:translate(-50%,0)}
+.xb .tx{flex:1;min-width:0}
+.xb .xl{display:block;font:800 22px/1.2 Pretendard;letter-spacing:-.02em;}
+.xb .xh{display:block;font:700 12.5px/1.3 Pretendard;opacity:.8;margin-bottom:2px}
+.xb .xs{display:block;font-size:12.5px;line-height:1.35;opacity:.85;margin-top:2px}
+.xb button{flex:none;min-height:48px;padding:0 24px;border:0;background:#ff7a1a;color:#18241b;font:800 16px Pretendard;border-radius:10px;cursor:pointer}
+body{padding-bottom:84px}
+@media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:16px 16px 0 0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){.xb{transition:none}}
+</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><p class="k">이런 불편, 이 화면이 풀어 드립니다</p><h2>이런 적 있으셨다면</h2><ul><li>장비를 담다 보면 배낭이 몇 kg인지 알 수 없다</li><li>가벼운 장비를 고르고 싶은데 무게 비교가 어렵다</li><li>가격 따로 무게 따로 찾아봐야 한다</li></ul></div><p class="k">주문 전 체크</p><h2>장비를 담기 전에 확인하세요</h2><div class="qa"><div class="r"><b>언제 받아 볼 수 있나요?</b><p>오후 2시 전 주문은 당일 출고하고, 보통 1~2일 안에 도착해요.</p></div><div class="r"><b>써 보고 안 맞으면 반품되나요?</b><p>사용하지 않은 장비는 7일 안에 반품돼요. 텐트는 한 번 쳐 본 뒤에도 교환할 수 있어요.</p></div><div class="r"><b>표시된 무게가 실제와 같나요?</b><p>본체와 기본 부속을 합친 실측 기준이에요. 수납 주머니와 팩 포함 여부는 장비마다 적어 두었어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 차에 싣고 가는 오토캠핑 위주라면 이 계산기는 필요 없어요. 무게보다 편한 장비가 맞아요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 배낭, 몇 kg일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+function st(){try{return {l:q('#tot').textContent,s:'배낭 '+q('#wt').textContent+' / 한도 8.0kg',b:'장비 주문하기'}}catch(e){return null}}
+function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
+function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
+var hide=["#go"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>
