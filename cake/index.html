@@ -152,14 +152,9 @@ swipeInit();
 <div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
-<section id="kx-biz"><h2>회사 행사·단체 주문</h2><p class="lead">개수와 수령일만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
-<form class="fm" id="kxf"><div><label for="kx1">행사명 또는 회사명</label><input id="kx1" required placeholder="예: 3팀 송년회"></div>
-<div><label for="kx2">필요한 개수</label><select id="kx2"><option>5개 이하</option><option>6~20개</option><option>21~50개</option><option>50개 이상</option></select></div>
-<div><label for="kx3">수령 희망일</label><input id="kx3" type="date"></div>
-<div><label for="kx4">연락받을 방법</label><input id="kx4" required placeholder="이메일 또는 전화번호"></div>
-<button type="submit">단체 주문 견적 요청</button><div class="ok" id="kxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+
 </div>
-<script>
+<script>document.addEventListener("DOMContentLoaded",function(){
 (function(){
 var ink='#3b1d27',$=function(i){return document.getElementById(i)};
 function cake(sh,cr,tiers,tp){var g='',y0=170,b=96;for(var i=0;i<tiers;i++){var w=b-i*26,x=100-w/2,y=y0-34*(i+1);
@@ -178,8 +173,8 @@ function tabs(){$('kxt').innerHTML=T.map(function(t,i){return '<button type="but
 $('kxt').onclick=function(e){var b=e.target.closest('button');if(b){tt=+b.dataset.i;tabs()}};tabs();
 $('kxf').onsubmit=function(e){e.preventDefault();$('kxok').style.display='block'};
 })();
-</script>
-<script>swipeInit();</script><!--/sec--><!--xq--><style>
+});</script>
+<script>document.addEventListener("DOMContentLoaded",function(){swipeInit();});</script><!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#3b1d27}
 .xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#6e4452;margin-bottom:14px}
 .xq h2{font:900 clamp(26px,3.2vw,38px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#3b1d27}
@@ -202,7 +197,12 @@ body{padding-bottom:84px}
 @media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:16px 16px 0 0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
 </style><section class="xq" aria-label="주문 전 확인"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>원하는 케이크를 말로 설명하기 어렵다</li><li>가격이 얼마인지 물어봐야만 알 수 있다</li><li>문구와 토핑을 주문한 뒤에는 바꾸기 어렵다</li></ul></div><h2>주문 누르기 전에 확인하세요</h2><div class="qa"><div class="r"><b>당일 주문도 되나요?</b><p>재료가 남아 있으면 오전 11시 전 주문은 당일 오후에 찾아가실 수 있어요. 3단은 하루 전에 주문해 주세요.</p></div><div class="r"><b>알레르기가 있어요</b><p>달걀·우유·밀이 들어가요. 견과류는 토핑마다 달라서 문구 칸 옆 메모에 적어 주시면 확인 전화를 드려요.</p></div><div class="r"><b>주문을 바꾸거나 취소하려면요?</b><p>제작 하루 전까지는 변경과 전액 환불이 돼요. 제작이 시작되면 문구와 수령 시간만 바꿀 수 있어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 택배 배송이나 냉동 발송이 필요한 분께는 맞지 않아요. 매장 방문 수령만 가능해요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
-</main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 케이크, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+<!--fm--><div class="kx"><section id="kx-biz"><h2>회사 행사·단체 주문</h2><p class="lead">개수와 수령일만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="kxf"><div><label for="kx1">행사명 또는 회사명</label><input id="kx1" required placeholder="예: 3팀 송년회"></div>
+<div><label for="kx2">필요한 개수</label><select id="kx2"><option>5개 이하</option><option>6~20개</option><option>21~50개</option><option>50개 이상</option></select></div>
+<div><label for="kx3">수령 희망일</label><input id="kx3" type="date"></div>
+<div><label for="kx4">연락받을 방법</label><input id="kx4" required placeholder="이메일 또는 전화번호"></div>
+<button type="submit">단체 주문 견적 요청</button><div class="ok" id="kxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section></div><!--/fm--></main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 케이크, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
 function st(){try{return {l:q('#tot').textContent,s:q('#det').textContent,b:'이 케이크로 주문'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;

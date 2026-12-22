@@ -101,6 +101,7 @@ swipeInit();
 .stp b{display:block;font-size:19px;color:#fff;margin:6px 0 6px}
 .stp p{font-size:14.5px;line-height:1.6;margin:0}
 .stp small{display:block;margin-top:8px;font:12px Consolas,"Courier New",Pretendard,monospace;color:#8fb4ee}
+@media(max-width:400px){.gt th,.gt td{padding:10px 6px!important;font-size:13px!important}.gt td:first-child{white-space:normal}}
 .gt th.cur,.gt td.cur{background:#ffe36e22;color:#fff}
 .gt th:last-child,.gt td:last-child{text-align:left}
 .gt td:first-child{color:#8fb4ee;white-space:nowrap}
@@ -158,24 +159,7 @@ swipeInit();
 </div>
 <div class="sw-nav"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 
-<section class="sec"><h2>08 · 방문 상담 신청 <span class="m">REQUEST</span></h2><p class="lead">평수와 희망 시기만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
-<form class="ixf" id="ixf"><div><label for="ix1">평수</label><input id="ix1" type="number" min="10" max="80" placeholder="예: 25" required></div>
-<div><label for="ix2">지역</label><select id="ix2"><option>서울</option><option>경기·인천</option><option>그 외</option></select></div>
-<div><label for="ix3">희망 착공 시기</label><select id="ix3"><option>1개월 안</option><option>2~3개월</option><option>아직 미정</option></select></div>
-<div><label for="ix4">연락받을 방법</label><input id="ix4" placeholder="이메일 또는 전화번호" required></div>
-<div class="full"><button type="submit">방문 상담 신청</button></div><div class="ok" id="ixok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
-</div>
-<!--/ixs-->
-<script>
-(function(){
-const g=document.getElementById('ixg'),gr=document.getElementById('gr');
-function sync(){const i=[...gr.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');g.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('cur',+e.dataset.c===i))}
-new MutationObserver(sync).observe(gr,{childList:true,subtree:true,attributes:true});sync();
-document.getElementById('ixf').onsubmit=e=>{e.preventDefault();document.getElementById('ixok').style.display='block'};
-if(typeof swipeInit==='function')swipeInit();
-})();
-</script>
-<section class="sec" style="border:0"><h2>09 · NOTES</h2><p class="m" style="font-size:13px;max-width:56em">1. 이 도면은 시안용 예시이며 실제 견적서가 아닙니다. 2. 신청은 접수되지 않습니다. 3. 결 인테리어는 가상의 브랜드입니다. 4. 시공 사진과 후기는 실제 사례로 교체됩니다.</p></section><!--/sec--></div>
+<!--/sec--></div>
 <script>
 const R=[["거실",.30,6],["주방",.2,8],["안방",.16,5],["작은방",.12,4],["욕실",.14,9],["베란다",.08,3]],GR=[["실속",1],["표준",1.25],["프리미엄",1.6]],PR=[["철거·폐기물",.1,0,1],["목공·도장",.28,1,3],["설비·전기",.22,2,4],["바닥·타일·도배",.4,3,6]];
 let on=new Set([0,1,2]),g=1;const $=i=>document.getElementById(i);
@@ -215,7 +199,24 @@ body{padding-bottom:84px}
 @media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
 </style><section class="xq" aria-label="주문 전 확인"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>견적을 받으려면 먼저 방문 약속부터 잡아야 한다</li><li>총액만 있고 어느 공정에 얼마가 드는지 알 수 없다</li><li>어디까지 포함인지 몰라 업체끼리 비교가 안 된다</li></ul></div><h2>방문 상담 전에 확인할 것</h2><div class="qa"><div class="r"><b>방문 상담은 비용이 드나요?</b><p>무료예요. 실측과 상담까지는 비용이 없고, 계약 전에는 어떤 결제도 하지 않아요.</p></div><div class="r"><b>도면 견적과 실제가 다르면요?</b><p>이 화면은 평수와 등급으로 계산한 범위예요. 실측 뒤 공정별 확정 견적서를 드리고, 숫자가 바뀐 이유를 항목마다 적어 드려요.</p></div><div class="r"><b>공사 중에 추가 비용이 생기나요?</b><p>견적서에 없는 공정은 승인 전에는 시작하지 않아요. 추가가 생기면 금액과 이유를 먼저 보내 드립니다.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 도배 한 칸, 전등 교체 같은 소규모 수리는 동네 시공 업체가 더 빠르고 저렴해요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
-</main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">우리 집 공사, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+<!--fm--><div class="ix"><section class="sec"><h2>08 · 방문 상담 신청 <span class="m">REQUEST</span></h2><p class="lead">평수와 희망 시기만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="ixf" id="ixf"><div><label for="ix1">평수</label><input id="ix1" type="number" min="10" max="80" placeholder="예: 25" required></div>
+<div><label for="ix2">지역</label><select id="ix2"><option>서울</option><option>경기·인천</option><option>그 외</option></select></div>
+<div><label for="ix3">희망 착공 시기</label><select id="ix3"><option>1개월 안</option><option>2~3개월</option><option>아직 미정</option></select></div>
+<div><label for="ix4">연락받을 방법</label><input id="ix4" placeholder="이메일 또는 전화번호" required></div>
+<div class="full"><button type="submit">방문 상담 신청</button></div><div class="ok" id="ixok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+</div>
+<!--/ixs-->
+<script>
+(function(){
+const g=document.getElementById('ixg'),gr=document.getElementById('gr');
+function sync(){const i=[...gr.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');g.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('cur',+e.dataset.c===i))}
+new MutationObserver(sync).observe(gr,{childList:true,subtree:true,attributes:true});sync();
+document.getElementById('ixf').onsubmit=e=>{e.preventDefault();document.getElementById('ixok').style.display='block'};
+if(typeof swipeInit==='function')swipeInit();
+})();
+</script>
+<section class="sec" style="border:0"><h2>09 · NOTES</h2><p class="m" style="font-size:13px;max-width:56em">1. 이 도면은 시안용 예시이며 실제 견적서가 아닙니다. 2. 신청은 접수되지 않습니다. 3. 결 인테리어는 가상의 브랜드입니다. 4. 시공 사진과 후기는 실제 사례로 교체됩니다.</p></section></div><!--/fm--></main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">우리 집 공사, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
 function st(){try{return {l:q('#tot').textContent,s:q('#rng').textContent,b:'방문 상담 신청'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;

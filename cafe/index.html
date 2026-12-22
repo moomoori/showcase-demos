@@ -174,14 +174,10 @@ swipeInit();
 <div class="in"><div><h3>이번 주 볶는 날 (예시)</h3><div class="tb"><div><span>화</span><span>에티오피아 · 과테말라</span></div><div><span>목</span><span>콜롬비아 · 브라질</span></div><div><span>토</span><span>신규 원두 · 선물 세트</span></div></div></div>
 <div><h3>수령·이용 안내 (예시)</h3><div class="tb"><div><span>매장 수령</span><span>화~토 11:00–18:00</span></div><div><span>택배 발송</span><span>볶은 다음 날</span></div><div><span>선물 포장</span><span>무료</span></div></div><p>가상의 로스터리라 주소와 전화번호는 표시하지 않았어요.</p></div></div></section>
 
-<section id="cx-biz"><h2>카페나 사무실에 정기로 납품받고 싶다면</h2><p class="lead">월 필요 수량과 연락 방법만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
-<form class="fm" id="cxf"><div><label for="cx1">업체명 또는 사무실 이름</label><input id="cx1" required placeholder="예: 새벽식당"></div>
-<div><label for="cx2">월 필요 수량</label><select id="cx2"><option>1kg 이하</option><option>1~3kg</option><option>3~10kg</option><option>10kg 이상</option></select></div>
-<div><label for="cx3">연락받을 방법</label><input id="cx3" required placeholder="이메일 또는 전화번호"></div>
-<button type="submit">납품 견적 요청</button><div class="ok" id="cxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section>
+
 </div>
 <!--/cxs-->
-<script>
+<script>document.addEventListener("DOMContentLoaded",function(){
 (function(){
 const L=[[9.7,200,'라이트','1차 크랙 직후에 꺼내서 산미와 꽃향을 살려요.'],[10.3,206,'미디엄 라이트','단맛이 올라오는 구간에서 꺼내요.'],[11.2,212,'미디엄','단맛과 산미의 균형을 맞춰요.'],[12,218,'미디엄 다크','쓴맛과 고소함이 앞에 나와요.'],[12.8,224,'다크','2차 크랙을 지난 뒤 꺼내서 묵직하게 만들어요.']];
 const base=[[0,200],[1.5,92],[4,132],[7,170],[8.7,196]];let lv=0;
@@ -201,7 +197,7 @@ document.getElementById('rsb').onclick=e=>{const b=e.target.closest('button');if
 document.getElementById('cxf').onsubmit=e=>{e.preventDefault();document.getElementById('cxok').style.display='block'};
 if(typeof swipeInit==='function')swipeInit();
 })();
-</script>
+});</script>
 <!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#f3ede4}
 .xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#b9a999;margin-bottom:14px}
@@ -225,7 +221,11 @@ body{padding-bottom:84px}
 @media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
 </style><section class="xq" aria-label="주문 전 확인"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>봉투를 열어 보니 분쇄가 내 머신과 맞지 않았다</li><li>정기배송을 신청했는데 언제 오는지 알 수 없다</li><li>원두 이름만으로는 맛이 짐작되지 않는다</li></ul></div><h2>받기 전에 가장 많이 묻는 세 가지</h2><div class="qa"><div class="r"><b>주문하면 언제 오나요?</b><p>주문 다음 날 볶아서 이틀 안에 보내요. 로스팅일은 봉투 라벨에 찍혀서 옵니다.</p></div><div class="r"><b>분쇄를 잘못 골랐어요</b><p>발송 전이면 문의 한 번으로 바꿔 드려요. 발송 뒤에는 다음 회차부터 바꿔 드립니다.</p></div><div class="r"><b>입맛에 안 맞으면요?</b><p>첫 봉투는 반쯤 마셔 보고 다른 원두로 한 번 교환해 드려요. 정기배송은 다음 회차 전에 건너뛰거나 해지할 수 있어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 에스프레소 머신 없이 캡슐만 쓰시는 분, 가장 싼 원두만 찾으시는 분께는 맞지 않아요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
-</main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 원두 구독, 월 얼마?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+<!--fm--><div class="cx"><section id="cx-biz"><h2>카페나 사무실에 정기로 납품받고 싶다면</h2><p class="lead">월 필요 수량과 연락 방법만 남겨 주세요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="cxf"><div><label for="cx1">업체명 또는 사무실 이름</label><input id="cx1" required placeholder="예: 새벽식당"></div>
+<div><label for="cx2">월 필요 수량</label><select id="cx2"><option>1kg 이하</option><option>1~3kg</option><option>3~10kg</option><option>10kg 이상</option></select></div>
+<div><label for="cx3">연락받을 방법</label><input id="cx3" required placeholder="이메일 또는 전화번호"></div>
+<button type="submit">납품 견적 요청</button><div class="ok" id="cxok" role="status">접수된 것처럼 보여 드리는 시안 화면이에요. 실제로 접수되지 않습니다.</div></form></section></div><!--/fm--></main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 원두 구독, 월 얼마?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
 function st(){try{var t=q('#tot');return {l:t.textContent,s:q('#det').textContent,b:'정기배송 신청'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;

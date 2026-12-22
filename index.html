@@ -43,20 +43,17 @@ label.ln{cursor:pointer;justify-content:flex-start}
 <script>
 const $=i=>document.getElementById(i);
 const TYPES={"개인사업자 종합소득세":["사업자등록증 사본","1년 매출 자료(카드·현금영수증)","사업용 계좌 거래내역","경비 증빙(세금계산서·영수증)","인건비 지급 내역","공제 증빙(보험료·기부금)"],"프리랜서 3.3% 신고":["지급명세서(원천징수 영수증)","통장 입금 내역","업무 관련 지출 영수증","공제 증빙(보험료·교육비)"],"법인 설립 상담":["대표자 신분증 사본","사무실 임대차계약서","주주·임원 명단","자본금 입금 통장 사본","정관 초안"]};
-const SL=["오전 10:00","오전 11:30","오후 2:00","오후 4:30"],X=new Set([1,3]);
-let docs=[];
+let docs=[],cur='';
 function ln(h){const d=document.createElement('div');d.className='ln';d.innerHTML=h;$('log').appendChild(d);return d}
 function start(){$('log').innerHTML='<div class="ln"><span>신고 유형을 고르면 서류가 찍혀요</span></div><div class="sk" style="width:70%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div><div class="bc"></div>';$('qt').textContent='1. 어떤 신고가 필요하세요?';$('sp').textContent='';$('rs').hidden=true;
 $('qr').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');$('qr').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)}}
-function pick(k){docs=TYPES[k];$('qr').innerHTML='';$('log').innerHTML='';ln(`<span>${k}</span>`);ln('<span>------------------------</span>');
+function pick(k){cur=k;docs=TYPES[k];$('qr').innerHTML='';$('log').innerHTML='';ln(`<span>${k}</span>`);ln('<span>------------------------</span>');
 docs.forEach((d,i)=>setTimeout(()=>{const l=document.createElement('label');l.className='ln';l.innerHTML=`<input type="checkbox" class="ck"><span>${d}</span>`;$('log').appendChild(l);if(i==docs.length-1)after()},i*220));
 $('qt').textContent='2. 챙긴 서류를 체크해 보세요';$('sp').textContent='모두 챙기지 못해도 상담은 신청할 수 있어요.'}
 function after(){const pt=document.createElement('div');pt.className='pt';pt.textContent=`준비 0/${docs.length}`;$('log').appendChild(pt);
 $('log').onchange=()=>{const c=$('log').querySelectorAll('.ck:checked').length;pt.textContent=`준비 ${c}/${docs.length}`+(c==docs.length?' · 모두 챙겼어요':'')};
-$('qt').textContent='3. 상담 시간을 골라 주세요';$('qr').innerHTML=SL.map((s,i)=>`<button type="button" data-i="${i}" ${X.has(i)?'disabled':''}>${s}</button>`).join('');
-$('qr').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const s=SL[+b.dataset.i];$('qr').innerHTML='';$('qt').textContent='접수 완료 화면 (시안)';
-const sep=document.createElement('div');sep.className='sep';$('log').appendChild(sep);ln(`<span>상담</span><span>${s}</span>`);ln('<span>접수된 것처럼 보여 드리는 시안이에요. 실제로 접수되지 않아요.</span>');
-const st=document.createElement('div');st.className='stamp';st.innerHTML='접수<br>(예시)';$('log').appendChild(st);const bc=document.createElement('div');bc.className='bc';$('log').appendChild(bc);$('rs').hidden=false}}
+$('qt').textContent='3. 이 서류로 상담을 신청해 보세요';$('qr').onclick=null;$('qr').innerHTML='<button type="button" id="go2">이 서류 목록으로 30분 상담 신청</button>';$('sp').textContent='서류를 다 챙기지 못해도 신청할 수 있어요.';
+$('go2').onclick=()=>{const f=$('tx2');if(f)f.value=/법인/.test(cur)?'법인':/프리랜서/.test(cur)?'프리랜서':'개인사업자';const a=$('tx-ask');if(a){a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('tx1').focus({preventScroll:true}),450)}$('rs').hidden=false}}
 $('rs').onclick=start;start();
 </script><!--sy--><section class="xq" aria-label="이런 적 있으셨다면" style="padding-bottom:0"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>어떤 서류가 필요한지 몰라 상담 때 다시 가져와야 한다</li><li>신고 유형마다 챙길 서류가 달라 헷갈린다</li><li>상담 시간을 전화로 맞추기 번거롭다</li></ul></div></section><!--/sy--><!--sec--><style>
 /* 옆으로 넘기기: 비슷한 카드 묶음만 */
@@ -200,11 +197,11 @@ body{padding-bottom:84px}.wrap{min-height:0!important}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
 </style><section class="xq" aria-label="주문 전 확인"><h2>상담을 잡기 전에 확인하세요</h2><div class="qa"><div class="r"><b>상담은 얼마나 걸리나요?</b><p>30분이에요. 서류를 다 못 챙겨도 괜찮고, 영수증에 체크한 만큼 먼저 봐 드려요.</p></div><div class="r"><b>수수료는 언제 정해지나요?</b><p>상담 때 거래 건수와 장부 상태를 보고 견적서로 먼저 드려요. 동의하기 전에는 비용이 생기지 않아요.</p></div><div class="r"><b>서류가 빠졌는데 신고 기한이 지나면요?</b><p>기한 후 신고도 가능하지만 가산세가 붙을 수 있어요. 그래서 기한 전에 빠진 서류부터 같이 확인해요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 법인 회계감사나 세무조사 대응이 필요하신 분께는 맞지 않아요. 그런 경우는 전담 법인을 안내해 드려요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
 <div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 서류, 뭐가 필요할까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
-function st(){try{var p=q('.pt');return {l:p?p.textContent:'신고 유형부터 골라 보세요',s:'필요한 서류가 영수증에 찍혀요',b:p?'상담 시간 고르기':'서류 확인하기'}}catch(e){return null}}
+function st(){try{var p=q('.pt');return {l:p?p.textContent:'신고 유형부터 골라 보세요',s:'필요한 서류가 영수증에 찍혀요',b:p?'30분 상담 신청':'서류 확인하기'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
 var hide=["#qr","#sp","#txf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
-B.onclick=function(){var p=q('.pt');(p?q('#sp'):q('#qr')).scrollIntoView({block:'center',behavior:'smooth'})};
+B.onclick=function(){var p=q('.pt');if(p){q('#tx-ask').scrollIntoView({block:'start',behavior:'smooth'})}else{q('#qr').scrollIntoView({block:'center',behavior:'smooth'})}};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--><!--fz--><style>
 .tq .fm{max-width:760px}
 .tq .fm fieldset{grid-column:1/-1;border:0;padding:0;margin:0}.tq .fm legend{font:700 13px Pretendard;color:#a9b4bf;margin-bottom:8px;padding:0}
