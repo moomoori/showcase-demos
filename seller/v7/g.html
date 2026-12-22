@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ko"><head><title>체크하면 영수증이 나옵니다 — ONPAGE</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/pretendard.woff2"><link rel="stylesheet" href="../../fonts/fonts.css"><style>html.fw{visibility:hidden}</style><script>(function(){var d=document.documentElement;d.className+=" fw";var s=function(){d.className=d.className.replace(" fw","")};setTimeout(s,2500);(document.fonts&&document.fonts.load?Promise.all([document.fonts.load("400 16px Pretendard"),document.fonts.load("900 16px Pretendard")]):Promise.reject()).then(s,s)})()</script><noscript><style>html.fw{visibility:visible}</style></noscript><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:Pretendard,system-ui,sans-serif}img{max-width:100%;height:auto;display:block}button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #1d6cff;outline-offset:2px}a,button,summary,label{-webkit-tap-highlight-color:transparent}.sr{position:absolute;left:-9999px}.lf{display:grid;gap:12px}.lf[hidden]{display:none}.lf fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.lf legend{padding:0;margin-bottom:6px;font-weight:700}.lf-m label{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:2px solid currentColor;border-radius:var(--lr,8px);cursor:pointer}.lf-f{display:grid;gap:6px;font-weight:700}.lf-f input{min-height:48px;padding:0 14px;border:2px solid currentColor;border-radius:var(--lr,8px);background:transparent;font-weight:500}.lf-ok{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}.lf-ok input,.lf-m input{width:20px;height:20px;accent-color:currentColor}.lf-e{margin:0;min-height:1.4em;font-weight:700;color:var(--err,#c4001a)}.lf-b{min-height:52px;border:0;border-radius:var(--lr,8px);font-weight:800;font-size:18px}.lf-note{margin:0;font-size:13px;opacity:.75}.lf-done{padding:6px 0}.lf-dt{font-size:24px;font-weight:800;margin:0 0 8px}.lf-done ol{margin:0;padding-left:20px;line-height:1.8}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><meta name="description" content="필요한 기능을 체크하면 제작비와 작업 일수가 영수증으로 계산됩니다. 수정 3회 포함. 기본 랜딩 190,000원부터이며 서브 화면은 한 장에 5만 원입니다."><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:title" content="체크하면 영수증이 나옵니다 — ONPAGE"><meta property="og:description" content="필요한 기능을 체크하면 제작비와 작업 일수가 영수증으로 계산됩니다. 수정 3회 포함. 기본 랜딩 190,000원부터이며 서브 화면은 한 장에 5만 원입니다."><meta property="og:image" content="https://moomoori.github.io/showcase-demos/seller/v7/img/cafe.webp"><meta property="og:url" content="https://moomoori.github.io/showcase-demos/seller/v7/g.html"><link rel="canonical" href="https://moomoori.github.io/showcase-demos/seller/v7/g.html">
+<style>
+:root{--lr:6px;--err:#c4001a;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+body{background:#dfe5e8;color:#10211a}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.04em;color:#10211a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header span{font-size:14px;color:#2d3d36}
+h1{margin:clamp(14px,3vw,36px) 0 18px;font-size:clamp(32px,5.4vw,68px);line-height:1.08;letter-spacing:-.05em;font-weight:900;word-break:keep-all;max-width:13em}
+h1 em{font-style:normal;color:#0a7a4b}
+.sub{margin:0 0 24px;font-size:clamp(16px,1.6vw,19px);max-width:36em;word-break:keep-all}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(18px,3vw,48px);align-items:start}
+.opts{background:#fff;border-radius:6px;padding:clamp(14px,2vw,24px)}
+.opts h2{margin:0 0 4px;font-size:20px}.opts>p{margin:0 0 12px;font-size:15px;color:#2d3d36}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #cfd8d3}
+.it:first-of-type{border-top:0}
+.it input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='4' fill='%23fff' stroke='%2310211a' stroke-width='2.5'/%3E%3C/svg%3E") center/28px 28px no-repeat;cursor:pointer}.it input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='5' fill='%230a7a4b'/%3E%3Cpath d='M7 14.5l4.8 4.8L21 9.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")}.it input[type=checkbox]:disabled{opacity:.6;cursor:default}
+.it label{font-weight:800;font-size:17px;cursor:pointer;display:block;min-height:44px;padding:4px 0}
+.it label small{display:block;font-weight:500;font-size:14px;color:#2d3d36}
+.it .pz{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.it.base{background:#eef3f0;margin:0 -8px;padding:10px 8px}.it.base .pz{color:#0a7a4b}
+.q{display:inline-flex;align-items:center;border:2px solid #10211a;border-radius:6px;margin-left:0}.it:has(.q){grid-template-columns:auto minmax(0,1fr) auto}.q button{flex:none;min-width:44px;width:44px;height:44px;border:0;background:transparent;font-size:22px;font-weight:700}.q output{min-width:30px;text-align:center;font-family:var(--mono);font-weight:700}
+.rc{position:sticky;top:12px;background:#fff;padding:22px 22px 36px;font-family:var(--mono);filter:drop-shadow(0 12px 18px #0003);
+-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 50% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 50% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat}
+.rc h2{margin:0;text-align:center;font:700 17px var(--mono);letter-spacing:.14em}
+.rc .sb{text-align:center;font-size:12px;color:#44544d;border-bottom:2px dashed #8a9a93;padding:6px 0 12px;margin-bottom:10px}
+.rc ul{list-style:none;margin:0;padding:0;font-size:14px}.rc li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.rc .tt{border-top:2px dashed #8a9a93;margin-top:10px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}.rc .tt b{font:800 30px var(--mono);letter-spacing:-.04em}
+.rc .dy{margin:8px 0 0;font-size:14px;display:flex;justify-content:space-between}
+.rc .pk{margin:10px 0 0;font-size:13px;color:#2d3d36}
+.go{width:100%;margin-top:14px;min-height:54px;border:0;border-radius:6px;background:#0a7a4b;color:#fff;font:800 18px Pretendard}
+.go:hover{background:#08613b}
+.bx{margin-top:14px;border-top:2px dashed #8a9a93;padding-top:12px;font-family:Pretendard}.bx[hidden]{display:none}.bx h3{margin:0 0 8px;font-size:18px}
+.bx .lf-m label,.bx .lf-f input{border-color:#10211a}.bx .lf-b{background:#10211a;color:#fff}.bx .lf-m label{padding:0 10px}
+.flw{margin-top:34px;padding:26px 0 6px;border-top:3px solid #10211a}.flw h2{margin:0 0 14px;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.05em;line-height:1.15}
+.flw .fl{--fb:#fff;--ff:#10211a;--fa:#0a7a4b;--fl:#10211a;--fm:#2d3d36;--fr:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+footer{padding:18px 0 28px;font-size:14px;color:#2d3d36}
+@media(max-width:900px){.g,.flw .fl{grid-template-columns:1fr}.rc{position:static}}
+@media(max-width:520px){.it{grid-template-columns:36px minmax(0,1fr)}.it .pz{grid-column:2}}
+.flw .fl{grid-template-columns:1fr!important;max-width:560px;margin-inline:auto;font-family:var(--mono)}.flw .fl-s{border-width:0 0 2px;border-style:dashed;border-radius:0}
+.mbar{display:none}@media(max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:#10211a;color:#fff;align-items:center;gap:10px;padding:10px 16px}.mbar b{flex:1;font-size:22px}.mbar button{min-height:48px;border:0;border-radius:6px;background:#fff;color:#10211a;font-weight:800;padding:0 16px}footer{padding-bottom:90px}}.zs{margin:36px auto 0;max-width:620px;background:#fff;padding:24px 26px 30px;font-family:var(--mono);border-top:10px solid #10211a}.zs h2{margin:0 0 4px;font:800 24px Pretendard;letter-spacing:-.03em}.zs p{margin:0 0 12px;font:400 14px/1.6 Pretendard;color:#2d3d36}.zs table{width:100%;border-collapse:collapse;font-size:14px}.zs td,.zs th{padding:7px 2px;border-bottom:1px dashed #8a9a93;text-align:right;white-space:nowrap}.zs th:first-child,.zs td:first-child,.zs td:nth-child(2),.zs th:nth-child(2){text-align:left}.zs .sum{display:flex;justify-content:space-between;margin-top:12px;font-size:20px;font-weight:800}.zs button{margin-top:14px;width:100%;min-height:50px;border:2px solid #10211a;border-radius:6px;background:#fff;font:800 16px Pretendard}</style></head><body><div class="w"><header><a class="logo" href="#top" aria-label="ONPAGE 처음으로">ONPAGE</a><span>시안 제작 19만 원부터</span></header>
+<main id="top"><h1>필요한 것만 체크하면 <em>영수증</em>이 나옵니다</h1>
+<p class="sub">매력적인 광고 잘 뽑는 것부터 판매이익 관리까지 한눈에 편하게 보이는 웹사이트 구축해드립니다. 기본 화면에 기능을 하나씩 더해 보세요. 금액과 작업 일수가 오른쪽 영수증에 바로 찍힙니다.</p>
+<div class="g"><section class="opts" aria-labelledby="oh"><h2 id="oh">기능 고르기</h2><p>기본 랜딩 1장은 항상 포함입니다. 수정 3회도 포함입니다.</p>
+<div class="it base"><input type="checkbox" checked disabled aria-label="기본 랜딩 1장 포함"><label>기본 랜딩 1장<small>모바일·PC, 주문·예약 버튼, 수정 3회</small></label><span class="pz">190,000원</span></div>
+<div class="it"><input type="checkbox" id="o1" data-p="80000" data-d="2" data-n="주문 표 연동(엑셀)"><label for="o1">주문 표 연동(엑셀)<small>주문이 시트에 한 줄씩 쌓입니다</small></label><span class="pz">+80,000원</span></div>
+<div class="it"><input type="checkbox" id="o2" data-p="120000" data-d="3" data-n="대시보드 화면"><label for="o2">대시보드 화면<small>매출·이익·인기 상품을 한 화면에</small></label><span class="pz">+120,000원</span></div>
+<div class="it"><input type="checkbox" id="o3" data-p="50000" data-d="1" data-n="남은 수량·품절 표시"><label for="o3">남은 수량·품절 표시<small>품절 문의 전화를 줄입니다</small></label><span class="pz">+50,000원</span></div>
+<div class="it"><input type="checkbox" id="o4" data-p="30000" data-d="1" data-n="후기 넘기기"><label for="o4">후기 넘기기(예시 문구 형식)<small>옆으로 넘기는 후기 카드</small></label><span class="pz">+30,000원</span></div>
+<div class="it"><input type="checkbox" id="o5" data-p="60000" data-d="2" data-n="광고 문구 작성"><label for="o5">광고 문구 작성<small>첫 화면 제목과 소개글</small></label><span class="pz">+60,000원</span></div>
+<div class="it"><input type="checkbox" id="o6" data-p="100000" data-d="1" data-n="원본 파일 전달"><label for="o6">원본 파일 전달<small>디자인·코드 원본 일체</small></label><span class="pz">+100,000원</span></div>
+<div class="it"><div class="q" role="group" aria-label="서브 화면 수"><button type="button" id="m" aria-label="서브 화면 줄이기">−</button><output id="sv" aria-live="polite">0</output><button type="button" id="pl" aria-label="서브 화면 늘리기">+</button></div><label>서브 화면 추가<small>한 장에 50,000원 · 최대 8장</small></label><span class="pz">+50,000원/장</span></div>
+</section>
+<aside class="rc" aria-label="견적 영수증" aria-live="polite"><h2>ONPAGE RECEIPT</h2><div class="sb">예시 견적 · 최종 금액은 상담에서 확정</div><ul id="ls"></ul><div class="tt"><span>합계</span><b id="tt">190,000원</b></div><p class="dy"><span>작업 일수</span><span id="dd">5일</span></p><p class="pk" id="pk"></p>
+<button class="go" id="go" type="button">이 영수증으로 상담 신청</button>
+<div class="bx" id="bx" hidden><h3>견적을 받아 보세요</h3><form class="lf" novalidate>
+  <fieldset class="lf-m"><legend>연락 받을 방법</legend>
+    <label><input type="radio" name="m" value="kakao" checked> 카카오톡</label>
+    <label><input type="radio" name="m" value="tel"> 전화</label>
+    <label><input type="radio" name="m" value="mail"> 이메일</label>
+  </fieldset>
+  <label class="lf-f">이름 또는 가게 이름<input name="n" autocomplete="organization" placeholder="예: 새벽제빵소"></label>
+  <label class="lf-f"><span class="lf-cl">연락처</span><input name="c" inputmode="text" autocomplete="off" placeholder="010-0000-0000"></label>
+  <label class="lf-ok"><input type="checkbox" name="p"> 답변을 드릴 목적으로만 연락처를 쓰는 데 동의합니다.</label>
+  <p class="lf-e" role="alert" aria-live="assertive"></p>
+  <button type="submit" class="lf-b">상담 신청</button>
+  <p class="lf-note">시안 화면이라 입력한 내용은 어디로도 전송되지 않습니다.</p>
+</form>
+<div class="lf-done" hidden tabindex="-1">
+  <p class="lf-dt">접수됐습니다.</p>
+  <ol><li>문의하신 당일에 답변드립니다.</li><li>업종과 필요한 화면을 확인해 견적을 확정합니다.</li><li>확정 후 시안을 시작하고, 수정은 3회까지 포함입니다.</li></ol>
+</div>
+</div></aside></div>
+<section class="zs" aria-labelledby="zh"><h2 id="zh">하루 정산 영수증</h2><p>주문 표 연동을 고르면 손님 주문이 이렇게 한 줄씩 찍히고, 아래에서 남는 돈까지 계산됩니다(예시).</p><table><thead><tr><th scope="col">시간</th><th scope="col">상품</th><th scope="col">매출</th><th scope="col">이익</th></tr></thead><tbody id="zt"></tbody></table><div class="sum"><span>남는 돈</span><span id="zp" aria-live="polite"></span></div><button type="button" id="zb">주문 1건 찍기</button></section></main><aside class="mbar" aria-label="합계"><b id="mt">190,000원</b><button type="button" id="mb">상담 신청</button></aside>
+<footer>수정 3회 포함 · 문의 당일 답변 · 예시 계산이며 최종 금액은 상담에서 확정합니다</footer></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},w=function(n){return n.toLocaleString("ko-KR")+"원"},sv=0;
+function up(){var t=190000,d=5,h='<li><span>기본 랜딩 1장</span><span>190,000</span></li>';
+document.querySelectorAll(".opts input[data-p]").forEach(function(c){if(c.checked){t+=+c.dataset.p;d+=+c.dataset.d;h+='<li><span>'+c.dataset.n+'</span><span>'+(+c.dataset.p).toLocaleString("ko-KR")+'</span></li>'}});
+if(sv){t+=sv*50000;d+=sv;h+='<li><span>서브 화면 ×'+sv+'</span><span>'+(sv*50000).toLocaleString("ko-KR")+'</span></li>'}
+$("ls").innerHTML=h;$("tt").textContent=w(t);$("mt").textContent=w(t);$("dd").textContent=d+"일";$("sv").textContent=sv;
+$("pk").textContent=t<400000?"STANDARD 구간(190,000원~)에 가깝습니다.":t<800000?"DELUXE 구간(490,000원 안팎)에 가깝습니다.":"PREMIUM 구간(890,000원 안팎)에 가깝습니다."}
+document.querySelectorAll(".opts input[data-p]").forEach(function(c){c.addEventListener("change",up)});
+$("m").onclick=function(){sv=Math.max(0,sv-1);up()};$("pl").onclick=function(){sv=Math.min(8,sv+1);up()};
+$("go").onclick=function(){var x=$("bx");x.hidden=!x.hidden;$("go").textContent=x.hidden?"이 영수증으로 상담 신청":"신청 창 닫기";if(!x.hidden){x.querySelector("input[name=n]").focus()}};
+$("mb").onclick=function(){if($("bx").hidden)$("go").click();$("bx").scrollIntoView({block:"center"})};up()})();
+</script><script>document.querySelectorAll(".lf").forEach(function(f){
+  var cl=f.querySelector(".lf-cl"),ci=f.elements.c,done=f.nextElementSibling;
+  function sync(){var m=f.elements.m.value;cl.textContent=m=="mail"?"이메일":"연락처";ci.placeholder=m=="mail"?"name@example.com":"010-0000-0000";ci.inputMode=m=="mail"?"email":"tel";}
+  f.querySelectorAll("[name=m]").forEach(function(r){r.addEventListener("change",sync)});sync();
+  f.addEventListener("submit",function(e){e.preventDefault();var err=f.querySelector(".lf-e"),v=ci.value.trim(),m=f.elements.m.value,msg="";
+    if(!f.elements.n.value.trim())msg="이름 또는 가게 이름을 입력해 주세요.";
+    else if(m=="mail"?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v))msg=m=="mail"?"이메일 형식을 확인해 주세요.":"전화번호 형식을 확인해 주세요. 예: 010-0000-0000";
+    else if(!f.elements.p.checked)msg="연락처 사용 동의에 체크해 주세요.";
+    err.textContent=msg;if(msg){return}
+    f.hidden=true;done.hidden=false;done.focus();});
+});
+</script><script>(function(){var won=function(n){return n.toLocaleString("ko-KR")+"원"},$=function(i){return document.getElementById(i)};var P=[["원두 200g",18000,7200],["드립백 10개",12000,4800],["케냐 200g",19000,8000]],H=["09:12","10:40","12:05","13:31","15:02","17:45","19:20"],n=0,p=0;
+function add(){if(n>=H.length){$("zt").innerHTML="";n=0;p=0}var x=P[n%3],g=x[1]-x[2];p+=g;$("zt").insertAdjacentHTML("beforeend","<tr><td>"+H[n]+"</td><td>"+x[0]+"</td><td>"+x[1].toLocaleString("ko-KR")+"</td><td>"+g.toLocaleString("ko-KR")+"</td></tr>");n++;$("zp").textContent=won(p)}
+add();add();add();$("zb").onclick=add})();</script></body></html>

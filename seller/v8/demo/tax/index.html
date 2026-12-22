@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="신고 유형을 고르면 필요한 서류가 영수증으로 찍히고, 30분 상담을 바로 신청하는 세무사무소 홈페이지 시안(예시)입니다."><meta name="theme-color" content="#2f3a45"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%232f3a45%27/%3E%3Cpath d=%27M9 6h14v20l-3-2-4 2-4-2-3 2z%27 fill=%27%23ffcf40%27/%3E%3C/svg%3E"><title>바른숫자 세무회계 · 서류 접수 시안 (예시)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="바른숫자 세무회계 · 서류 접수 시안 (예시)"><meta property="og:description" content="신고 유형을 고르면 필요한 서류가 영수증으로 찍히고, 30분 상담을 바로 신청하는 세무사무소 홈페이지 시안(예시)입니다."><meta property="og:image" content="https://moomoori.github.io/showcase-demos/seller/v6/img/tax.webp"><meta property="og:url" content="https://moomoori.github.io/showcase-demos/tax/"><link rel="canonical" href="https://moomoori.github.io/showcase-demos/tax/"><link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/pretendard.woff2"><link rel="stylesheet" href="../../../../fonts/fonts.css">
+<style>
+:root{--desk:#2f3a45;--ink:#1c1f23;--red:#d1261b;--paper:#ffffff;--mu:#a9b4bf}
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard,sans-serif;background:var(--desk);color:#eef2f6;line-height:1.55;word-break:keep-all;min-height:100vh}
+.nav{display:flex;justify-content:space-between;align-items:baseline;padding:18px clamp(18px,4vw,56px)}
+.nav b{font:900 20px Pretendard}.nav b i{font-style:normal;color:#ffcf40}.nav span{font-size:13px;color:var(--mu)}
+.wrap{display:grid;grid-template-columns:1fr minmax(320px,400px);gap:clamp(24px,5vw,88px);max-width:1120px;margin:0 auto;padding:clamp(12px,3vw,40px) clamp(18px,4vw,56px) 70px;align-items:start;min-height:0}
+h1{font:900 clamp(32px,4.1vw,56px)/1.08 Pretendard;letter-spacing:-.04em;text-wrap:balance}
+h1 em{font-style:normal;color:#ffcf40}
+.lead{margin-top:14px;color:var(--mu);max-width:30em}
+.q{margin-top:26px}.q h2{font-size:14px;color:var(--mu);margin-bottom:10px;font-weight:600}
+#qr{display:flex;flex-wrap:wrap;gap:8px}
+#qr button{border:2px solid #ffcf40;background:none;color:#ffcf40;padding:11px 18px;font:800 16px Pretendard;cursor:pointer}
+#qr button:hover:not([disabled]){background:#ffcf40;color:#1c1f23}
+#qr button[disabled]{border-color:#5d6a77;color:#7f8c99;cursor:not-allowed;text-decoration:line-through}
+.step{margin-top:6px;font-size:13px;color:var(--mu)}
+.rc{position:relative;background:var(--paper);color:var(--ink);font-family:Consolas,'Courier New',Pretendard,monospace;padding:26px 22px 40px;filter:drop-shadow(0 18px 24px #0006);min-height:420px;
+-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat}
+.rc h2{text-align:center;font:700 18px Consolas,Pretendard,monospace;letter-spacing:.1em}.rc .sb{text-align:center;font-size:12px;color:#555;border-bottom:2px dashed #999;padding:6px 0 12px;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px;animation:pr .35s both}
+@keyframes pr{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ln{animation:none}}
+.ck{appearance:none;width:16px;height:16px;border:2px solid var(--ink);margin:2px 8px 0 0;flex:none;cursor:pointer;position:relative}
+.ck:checked:after{content:"";position:absolute;left:3px;top:-1px;width:4px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(40deg)}
+label.ln{cursor:pointer;justify-content:flex-start}
+.pt{font-size:13px;border-top:2px dashed #999;margin-top:12px;padding-top:10px;text-align:right}
+.sep{border-top:2px dashed #999;margin:10px 0}
+.stamp{margin:16px auto 0;width:max-content;border:4px solid var(--red);color:var(--red);font:900 22px Pretendard;padding:6px 16px;transform:rotate(-7deg);text-align:center;line-height:1.2;animation:st .3s both}
+@keyframes st{from{opacity:0;transform:rotate(-7deg) scale(1.6)}to{opacity:1;transform:rotate(-7deg)}}
+.bc{height:34px;margin:16px 0 0;background:repeating-linear-gradient(90deg,#1c1f23 0 2px,#fff 2px 4px,#1c1f23 4px 5px,#fff 5px 8px)}
+.sk{height:10px;background:#e3e6ea;margin:12px 0}.rs{margin-top:16px}.rs button{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;font:600 14px Pretendard}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.rc{order:2;min-height:300px}}
+</style><style>.sw-nav button,.sw-p,.sw-n{min-width:44px;min-height:44px}.sw-nav button{width:44px!important;height:44px!important}.qty button{width:44px!important;height:44px!important}input[type=range]{height:44px}</style><style>.nav,.top{padding-inline:max(clamp(18px,4vw,56px),calc(50vw - 590px + clamp(18px,4vw,56px)))}.smp{color:#5c6470;animation:none}.smp:before{content:"";width:16px;height:16px;border:2px dashed #8a929c;margin:2px 8px 0 0;flex:none}.smp span{flex:1}@media(max-width:860px){.rc{width:100%;max-width:520px;margin-inline:auto}}</style><style>.smp{color:#39414b}@media(max-width:600px){.ts{display:none}.q{margin-top:16px}}</style></head><body>
+<main><header class="nav"><b>바른<i>숫자</i> 세무회계</b><span>시안 예시 · 가상의 세무사무소</span></header>
+<div class="wrap"><div><h1>서류, <em>영수증&nbsp;한&nbsp;장</em>으로 끝내세요</h1><p class="lead">신고 유형을 누르면 영수증에 필요한 서류가 한 줄씩 찍혀요. 챙긴 서류를 체크하고 상담 시간을 고르면 접수 도장이 찍힙니다. 서류 목록·시간은 예시예요.</p>
+<noscript><p class="lead" style="color:#ffcf40">이 화면은 자바스크립트가 켜져 있어야 서류 영수증과 상담 신청이 동작해요.</p></noscript><ul class="ts" aria-label="상담 약속(예시)"><li>첫 상담 30분 무료</li><li>견적서 먼저, 동의 전 비용 없음</li><li>서류 못 챙겨도 상담 가능</li></ul><p class="hl"><a href="#tx-ask">서류 확인 없이 바로 상담 신청하기</a></p><div class="q"><h2 id="qt">1. 어떤 신고가 필요하세요?</h2><div id="qr"></div><div class="step" id="sp"></div></div>
+<div class="rs"><button type="button" id="rs" hidden>처음부터 다시</button></div></div>
+<section class="rc" aria-label="서류 영수증" aria-live="polite"><h2>BARUN RECEIPT</h2><div class="sb">예시 화면 · 실제 접수 아님<br>2026-12-21</div><div id="log"></div></section></div>
+<script>
+const $=i=>document.getElementById(i);
+const TYPES={"개인사업자 종합소득세":["사업자등록증 사본","1년 매출 자료(카드·현금영수증)","사업용 계좌 거래내역","경비 증빙(세금계산서·영수증)","인건비 지급 내역","공제 증빙(보험료·기부금)"],"프리랜서 3.3% 신고":["지급명세서(원천징수 영수증)","통장 입금 내역","업무 관련 지출 영수증","공제 증빙(보험료·교육비)"],"법인 설립 상담":["대표자 신분증 사본","사무실 임대차계약서","주주·임원 명단","자본금 입금 통장 사본","정관 초안"]};
+let docs=[],cur='';
+function ln(h){const d=document.createElement('div');d.className='ln';d.innerHTML=h;$('log').appendChild(d);return d}
+function start(){$('log').innerHTML='<div class="ln"><span>신고 유형을 고르면 서류가 찍혀요</span></div><div class="ln smp"><span>사업자등록증 사본</span></div><div class="ln smp"><span>1년 매출 자료</span></div><div class="ln smp"><span>사업용 계좌 거래내역</span></div><div class="ln smp"><span>경비 증빙</span></div><div class="ln smp"><span>공제 증빙</span></div><div class="bc"></div>';$('qt').textContent='1. 어떤 신고가 필요하세요?';$('sp').textContent='';$('rs').hidden=true;
+$('qr').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');$('qr').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)}}
+function pick(k){cur=k;docs=TYPES[k];$('qr').innerHTML='';$('log').innerHTML='';ln(`<span>${k}</span>`);ln('<span>------------------------</span>');
+docs.forEach((d,i)=>setTimeout(()=>{const l=document.createElement('label');l.className='ln';l.innerHTML=`<input type="checkbox" class="ck"><span>${d}</span>`;$('log').appendChild(l);if(i==docs.length-1)after()},i*220));
+$('qt').textContent='2. 챙긴 서류를 체크해 보세요';$('sp').textContent='모두 챙기지 못해도 상담은 신청할 수 있어요.'}
+function after(){const pt=document.createElement('div');pt.className='pt';pt.textContent=`준비 0/${docs.length}`;$('log').appendChild(pt);
+$('log').onchange=()=>{const c=$('log').querySelectorAll('.ck:checked').length;pt.textContent=`준비 ${c}/${docs.length}`+(c==docs.length?' · 모두 챙겼어요':'')};
+$('qt').textContent='3. 이 서류로 상담을 신청해 보세요';$('qr').onclick=null;$('qr').innerHTML='<button type="button" id="go2">이 서류 목록으로 30분 상담 신청</button>';$('sp').textContent='서류를 다 챙기지 못해도 신청할 수 있어요.';
+$('go2').onclick=()=>{const f=$('tx2');if(f)f.value=/법인/.test(cur)?'법인':/프리랜서/.test(cur)?'프리랜서':'개인사업자';const a=$('tx-ask');if(a){a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('tx1').focus({preventScroll:true}),450)}$('rs').hidden=false}}
+$('rs').onclick=start;start();
+</script><!--sy--><section class="xq" aria-label="이런 적 있으셨다면" style="padding-bottom:0"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>어떤 서류가 필요한지 몰라 상담 때 다시 가져와야 한다</li><li>신고 유형마다 챙길 서류가 달라 헷갈린다</li><li>상담 시간을 전화로 맞추기 번거롭다</li></ul></div></section><!--/sy--><!--sec--><style>
+/* 옆으로 넘기기: 비슷한 카드 묶음만 */
+[data-sw]{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--cw);gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--bleed,0px)*-1);padding:2px var(--bleed,0px) 6px;scroll-padding-inline:var(--bleed,0px)}
+[data-sw]::-webkit-scrollbar{display:none}
+[data-sw]>*{scroll-snap-align:start;min-width:0}
+.sw-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sw-cnt{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7}
+.sw-cnt b{opacity:1}
+.sw-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;opacity:.75;display:grid;place-items:center;transition:opacity .2s}
+.sw-nav button:hover{opacity:1}
+.sw-nav button:disabled{opacity:.2;cursor:default}
+.sw-nav svg{width:16px;height:16px}
+.sw-nav.solo{display:none}
+</style><script>
+// 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
+function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  if(!sw.hasAttribute('tabindex')){sw.tabIndex=0;sw.setAttribute('role','region');const h=(sw.closest('section')||document).querySelector('h2');sw.setAttribute('aria-label',(h?h.textContent:'목록')+' 옆으로 넘기기');sw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nav.querySelector('.sw-n').click()}else if(e.key==='ArrowLeft'){e.preventDefault();nav.querySelector('.sw-p').click()}})}
+  const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
+  const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
+    nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
+    nav.querySelector('.sw-p').disabled=sw.scrollLeft<4;nav.querySelector('.sw-n').disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  if(!sw._sw){sw._sw=1;nav.querySelector('.sw-p').onclick=()=>sw.scrollBy({left:-step(),behavior:'smooth'});nav.querySelector('.sw-n').onclick=()=>sw.scrollBy({left:step(),behavior:'smooth'});
+    sw.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd)}
+  if(!sw._mo){sw._mo=new MutationObserver(ms=>{if(ms.some(m=>m.target===sw||m.attributeName==='hidden')){sw.scrollLeft=0;requestAnimationFrame(upd)}});sw._mo.observe(sw,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+  sw._upd=upd;upd()})}
+swipeInit();
+</script><style>
+.ts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;font-size:15px;font-weight:700;color:#eef2f6}@media(max-width:860px){.rc{max-width:520px}}
+.hl{margin:14px 0 0}.hl a{display:inline-flex;align-items:center;min-height:44px;color:#ffcf40;font-weight:800;text-decoration:underline;text-underline-offset:4px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ts li:before{content:"";display:inline-block;width:8px;height:8px;background:#ffcf40;margin-right:8px}
+:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
+.tq .cta{margin:26px 0 0}.tq .cta button,.tq .btn{border:0;background:#ffcf40;color:#1c1f23;padding:0 28px;min-height:52px;font:900 16px Pretendard;cursor:pointer}.tq .cta small{display:block;margin-top:8px;color:#a9b4bf;font-size:13px}
+.tq{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,56px);color:#eef2f6}
+.tq section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid #4c5a68}
+.tq h2{font:900 clamp(26px,3.4vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin:0 0 8px}
+.tq .lead{color:#a9b4bf;max-width:38em;margin:0 0 24px}
+.tq .cal button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:12px 4px;border:0;border-bottom:1px dashed #c8ccd2;background:none;font:inherit;font-size:14px;color:#1c1f23;cursor:pointer;text-align:left;min-height:48px;align-items:center}
+.tq .cal button b{flex:none;min-width:70px}.tq .cal button span{text-align:right}
+.tq .cal button[aria-pressed=true]{background:#1c1f23;color:#fff}
+.tq .dd{border:2px solid #ffcf40;padding:clamp(20px,3vw,32px);min-height:100%}
+.tq .dl{font-size:14px;color:#a9b4bf;font-weight:700}.tq .dn2{font:900 clamp(56px,9vw,104px)/1 Pretendard;color:#ffcf40;letter-spacing:-.04em;margin:6px 0}
+.tq .dw{font:800 22px/1.3 Pretendard}.tq .dt{margin:12px 0 0;color:#a9b4bf;font-size:15px;line-height:1.7}
+.wrap{max-width:1180px!important}.tq{max-width:1180px!important}
+.tq .pp{background:#fff;color:#1c1f23;font-family:Consolas,"Courier New",Pretendard,monospace;padding:24px 22px;max-width:560px}
+.tq .pp h3{margin:0 0 4px;text-align:center;font:700 16px Consolas,"Courier New",Pretendard,monospace;letter-spacing:.1em}
+.tq .pp .sb{text-align:center;font-size:12px;color:#555;border-bottom:2px dashed #999;padding:4px 0 12px;margin-bottom:8px}
+.tq .cal div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #c8ccd2;font-size:14px}
+.tq .cal b{flex:none;min-width:62px}.tq .cal span{text-align:right}
+.tq .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.tq .fe .row{margin-bottom:16px}.tq .fe label{display:block;font-weight:700;margin-bottom:8px}
+.tq .fe select{width:100%;padding:12px;font:700 16px Pretendard;border:2px solid #ffcf40;background:#2f3a45;color:#fff;border-radius:0}
+.tq .fe input[type=range]{width:100%;accent-color:#ffcf40}
+.tq .ln{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.tq .tt{display:flex;justify-content:space-between;border-top:2px dashed #999;margin-top:8px;padding-top:12px;font-weight:700}.tq .tt b{font-size:24px}
+.tq [data-sw]{--cw:calc((100% - 32px)/3);--gap:16px}
+.tq .sp{background:#fff;color:#1c1f23;padding:22px;border-top:6px solid #d1261b;min-height:180px}
+.tq .sp .n{font:900 40px/1 Pretendard;color:#d1261b;margin-bottom:8px}.tq .sp h3{font:800 19px Pretendard;margin:0 0 6px}.tq .sp p{margin:0;font-size:15px;color:#444}
+.tq .rv{background:#fff;color:#1c1f23;padding:22px;border-top:6px solid #ffcf40;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.tq .rv q{display:block;font:800 19px/1.45 Pretendard;letter-spacing:-.02em;quotes:none}.tq .rv span{font-size:13px;color:#555}
+.tq .fm{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;max-width:760px}
+.tq .fm label{display:block;font:700 13px Pretendard;color:#a9b4bf;margin-bottom:6px}
+.tq .fm input,.tq .fm select{width:100%;border:0;border-bottom:2px solid #eef2f6;background:transparent;padding:10px 2px;font:600 17px Pretendard;color:#eef2f6;border-radius:0}
+.tq .fm select option{color:#1c1f23}
+.tq .fm .w2{grid-column:1/-1}
+.tq .fm button{grid-column:1/-1;justify-self:start;border:0;background:#ffcf40;color:#1c1f23;padding:15px 30px;font:900 16px Pretendard;cursor:pointer}
+.tq .fm .ok{grid-column:1/-1;display:none;font-weight:700;color:#ffcf40}
+@media(max-width:860px){.tq .two{grid-template-columns:1fr}.tq [data-sw],.tq #txrv{--cw:78%;--bleed:18px}.tq .fm{grid-template-columns:1fr}}
+</style>
+<div class="tq">
+<section id="tx-cal"><h2>놓치기 쉬운 신고 일정</h2><p class="lead">일반적인 기준이에요. 업종과 상황에 따라 날짜가 달라질 수 있어서 상담 때 내 일정으로 다시 짚어 드려요. 항목을 눌러 보세요.</p>
+<div class="two"><div class="pp" role="group" aria-label="신고 일정 영수증"><h3>BARUN CALENDAR</h3><div class="sb">예시 화면 · 일반 기준</div><div class="cal" id="txcal"></div></div>
+<div class="dd" aria-live="polite"><div class="dl">다음 신고까지</div><div class="dn2" id="txdd"></div><div class="dw" id="txdw"></div><p class="dt" id="txdt"></p></div></div></section>
+
+<section id="tx-fee"><h2>수수료는 어떻게 정해질까요</h2><p class="lead">월 거래 건수와 직원 수에 따라 달라져요. 아래는 계산 방식을 보여 드리는 예시이고 실제 견적은 상담에서 서류를 보고 드려요.</p>
+<div class="two"><div class="fe"><div class="row"><label for="txk">사업 유형</label><select id="txk"><option value="0">개인사업자(간이)</option><option value="1" selected>개인사업자(일반)</option><option value="2">법인</option></select></div>
+<div class="row"><label for="txn">월 거래 건수 <b id="txnv">50</b>건</label><input type="range" id="txn" min="10" max="300" step="10" value="50"></div>
+<div class="row"><label for="txe">직원 수 <b id="txev">0</b>명</label><input type="range" id="txe" min="0" max="10" value="0"></div></div>
+<div class="pp" aria-live="polite"><h3>ESTIMATE</h3><div class="sb">예시 견적 · 실제와 다를 수 있음</div><div id="txl"></div><div class="tt"><span>월 기장료(예시)</span><b id="txt"></b></div></div></div><p class="cta"><button type="button" id="txgo">이 조건으로 30분 상담 신청</button><small>고른 사업 유형이 신청서에 그대로 넘어가요.</small></p></section>
+
+<section id="tx-step"><h2>상담부터 신고까지</h2><p class="lead">처음 맡기실 때 거치는 순서예요.</p>
+<div data-sw id="txst">
+<div class="sp"><div class="n">1</div><h3>상담 30분</h3><p>서류를 체크한 만큼 먼저 보고, 맡기실지 정하기 전에는 비용이 없어요.</p></div>
+<div class="sp"><div class="n">2</div><h3>견적서</h3><p>거래 건수와 장부 상태를 보고 문서로 견적을 드려요.</p></div>
+<div class="sp"><div class="n">3</div><h3>자료 전달</h3><p>카드·계좌·세금계산서는 연결하고, 종이 영수증은 사진으로 받아요.</p></div>
+<div class="sp"><div class="n">4</div><h3>기장·신고</h3><p>일정이 되면 먼저 연락드리고, 신고 결과를 문서로 보내요.</p></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="tx-rev"><h2>맡기신 분들 이야기</h2><p class="lead">아래 후기는 시안용 예시 문장이며 실제 후기가 아닙니다.</p>
+<div data-sw id="txrv">
+<div class="rv"><q>서류 목록을 먼저 받아서 뭘 챙겨야 하는지 헤매지 않았어요.</q><span>김* 님 · 카페 운영 (예시)</span></div>
+<div class="rv"><q>비용이 어떻게 정해지는지 처음부터 문서로 보여 줘서 안심됐어요.</q><span>이* 님 · 온라인 쇼핑몰 (예시)</span></div>
+<div class="rv"><q>신고 기한 전에 먼저 연락이 와서 놓치지 않았어요.</q><span>박* 님 · 프리랜서 (예시)</span></div>
+<div class="rv"><q>30분 상담에서 부족한 서류만 콕 집어 줘서 빨랐어요.</q><span>최* 님 · 학원 운영 (예시)</span></div>
+</div>
+<div class="sw-nav" aria-hidden="false"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},w=function(n){return Math.round(n).toLocaleString()+'원'},B=[60000,90000,200000],N=['개인사업자(간이)','개인사업자(일반)','법인'];
+(function(){var d=new Date(),e=document.querySelector('.rc .sb');if(e)e.innerHTML='예시 화면 · 실제 접수 아님<br>'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)})();
+var CAL=[["매월 10일","원천세 신고·납부(직원이 있는 경우)",function(n){var d=new Date(n.getFullYear(),n.getMonth(),10);return d<n?new Date(n.getFullYear(),n.getMonth()+1,10):d},"직원에게 급여를 준 달의 다음 달 10일까지 신고·납부해요. 직원이 없으면 해당 없어요."],["1월 25일","부가가치세 확정 신고(2기)",function(n){return nx(n,0,25)},"7~12월 거래분을 신고해요. 매출·매입 세금계산서와 카드 내역을 모아 두세요."],["3월 31일","법인세 신고(12월 결산 법인)",function(n){return nx(n,2,31)},"12월 결산 법인은 결산 후 3개월 안에 신고해요. 결산 자료를 미리 정리해 두면 빨라요."],["5월 31일","종합소득세 신고(개인사업자)",function(n){return nx(n,4,31)},"전년도 1~12월 소득을 신고해요. 성실신고 확인 대상은 6월 30일까지예요. 경비 증빙과 공제 서류를 챙겨 두세요."],["7월 25일","부가가치세 확정 신고(1기)",function(n){return nx(n,6,25)},"1~6월 거래분을 신고해요. 일반과세자 기준이에요."]];
+function nx(n,m,d){var t=new Date(n.getFullYear(),m,d);return t<new Date(n.getFullYear(),n.getMonth(),n.getDate())?new Date(n.getFullYear()+1,m,d):t}
+var now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),cs=0,best=1e9;CAL.forEach(function(c,i){var k=c[2](td)-td;if(k<best){best=k;cs=i}});
+function cal(){$('txcal').innerHTML=CAL.map(function(c,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==cs)+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></button>'}).join('');
+var c=CAL[cs],dd=c[2](td),k=Math.round((dd-td)/864e5);$('txdd').textContent=k==0?'오늘':'D-'+k;$('txdw').textContent=c[1];$('txdt').textContent=(dd.getMonth()+1)+'월 '+dd.getDate()+'일 · '+c[3]+' (일반 기준 예시, 휴일이면 다음 영업일)'}
+$('txcal').onclick=function(e){var b=e.target.closest('button');if(b){cs=+b.dataset.i;cal()}};cal();
+function fee(){var k=+$('txk').value,n=+$('txn').value,e=+$('txe').value;$('txnv').textContent=n;$('txev').textContent=e;
+var b=B[k],a=Math.max(0,n-50)*300,p=e*15000;
+$('txl').innerHTML='<div class="ln"><span>기본('+N[k]+')</span><span>'+w(b)+'</span></div><div class="ln"><span>건수 추가(50건 초과분)</span><span>'+w(a)+'</span></div><div class="ln"><span>직원 급여 처리</span><span>'+w(p)+'</span></div>';
+$('txt').textContent=w(b+a+p)}
+['txk','txn','txe'].forEach(function(i){$(i).oninput=fee});fee();
+$('txgo').onclick=function(){var f=$('tx2');if(f)f.value=$('txk').value==='2'?'법인':'개인사업자';var a=$('tx-ask');if(a){a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(function(){$('tx1').focus({preventScroll:true})},400)}};
+})();
+</script>
+<script>swipeInit();</script><!--/sec--><!--xq--><style>
+.xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#ffffff}
+.xq .k{font:600 12px/1 Consolas,"Courier New",Pretendard,monospace;letter-spacing:.14em;color:#a9b4bf;margin-bottom:14px}
+.xq h2{font:900 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#ffffff}
+.xq .sy{margin:0 0 56px}.xq .sy h2{margin-bottom:18px}.xq .sy ul{list-style:none;margin:0;padding:0;border-top:2px solid #ffffff}.xq .sy li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #4c5a68;font-size:17px;line-height:1.6}.xq .sy li:before{content:"";flex:none;width:8px;height:8px;margin-top:11px;background:#d1261b}
+.xq .qa{border-top:2px solid #ffffff}
+.xq .r{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:8px 40px;padding:20px 0;border-bottom:1px solid #4c5a68}
+.xq .r b{font:800 18px/1.4 Pretendard;letter-spacing:-.02em}
+.xq .r p{margin:0;color:#a9b4bf;font-size:16px;line-height:1.7;max-width:40em}
+.xq .no{margin:26px 0 0;padding-top:14px;border-top:4px solid #d1261b;font-size:16px;line-height:1.7;color:#ffffff}
+.xq .no b{font-weight:800}
+.xq .ex{margin-top:18px;font-size:13px;color:#a9b4bf}
+.xb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:18px;width:min(720px,calc(100vw - 24px));padding:10px 10px 10px 22px;background:#ffffff;color:#1c1f23;border:none;border-radius:0;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.xb.on{transform:translate(-50%,0)}
+.xb .tx{flex:1;min-width:0}
+.xb .xl{display:block;font:800 22px/1.2 Pretendard;letter-spacing:-.02em;}
+.xb .xh{display:block;font:700 12.5px/1.3 Pretendard;opacity:.8;margin-bottom:2px}
+.xb .xs{display:block;font-size:12.5px;line-height:1.35;opacity:.85;margin-top:2px}
+.xb button{flex:none;min-height:48px;padding:0 24px;border:0;background:#d1261b;color:#fff;font:800 16px Pretendard;border-radius:0;cursor:pointer}
+body{padding-bottom:84px}.wrap{min-height:0!important}
+@media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){.xb{transition:none}}
+</style><section class="xq" aria-label="주문 전 확인"><h2>상담을 잡기 전에 확인하세요</h2><div class="qa"><div class="r"><b>상담은 얼마나 걸리나요?</b><p>30분이에요. 서류를 다 못 챙겨도 괜찮고, 영수증에 체크한 만큼 먼저 봐 드려요.</p></div><div class="r"><b>수수료는 언제 정해지나요?</b><p>상담 때 거래 건수와 장부 상태를 보고 견적서로 먼저 드려요. 동의하기 전에는 비용이 생기지 않아요.</p></div><div class="r"><b>서류가 빠졌는데 신고 기한이 지나면요?</b><p>기한 후 신고도 가능하지만 가산세가 붙을 수 있어요. 그래서 기한 전에 빠진 서류부터 같이 확인해요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 법인 회계감사나 세무조사 대응이 필요하신 분께는 맞지 않아요. 그런 경우는 전담 법인을 안내해 드려요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 서류, 뭐가 필요할까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+function st(){try{var p=q('.pt');return {l:p?p.textContent:'신고 유형부터 골라 보세요',s:'필요한 서류가 영수증에 찍혀요',b:p?'30분 상담 신청':'서류 확인하기'}}catch(e){return null}}
+function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
+function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
+var hide=["#qr","#sp","#txf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
+B.onclick=function(){var p=q('.pt');if(p){q('#tx-ask').scrollIntoView({block:'start',behavior:'smooth'})}else{q('#qr').scrollIntoView({block:'center',behavior:'smooth'})}};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--><!--fz--><style>
+.tq .fm{max-width:760px}
+.tq .fm fieldset{grid-column:1/-1;border:0;padding:0;margin:0}.tq .fm legend{font:700 13px Pretendard;color:#a9b4bf;margin-bottom:8px;padding:0}
+.tq .ch{display:flex;gap:8px;flex-wrap:wrap}.tq .ch label{margin:0}
+.tq .ch input{position:absolute;opacity:0;width:1px;height:1px}
+.tq .ch span{display:inline-block;border:2px solid #eef2f6;padding:0 20px;min-height:48px;line-height:44px;font:700 16px Pretendard;color:#eef2f6;cursor:pointer}
+.tq .ch input:checked+span{background:#ffcf40;border-color:#ffcf40;color:#1c1f23}
+.tq .ch input:focus-visible+span{outline:3px solid #ffcf40;outline-offset:3px}
+.tq .fm input,.tq .fm select{min-height:48px}
+.tq .fm .er{grid-column:1/-1;margin:-6px 0 0;color:#ff9b8f;font-size:14px;font-weight:700;min-height:0}
+.tq .fm .pv{grid-column:1/-1;margin:0;font-size:13px;color:#a9b4bf;line-height:1.6}
+.tq .dn{display:none;max-width:560px;background:#fff;color:#1c1f23;font-family:Consolas,"Courier New",Pretendard,monospace;padding:24px 22px}
+.tq .dn h3{margin:0 0 4px;text-align:center;font:700 16px Consolas,"Courier New",Pretendard,monospace;letter-spacing:.1em}
+.tq .dn .sb{text-align:center;font-size:12px;color:#555;border-bottom:2px dashed #999;padding:4px 0 12px;margin-bottom:8px}
+.tq .dn ol{margin:0;padding-left:22px;font-size:14px;line-height:1.9}
+.tq .dn .stamp{margin:18px auto 0;width:max-content;border:4px solid #d1261b;color:#d1261b;font:900 20px Pretendard;padding:6px 16px;transform:rotate(-6deg);text-align:center;line-height:1.2}
+.tq .dn button{display:block;margin:16px auto 0;background:none;border:0;text-decoration:underline;font:600 14px Pretendard;color:#444;cursor:pointer;min-height:44px}
+</style>
+<div class="tq"><section id="tx-ask" aria-labelledby="txh"><h2 id="txh">30분 상담 신청</h2><p class="lead">이름과 연락받을 방법만 적어 주세요. 서류는 상담 후에 챙겨도 돼요. 시안이라 실제로 접수되지는 않아요.</p>
+<form class="fm" id="txf" novalidate><div><label for="tx1">이름 또는 상호</label><input id="tx1" autocomplete="name" required placeholder="예: 새벽식당"></div>
+<div><label for="tx2">사업 유형</label><select id="tx2"><option style="background:#2f3a45;color:#eef2f6">개인사업자</option><option style="background:#2f3a45;color:#eef2f6">법인</option><option style="background:#2f3a45;color:#eef2f6">프리랜서</option><option style="background:#2f3a45;color:#eef2f6">창업 준비</option></select></div>
+<fieldset><legend>연락받을 방법</legend><div class="ch" id="txm"><label><input type="radio" name="txm" value="tel" checked><span>전화</span></label><label><input type="radio" name="txm" value="kakao"><span>카카오톡</span></label><label><input type="radio" name="txm" value="mail"><span>이메일</span></label></div></fieldset>
+<div class="w2"><label for="tx3" id="txl3">전화번호</label><input id="tx3" type="tel" inputmode="tel" autocomplete="tel" required placeholder="예: 010-0000-0000" aria-describedby="txer"></div>
+<p class="er" id="txer" role="alert"></p>
+<button type="submit">30분 무료 상담 신청</button>
+<p class="pv">연락처는 상담 연락에만 쓰고, 상담이 끝나면 지워요(예시 문구). 시안 화면이라 입력한 내용은 어디에도 저장되거나 전송되지 않아요.</p></form>
+<div class="dn" id="txdn" role="status" tabindex="-1"><h3>BARUN RECEIPT</h3><div class="sb">접수 완료 화면 · 예시</div><ol><li id="txs1"></li><li>접수한 방법으로 영업일 1일 안에 연락드려요(예시).</li><li>상담 전에 유형별 서류 목록을 먼저 보내 드려요.</li><li>30분 상담 후 견적서를 문서로 드려요.</li></ol><div class="stamp">접수<br>(예시)</div><button type="button" id="txre">다시 작성하기</button></div></section></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},M={tel:['전화번호','tel','tel','예: 010-0000-0000'],kakao:['카카오톡 아이디 또는 연락처','text','text','예: barun_kim'],mail:['이메일','email','email','예: name@example.com']};
+function mode(){var m=document.querySelector('input[name=txm]:checked').value,d=M[m],i=$('tx3');$('txl3').textContent=d[0];i.type=d[1];i.inputMode=d[2];i.placeholder=d[3];i.autocomplete=m=='tel'?'tel':m=='mail'?'email':'off';$('txer').textContent=''}
+$('txm').onchange=mode;
+function bad(m,v){if(!v)return '연락처를 입력해 주세요.';if(m=='tel'&&!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g,'')))return '전화번호 형식이 맞는지 확인해 주세요. 예: 010-0000-0000';if(m=='mail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return '이메일 형식이 맞는지 확인해 주세요.';if(m=='kakao'&&v.length<2)return '카카오톡 아이디를 2자 이상 적어 주세요.';return ''}
+$('txf').onsubmit=function(e){e.preventDefault();var n=$('tx1').value.trim(),m=document.querySelector('input[name=txm]:checked').value,v=$('tx3').value.trim(),er=!n?'이름 또는 상호를 입력해 주세요.':bad(m,v);
+if(er){$('txer').textContent=er;(!n?$('tx1'):$('tx3')).focus();return}
+$('txer').textContent='';$('txs1').textContent=n+' 님, '+$('tx2').value+' 상담 신청이 접수된 것처럼 보여 드려요.';$('txf').style.display='none';var d=$('txdn');d.style.display='block';d.focus()};
+$('txre').onclick=function(){$('txdn').style.display='none';$('txf').style.display='';$('tx1').focus()};
+})();
+</script>
+</main><footer class="ft"><b>바른숫자 세무회계</b><p>가상의 세무사무소를 가정한 홈페이지 시안입니다. 후기·금액·일정 설명은 모두 예시이며 실제 세무 자문이 아닙니다. 실제 신고 일정과 수수료는 상담에서 확정됩니다.</p></footer><style>.ft{max-width:1180px;margin:0 auto;padding:36px clamp(18px,4vw,56px) 110px;border-top:1px solid #4c5a68;color:#a9b4bf;font-size:13px;line-height:1.7}.ft b{display:block;color:#eef2f6;font-size:15px;margin-bottom:6px}.ft p{margin:0;max-width:44em}@media(max-width:700px){.ft{padding-bottom:120px}}</style><!--/fz--></body></html>
