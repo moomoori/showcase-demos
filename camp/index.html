@@ -20,7 +20,7 @@ h1 em{font-style:normal;color:var(--or)}
 .rg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu)}.rg input{accent-color:var(--or);width:140px}
 #gr{border-top:1px solid var(--ln)}
 .cd{display:grid;grid-template-columns:1fr 84px 96px 112px;gap:10px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--ln)}
-.cd h3{font-size:17px}.cd small{color:var(--mu);font-size:13px}
+.cd h2{font-size:17px}.cd small{color:var(--mu);font-size:13px}
 .cd .w{font:700 22px 'Public Sans',Pretendard;color:var(--or);text-align:right}.cd .w i{font:600 12px Pretendard;color:var(--mu);font-style:normal}
 .cd .pr{font-weight:700;text-align:right}
 .cd button{border:2px solid var(--or);background:none;color:var(--or);padding:8px;font:800 14px Pretendard;cursor:pointer}
@@ -36,7 +36,7 @@ h1 em{font-style:normal;color:var(--or)}
 .go{width:100%;margin-top:12px;border:0;background:var(--or);color:#161616;padding:15px;font:900 16px Pretendard;cursor:pointer}
 .done{display:none;font-size:13px;color:#9be2b0;margin-top:8px}
 @media(max-width:860px){.app{grid-template-columns:1fr}.bag{position:static}.cd{grid-template-columns:1fr 70px 100px}.cd button{grid-column:1/-1}}
-</style></head><body>
+</style></head><body><main>
 <div class="top"><b>SANMARU</b><span>시안 예시 · 가상의 캠핑 쇼핑몰</span></div>
 <div class="app"><h1>배낭에 담으면 <em>무게</em>가 바로 계산돼요</h1><p class="sub">1박 백패킹 권장 한도를 8kg으로 가정한 예시예요. 장비를 담을수록 오른쪽 배낭이 차오릅니다.</p>
 <div><div class="ctl"><div id="cat"></div><label class="rg">최대 무게 <input type="range" id="mw" min="0.2" max="3.5" step="0.1" value="3.5" aria-label="최대 무게"><span><span id="mx">3.5</span>kg</span></label></div><div id="gr"></div></div>
@@ -53,7 +53,7 @@ const P=[["텐트","2인 백패킹 텐트",159000,1.8,"3계절 · 설치 5분"],
 const CATS=[...new Set(P.map(p=>p[0]))];let on=new Set(CATS),mw=3.5,bag=[];const $=i=>document.getElementById(i),w=n=>n.toLocaleString()+"원";
 $('cat').innerHTML=CATS.map(c=>`<label><input type="checkbox" data-c="${c}" checked> ${c}</label>`).join('');
 function shop(){const L=P.map((p,i)=>[p,i]).filter(([p])=>on.has(p[0])&&p[3]<=mw).sort((a,b)=>a[0][3]-b[0][3]);
-$('gr').innerHTML=L.map(([p,i])=>`<article class="cd"><div><h3>${p[1]}</h3><small>${p[0]} · ${p[4]}</small></div><div class="w">${p[3]}<i> kg</i></div><div class="pr">${w(p[2])}</div><button type="button" data-i="${i}" class="${bag.includes(i)?'in':''}">${bag.includes(i)?'담김 ✓':'담기'}</button></article>`).join('')||'<p style="color:var(--mu);padding:16px 0">조건에 맞는 장비가 없어요.</p>';
+$('gr').innerHTML=L.map(([p,i])=>`<article class="cd"><div><h2>${p[1]}</h2><small>${p[0]} · ${p[4]}</small></div><div class="w">${p[3]}<i> kg</i></div><div class="pr">${w(p[2])}</div><button type="button" data-i="${i}" class="${bag.includes(i)?'in':''}">${bag.includes(i)?'담김 ✓':'담기'}</button></article>`).join('')||'<p style="color:var(--mu);padding:16px 0">조건에 맞는 장비가 없어요.</p>';
 const tw=bag.reduce((a,i)=>a+P[i][3],0),tp=bag.reduce((a,i)=>a+P[i][2],0),pc=Math.min(1,tw/8);
 $('fl').setAttribute('y',182-162*pc);$('fl').setAttribute('height',162*pc);$('fl').setAttribute('fill',tw>8?'#e0322b':tw>6?'#ffb020':'#ff7a1a');
 $('wt').textContent=tw.toFixed(1)+'kg';$('wa').textContent=tw>8?'한도를 넘었어요. 무거운 장비를 빼 보세요.':tw>6?'꽤 무거워요. 6kg 아래면 오래 걷기 편해요.':bag.length?'가볍게 잘 꾸리고 있어요.':'장비를 담아 보세요.';
@@ -79,6 +79,7 @@ $('go').onclick=()=>{$('done').style.display='block';$('done').textContent=bag.l
 </style><script>
 // 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
 function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  if(!sw.hasAttribute('tabindex')){sw.tabIndex=0;sw.setAttribute('role','region');const h=(sw.closest('section')||document).querySelector('h2');sw.setAttribute('aria-label',(h?h.textContent:'목록')+' 옆으로 넘기기');sw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nav.querySelector('.sw-n').click()}else if(e.key==='ArrowLeft'){e.preventDefault();nav.querySelector('.sw-p').click()}})}
   const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
   const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
     nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
@@ -172,7 +173,7 @@ $('mxr').oninput=rent;rent();
 $('cmf').onsubmit=function(e){e.preventDefault();$('mxok').style.display='block'};
 })();
 </script>
-<!--/sec--><!--xq--><style>
+<script>swipeInit();</script><!--/sec--><!--xq--><style>
 .xq{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(18px,4vw,56px) 40px;color:#e8efe6}
 .xq .k{font:600 12px/1 Pretendard;letter-spacing:.14em;color:#a3b5a6;margin-bottom:14px}
 .xq h2{font:900 clamp(24px,3vw,34px)/1.2 Pretendard;letter-spacing:-.03em;margin:0 0 26px;color:#e8efe6}
@@ -194,11 +195,22 @@ $('cmf').onsubmit=function(e){e.preventDefault();$('mxok').style.display='block'
 body{padding-bottom:84px}
 @media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:16px 16px 0 0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
-</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><p class="k">이런 불편, 이 화면이 풀어 드립니다</p><h2>이런 적 있으셨다면</h2><ul><li>장비를 담다 보면 배낭이 몇 kg인지 알 수 없다</li><li>가벼운 장비를 고르고 싶은데 무게 비교가 어렵다</li><li>가격 따로 무게 따로 찾아봐야 한다</li></ul></div><p class="k">주문 전 체크</p><h2>장비를 담기 전에 확인하세요</h2><div class="qa"><div class="r"><b>언제 받아 볼 수 있나요?</b><p>오후 2시 전 주문은 당일 출고하고, 보통 1~2일 안에 도착해요.</p></div><div class="r"><b>써 보고 안 맞으면 반품되나요?</b><p>사용하지 않은 장비는 7일 안에 반품돼요. 텐트는 한 번 쳐 본 뒤에도 교환할 수 있어요.</p></div><div class="r"><b>표시된 무게가 실제와 같나요?</b><p>본체와 기본 부속을 합친 실측 기준이에요. 수납 주머니와 팩 포함 여부는 장비마다 적어 두었어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 차에 싣고 가는 오토캠핑 위주라면 이 계산기는 필요 없어요. 무게보다 편한 장비가 맞아요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
-<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 배낭, 몇 kg일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>장비를 담다 보면 배낭이 몇 kg인지 알 수 없다</li><li>가벼운 장비를 고르고 싶은데 무게 비교가 어렵다</li><li>가격 따로 무게 따로 찾아봐야 한다</li></ul></div><h2>장비를 담기 전에 확인하세요</h2><div class="qa"><div class="r"><b>언제 받아 볼 수 있나요?</b><p>오후 2시 전 주문은 당일 출고하고, 보통 1~2일 안에 도착해요.</p></div><div class="r"><b>써 보고 안 맞으면 반품되나요?</b><p>사용하지 않은 장비는 7일 안에 반품돼요. 텐트는 한 번 쳐 본 뒤에도 교환할 수 있어요.</p></div><div class="r"><b>표시된 무게가 실제와 같나요?</b><p>본체와 기본 부속을 합친 실측 기준이에요. 수납 주머니와 팩 포함 여부는 장비마다 적어 두었어요.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 차에 싣고 가는 오토캠핑 위주라면 이 계산기는 필요 없어요. 무게보다 편한 장비가 맞아요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+</main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">내 배낭, 몇 kg일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
 function st(){try{return {l:q('#tot').textContent,s:'배낭 '+q('#wt').textContent+' / 한도 8.0kg',b:'장비 주문하기'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
 var hide=["#go","#cmf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--><!--tt--><style>main button:not(.sw-p):not(.sw-n),main select,main input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><style>form .er{margin:8px 0 0;font-weight:700;font-size:14px;color:#c2243f}form .pv{margin:12px 0 0;font-size:13px;opacity:.75;line-height:1.6;grid-column:1/-1}</style>
+<script>
+(function(){
+document.querySelectorAll('form').forEach(function(f){
+var c=f.querySelector('input[placeholder*="전화"]');if(!c)return;
+var er=document.createElement('p');er.className='er';er.setAttribute('role','alert');er.style.gridColumn='1/-1';
+var pv=document.createElement('p');pv.className='pv';pv.textContent='연락처는 상담 연락에만 쓰고, 상담이 끝나면 지워요(예시 문구). 시안 화면이라 입력한 내용은 어디에도 저장되거나 전송되지 않아요.';
+var b=f.querySelector('button[type=submit]');b.after(er);er.after(pv);c.autocomplete='tel';
+f.addEventListener('submit',function(e){var v=c.value.trim(),ok=/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g,''))||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+if(!ok){e.preventDefault();e.stopImmediatePropagation();er.textContent='연락처 형식이 맞는지 확인해 주세요. 예: 010-0000-0000 또는 name@example.com';c.focus()}else er.textContent=''},true)})})();
+</script>
+<!--/tt--></body></html>

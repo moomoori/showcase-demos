@@ -36,7 +36,7 @@ tfoot td{font-weight:800;color:#fff}
 .done{display:none;border:1px solid var(--hl);color:var(--hl);padding:10px 14px;font-weight:700}
 .note{font-size:12px;color:var(--dim)}
 @media(max-width:860px){.plan{grid-template-columns:1fr}header{grid-template-columns:1fr}header .tb{border-left:0;border-top:2px solid var(--ln)}.gantt{font-size:11px;grid-template-columns:70px repeat(8,1fr)}}
-</style></head><body>
+</style></head><body><main>
 <div class="frame"><header><div class="t"><div class="m" style="font-size:12px;color:var(--dim)">DWG NO. 001 · 시안 예시 · 가상의 인테리어 업체 「결」</div><h1>방을 눌러<br>공사 범위를 그리세요</h1></div>
 <div class="tb m"><div><span>PROJECT</span><span>견적 시안</span></div><div><span>SCALE</span><span>1 : 50</span></div><div><span>UNIT</span><span>만 원 · 예시</span></div><div><span>DATE</span><span>2026.12.21</span></div></div></header>
 
@@ -73,6 +73,7 @@ tfoot td{font-weight:800;color:#fff}
 </style><script>
 // 옆으로 넘기기: 넘김 버튼과 '현재/전체' 표시. 캐러셀이 꺼진 화면(PC 격자 등)에서는 버튼을 숨김
 function swipeInit(){document.querySelectorAll('[data-sw]').forEach(sw=>{const nav=sw.nextElementSibling;if(!nav||!nav.classList.contains('sw-nav'))return;
+  if(!sw.hasAttribute('tabindex')){sw.tabIndex=0;sw.setAttribute('role','region');const h=(sw.closest('section')||document).querySelector('h2');sw.setAttribute('aria-label',(h?h.textContent:'목록')+' 옆으로 넘기기');sw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nav.querySelector('.sw-n').click()}else if(e.key==='ArrowLeft'){e.preventDefault();nav.querySelector('.sw-p').click()}})}
   const items=()=>[...sw.children].filter(c=>!c.hidden&&c.offsetParent!==null),step=()=>{const it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:sw.clientWidth};
   const upd=()=>{const on=getComputedStyle(sw).overflowX==='auto',it=items(),st=step()||1,per=Math.max(1,Math.round(sw.clientWidth/st)),n=it.length,i=Math.min(n,Math.round(sw.scrollLeft/st)+1);
     nav.classList.toggle('solo',!on||n<=per);nav.querySelector('.sw-cnt').innerHTML='<b>'+Math.min(n,i+per-1)+'</b> / '+n;
@@ -140,7 +141,7 @@ swipeInit();
 <div class="sw-nav"><span class="sw-cnt"></span><button type="button" class="sw-p" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sw-n" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 
 <section class="sec"><h2>06 · 마감 등급 비교 <span class="m">GRADE SPEC</span></h2><p class="lead">위 계산기에서 고른 등급이 표에서 강조돼요. 자재 이름과 단가 배수는 예시입니다.</p>
-<table class="gt" id="ixg"><thead><tr><th></th><th data-c="0">실속</th><th data-c="1">표준</th><th data-c="2">프리미엄</th></tr></thead><tbody>
+<table class="gt" id="ixg"><thead><tr><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">항목</span></th><th data-c="0">실속</th><th data-c="1">표준</th><th data-c="2">프리미엄</th></tr></thead><tbody>
 <tr><td>바닥</td><td data-c="0">강화마루</td><td data-c="1">원목마루</td><td data-c="2">헤링본 원목</td></tr>
 <tr><td>벽</td><td data-c="0">실크 벽지</td><td data-c="1">합지와 포인트 도장</td><td data-c="2">전체 도장과 수입 벽지</td></tr>
 <tr><td>주방 상판</td><td data-c="0">인조대리석</td><td data-c="1">엔지니어드스톤</td><td data-c="2">세라믹</td></tr>
@@ -213,11 +214,22 @@ $('go').onclick=()=>{$('done').style.display='block';$('done').textContent=`${$(
 body{padding-bottom:84px}
 @media(max-width:700px){.xq .r{grid-template-columns:1fr;gap:6px;padding:18px 0}.xb{bottom:0;width:100%;padding:10px 12px 10px 16px;border-radius:0;gap:12px}.xb .xl{font-size:18px}.xb .xs{display:none}.xb button{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.xb{transition:none}}
-</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><p class="k">이런 불편, 이 화면이 풀어 드립니다</p><h2>이런 적 있으셨다면</h2><ul><li>견적을 받으려면 먼저 방문 약속부터 잡아야 한다</li><li>총액만 있고 어느 공정에 얼마가 드는지 알 수 없다</li><li>어디까지 포함인지 몰라 업체끼리 비교가 안 된다</li></ul></div><p class="k">FAQ — 상담 신청 전에</p><h2>방문 상담 전에 확인할 것</h2><div class="qa"><div class="r"><b>방문 상담은 비용이 드나요?</b><p>무료예요. 실측과 상담까지는 비용이 없고, 계약 전에는 어떤 결제도 하지 않아요.</p></div><div class="r"><b>도면 견적과 실제가 다르면요?</b><p>이 화면은 평수와 등급으로 계산한 범위예요. 실측 뒤 공정별 확정 견적서를 드리고, 숫자가 바뀐 이유를 항목마다 적어 드려요.</p></div><div class="r"><b>공사 중에 추가 비용이 생기나요?</b><p>견적서에 없는 공정은 승인 전에는 시작하지 않아요. 추가가 생기면 금액과 이유를 먼저 보내 드립니다.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 도배 한 칸, 전등 교체 같은 소규모 수리는 동네 시공 업체가 더 빠르고 저렴해요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
-<div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">우리 집 공사, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
+</style><section class="xq" aria-label="주문 전 확인"><div class="sy"><h2>이런 적 있으셨다면</h2><ul><li>견적을 받으려면 먼저 방문 약속부터 잡아야 한다</li><li>총액만 있고 어느 공정에 얼마가 드는지 알 수 없다</li><li>어디까지 포함인지 몰라 업체끼리 비교가 안 된다</li></ul></div><h2>방문 상담 전에 확인할 것</h2><div class="qa"><div class="r"><b>방문 상담은 비용이 드나요?</b><p>무료예요. 실측과 상담까지는 비용이 없고, 계약 전에는 어떤 결제도 하지 않아요.</p></div><div class="r"><b>도면 견적과 실제가 다르면요?</b><p>이 화면은 평수와 등급으로 계산한 범위예요. 실측 뒤 공정별 확정 견적서를 드리고, 숫자가 바뀐 이유를 항목마다 적어 드려요.</p></div><div class="r"><b>공사 중에 추가 비용이 생기나요?</b><p>견적서에 없는 공정은 승인 전에는 시작하지 않아요. 추가가 생기면 금액과 이유를 먼저 보내 드립니다.</p></div></div><p class="no"><b>이런 분께는 안 맞습니다.</b> 도배 한 칸, 전등 교체 같은 소규모 수리는 동네 시공 업체가 더 빠르고 저렴해요.</p><p class="ex">위 안내는 시안용 예시 문구이며, 가상 업체의 정책입니다.</p></section>
+</main><div class="xb" id="xb" role="region" aria-label="주문 바"><div class="tx"><span class="xh">우리 집 공사, 얼마일까?</span><span class="xl"></span><span class="xs"></span></div><button type="button"></button></div><script>(function(){var q=function(s){return document.querySelector(s)},bar=q('#xb'),L=bar.querySelector('.xl'),S=bar.querySelector('.xs'),B=bar.querySelector('button');
 function st(){try{return {l:q('#tot').textContent,s:q('#rng').textContent,b:'방문 상담 신청'}}catch(e){return null}}
 function vis(s){var e=q(s);if(!e)return false;var r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-60&&r.bottom>60}
 function tick(){var r=st();if(!r)return;if(L.textContent!==r.l)L.textContent=r.l;if(S.textContent!==r.s)S.textContent=r.s;if(B.textContent!==r.b)B.textContent=r.b;
 var hide=["#go","#ixf"].some(vis)||(q('.xq .qa').getBoundingClientRect().top<innerHeight*.9);bar.classList.toggle('on',scrollY>240&&!hide)}
 B.onclick=function(){q('#go').click();q('#done').scrollIntoView({block:'center',behavior:'smooth'})};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--></body></html>
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);setInterval(tick,300);tick()})()</script><!--/xq--><!--tt--><style>main button:not(.sw-p):not(.sw-n),main select,main input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><style>form .er{margin:8px 0 0;font-weight:700;font-size:14px;color:#c2243f}form .pv{margin:12px 0 0;font-size:13px;opacity:.75;line-height:1.6;grid-column:1/-1}</style>
+<script>
+(function(){
+document.querySelectorAll('form').forEach(function(f){
+var c=f.querySelector('input[placeholder*="전화"]');if(!c)return;
+var er=document.createElement('p');er.className='er';er.setAttribute('role','alert');er.style.gridColumn='1/-1';
+var pv=document.createElement('p');pv.className='pv';pv.textContent='연락처는 상담 연락에만 쓰고, 상담이 끝나면 지워요(예시 문구). 시안 화면이라 입력한 내용은 어디에도 저장되거나 전송되지 않아요.';
+var b=f.querySelector('button[type=submit]');b.after(er);er.after(pv);c.autocomplete='tel';
+f.addEventListener('submit',function(e){var v=c.value.trim(),ok=/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g,''))||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+if(!ok){e.preventDefault();e.stopImmediatePropagation();er.textContent='연락처 형식이 맞는지 확인해 주세요. 예: 010-0000-0000 또는 name@example.com';c.focus()}else er.textContent=''},true)})})();
+</script>
+<!--/tt--></body></html>
