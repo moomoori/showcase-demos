@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moomoori.github.io/showcase-demos/showcase/sitemap.xml

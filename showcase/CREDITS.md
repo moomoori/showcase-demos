@@ -1,0 +1,64 @@
+# 사진 출처 (Unsplash License: 상업적 이용 무료, 출처 표기 의무 없음) - 2026-12-23 내려받음
+
+- 01-1.webp | Olena Bohovyk | https://unsplash.com/photos/woman-wearing-red-long-sleeved-shirt-beside-wall-XttWKETqCCQ | woman wearing red long-sleeved shirt beside wall
+- 01-2.webp | Farhad Ibrahimzade | https://unsplash.com/photos/a-woman-cutting-another-womans-hair-with-scissors-V2HDOQTJh3o | a woman cutting another woman's hair with scissors
+- 01-3.webp | Giorgio Trovato | https://unsplash.com/photos/woman-in-white-shirt-standing-near-black-leather-chairs-OKXwmdbdXkk | woman in white shirt standing near black leather chairs
+- 01-4.webp | Filipp Romanovski | https://unsplash.com/photos/woman-in-black-scoop-neck-shirt-CGKYNN3uuVo | woman in black scoop neck shirt
+- 02-1.webp | Aleks | https://unsplash.com/photos/woman-left-eye-Wude2F3CMss | woman left eye
+- 02-2.webp | Photo Tora | https://unsplash.com/photos/woman-in-white-shirt-covering-her-face-with-her-hand-_YbtbHrM-4g | woman in white shirt covering her face with her hand
+- 02-3.webp | engin akyurt | https://unsplash.com/photos/woman-lying-on-blue-towel-with-white-cream-on-face-g-m8EDc4X6Q | woman lying on blue towel with white cream on face
+- 02-4.webp | Ondrej Supitar | https://unsplash.com/photos/someone-is-applying-nail-polish-to-a-fingernail-6omaRd0IG2w | Someone is applying nail polish to a fingernail
+- 03-1.webp | Todd Trapani | https://unsplash.com/photos/a-black-and-white-photo-of-a-woman-with-long-hair-7pCUY-UoIQ0 | a black and white photo of a woman with long hair
+- 03-2.webp | Project 290 | https://unsplash.com/photos/grayscale-photo-of-woman-in-black-leather-jacket-O9PGFf7fDEI | grayscale photo of woman in black leather jacket
+- 03-3.webp | Kate Laine | https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-KZ3WG94zV38 | a pair of glasses sitting on top of a table
+- 03-4.webp | Emmanuel Acua | https://unsplash.com/photos/black-and-gray-microphone-stand-f3P6xfrj2P8 | black and gray microphone stand
+- 04-1.webp | Vitaly Gariev | https://unsplash.com/photos/students-talking-and-studying-in-a-lecture-hall-wAgfqXpYqug | Students talking and studying in a lecture hall
+- 04-2.webp | Centre for Ageing Better | https://unsplash.com/photos/a-person-writing-on-a-whiteboard-cPyO3GEYjZ4 | a person writing on a whiteboard
+- 04-3.webp | Maccy | https://unsplash.com/photos/people-sitting-inside-room-DJsbfCjhnJ4 | people sitting inside room
+- 05-1.webp | Thao LEE | https://unsplash.com/photos/woman-in-white-suit-jc9UD4JQFRQ | woman in white suit
+- 05-2.webp | Edvinas Ivanovas | https://unsplash.com/photos/a-group-of-people-in-a-gym-playing-a-game-of-karate-6xIMAcL6cdc | a group of people in a gym playing a game of karate
+- 05-3.webp | Ashima Pargal | https://unsplash.com/photos/man-in-white-button-up-shirt-and-green-necktie-o3KQX_VLhVY | man in white button up shirt and green necktie
+- 06-1.webp | Wes Hicks | https://unsplash.com/photos/man-wearing-headphones-while-sitting-on-chair-in-front-of-macbook-4-EeTnaC1S4 | man wearing headphones while sitting on chair in front of MacBook
+- 06-2.webp | Samantha Borges | https://unsplash.com/photos/macbook-pro-on-brown-wooden-table-q3zZHY5GHu0 | macbook pro on brown wooden table
+- 06-3.webp | Kelly Huang | https://unsplash.com/photos/black-video-camera-on-brown-wooden-table-2bZnaKfM2JA | black video camera on brown wooden table
+- 07-1.webp | Prydumano Design | https://unsplash.com/photos/a-living-room-with-a-large-green-couch-VZ2z8ozzy10 | A living room with a large green couch
+- 07-2.webp | Stefan Lehner | https://unsplash.com/photos/room-renovation-with-metal-support-poles-biRt6RXejuk | A room under renovation with metal support poles, debris, and tools on the floor
+- 07-3.webp | SPurno Animation Studio | https://unsplash.com/photos/a-modern-kitchen-with-a-bar-and-stools-80DAbtNfh4k | a modern kitchen with a bar and stools
+- 07-4.webp | Prydumano Design | https://unsplash.com/photos/a-modern-living-room-with-a-large-window-vIbxvHj9m9g | A modern living room with a large window
+- 08-1.webp | Toon Lambrechts | https://unsplash.com/photos/person-mopping-clinical-hallway-floor-0FTI9ceTUOc | A person in blue scrubs mopping a white floor in a clinical hallway
+- 08-2.webp | California Steam & Dry Carpet Cleaning | https://unsplash.com/photos/a-person-in-protective-suit-cleans-a-carpet-Ddzir2TCR2g | A person in protective suit cleans a carpet
+- 08-3.webp | CDC | https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-blue-denim-jeans-standing-beside-white-wooden-framed-glass-VRpjDw3WqqI | woman in white long sleeve shirt and blue denim jeans standing beside white wooden framed glass
+- 09-1.webp | Infinity Movers Cape Coral | https://unsplash.com/photos/a-truck-with-a-bunch-of-boxes-in-the-back-of-it-Jv1swO4FghI | a truck with a bunch of boxes in the back of it
+- 09-2.webp | Maxim Tolchinskiy | https://unsplash.com/photos/white-truck-parked-near-white-building-crHhZlES310 | white truck parked near white building
+- 09-3.webp | Michal Balog | https://unsplash.com/photos/brown-cardboard-boxes-on-brown-wooden-table-66NaCdBrkCs | brown cardboard boxes on brown wooden table
+- 10-1.webp | Timur Shakerzianov | https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo | a man working on a pipe in a wall
+- 10-2.webp | Toolmash Expo | https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk | Electrician testing electrical panel with multimeter
+- 10-3.webp | Nellie Adamyan | https://unsplash.com/photos/childs-hands-touching-an-outdoor-water-faucet-on-a-wall-jZd4X8z5xjc | Child's hands touching an outdoor water faucet on a wall
+- 11-1.webp | Urban Gyllström | https://unsplash.com/photos/chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ | chef pouring sauce over plated steak
+- 11-2.webp | Delightin Dee | https://unsplash.com/photos/stainless-steel-fork-on-white-ceramic-plate-gVvSNWuw6kQ | stainless steel fork on white ceramic plate
+- 11-3.webp | Alessio Dandi | https://unsplash.com/photos/brown-wooden-table-with-chairs-LusjIyLfZ70 | brown wooden table with chairs
+- 11-4.webp | Nima Naseri | https://unsplash.com/photos/a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A | a white plate topped with fish and vegetables
+- 12-1.webp | Angelo Pantazis | https://unsplash.com/photos/grilled-meat-on-black-grill-2-U0A2tNYhM | grilled meat on black grill
+- 12-2.webp | lee seunghyub | https://unsplash.com/photos/freshly-baked-loaves-of-bread-are-visible-fwW_uZAu610 | Freshly baked loaves of bread are visible
+- 12-3.webp | Kul Ponmongkolchat | https://unsplash.com/photos/baked-bread-lot-NlsFze9o7Ps | baked bread lot
+- 12-4.webp | Nikita Pishchugin | https://unsplash.com/photos/assortment-of-pastries-and-sandwiches-displayed-in-a-bakery-1nu32BGvE_c | Assortment of pastries and sandwiches displayed in a bakery
+- 13-1.webp | Rob Wicks | https://unsplash.com/photos/three-jars-of-honey-sit-on-a-table-BRbCU_8uGEQ | three jars of honey sit on a table
+- 13-2.webp | Georg Eiermann | https://unsplash.com/photos/a-shelf-filled-with-lots-of-jars-of-jam-CWinRsOwB8c | a shelf filled with lots of jars of jam
+- 13-3.webp | Petr | https://unsplash.com/photos/man-in-white-dress-shirt-holding-white-plastic-bag-RyrBhEwzsbI | man in white dress shirt holding white plastic bag
+- 14-1.webp | Jelifer Maniago | https://unsplash.com/photos/a-machine-that-is-cutting-a-piece-of-metal-8MBTn3Z71zI | a machine that is cutting a piece of metal
+- 14-2.webp | Mastars | https://unsplash.com/photos/silver-screw-driver-and-round-gold-coins-CKlMpMn28CA | silver screw driver and round gold coins
+- 14-3.webp | Homa Appliances | https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg | a large machine in a large building
+- 14-4.webp | Sven Daniel | https://unsplash.com/photos/metal-rod-machining-on-lathe-eaanLTG7TCU | A metal rod held in a lathe chuck being machined by a cutting tool
+- 15-1.webp | Daniel Miksha | https://unsplash.com/photos/cargo-ship-loaded-with-colorful-containers-at-a-busy-port-4ZornyPnGlA | Cargo ship loaded with colorful containers at a busy port
+- 15-2.webp | Cosmin Andrei Buzamat | https://unsplash.com/photos/stacked-colorful-shipping-containers-with-a-blue-crane-ZH-R-3DgVK8 | Stacked colorful shipping containers with a blue crane
+- 15-3.webp | AFINIS Group ® - AFINIS GASKET® Production | https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-pallets-OnbSOhz0oig | a large warehouse filled with lots of pallets
+- 16-1.webp | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y | Modern house exterior glows with lights
+- 16-2.webp | Salman Saqib | https://unsplash.com/photos/a-modern-house-with-a-pool-and-lounge-chairs-WaC-JFfF21M | a modern house with a pool and lounge chairs
+- 16-3.webp | Danilo Rios | https://unsplash.com/photos/a-living-room-with-a-large-window-AgK_XAqSbfk | a living room with a large window
+- 16-4.webp | Elliot Gouy | https://unsplash.com/photos/a-street-lined-with-wooden-buildings-under-a-cloudy-sky-cv3rLk4aNvc | a street lined with wooden buildings under a cloudy sky
+- 17-1.webp | Jakub Żerdzicki | https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4 | a person sitting at a desk with a calculator and a notebook
+- 17-2.webp | Gabrielle Henderson | https://unsplash.com/photos/woman-signing-on-white-printer-paper-beside-woman-about-to-touch-the-documents-HJckKnwCXxQ | woman signing on white printer paper beside woman about to touch the documents
+- 17-3.webp | Amy Hirschi | https://unsplash.com/photos/two-women-sitting-on-leather-chairs-in-front-of-table-K0c8ko3e6AA | two women sitting on leather chairs in front of table
+- 18-1.webp | Amélie Mourichon | https://unsplash.com/photos/person-writing-on-printing-paper-wusOJ-2uY6w | person writing on printing paper
+- 18-2.webp | FORTYTWO | https://unsplash.com/photos/person-holding-yellow-sticky-notes-MDu-53qRVr4 | person holding yellow sticky notes
+- 18-3.webp | Nathan Dumlao | https://unsplash.com/photos/yellow-sticky-notes-on-white-wall-zIgmSQdTIpA | yellow sticky notes on white wall
