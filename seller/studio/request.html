@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>제작 요청서 만들기 — ONPAGE 시안</title><meta name="description" content="업종, 목적, 디자인, 기능을 고르면 홈페이지 제작 요청서가 만들어집니다. 복사하거나 파일로 저장할 수 있고 외부로 전송되지 않습니다."><link rel="icon" href="data:,"><link rel="canonical" href="https://moomoori.github.io/showcase-demos/seller/studio/request.html"><meta property="og:type" content="website"><meta property="og:title" content="제작 요청서 만들기 — ONPAGE 시안"><meta property="og:description" content="업종, 목적, 디자인, 기능을 고르면 홈페이지 제작 요청서가 만들어집니다. 복사하거나 파일로 저장할 수 있고 외부로 전송되지 않습니다."><link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/pretendard.woff2"><link rel="stylesheet" href="../../fonts/fonts.css"><style>*{box-sizing:border-box;margin:0;padding:0}
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>제작 요청서 만들기 — ONPAGE 시안</title><meta name="description" content="업종, 목적, 디자인, 기능을 고르면 홈페이지 제작 요청서가 만들어집니다. 복사하거나 파일로 저장할 수 있고 외부로 전송되지 않습니다."><link rel="icon" href="data:,"><link rel="canonical" href="https://moomoori.github.io/showcase-demos/seller/studio/request.html"><meta property="og:type" content="website"><meta property="og:title" content="제작 요청서 만들기 — ONPAGE 시안"><meta property="og:description" content="업종, 목적, 디자인, 기능을 고르면 홈페이지 제작 요청서가 만들어집니다. 복사하거나 파일로 저장할 수 있고 외부로 전송되지 않습니다."><link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/pretendard.woff2"><link rel="stylesheet" href="../../fonts/fonts.css"><style>html.fw{visibility:hidden}</style><script>(function(){var d=document.documentElement;d.className+=" fw";var s=function(){d.className=d.className.replace(" fw","")};setTimeout(s,2500);(document.fonts&&document.fonts.load?Promise.all([document.fonts.load("400 16px Pretendard"),document.fonts.load("900 16px Pretendard")]):Promise.reject()).then(s,s)})()</script><noscript><style>html.fw{visibility:visible}</style></noscript><style>*{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.6 Pretendard,system-ui,sans-serif;background:#fff;color:#14161c;word-break:keep-all}
 img{max-width:100%;height:auto;display:block}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -14,6 +14,7 @@ h2{font-size:clamp(22px,2.8vw,34px);letter-spacing:-.04em;line-height:1.2;margin
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid #14161c;border-radius:10px;background:#14161c;color:#fff;font-weight:800;text-decoration:none}
 .btn.o{background:#fff;color:#14161c}
 footer{max-width:1160px;margin:0 auto;padding:20px 20px 32px;border-top:1px solid #dde0e8;font-size:14px;color:#4a5060}
+.sr{position:absolute;left:-9999px}
 </style><style>
 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:start;margin-top:20px}
 form{display:grid;gap:18px}fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:900;margin-bottom:8px}
@@ -22,22 +23,22 @@ form{display:grid;gap:18px}fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px
 .c{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid #c9cdd8;border-radius:10px;font-weight:700;cursor:pointer}.c input{width:20px;height:20px}.c:has(:checked){border-color:#2244ee;background:#eef1ff}
 .doc{position:sticky;top:12px;border:2px solid #14161c;background:#fff}
 .doc .t{padding:12px 16px;background:#ffe14d;font-weight:900;border-bottom:2px solid #14161c}
-#fm{min-height:900px}.doc pre{min-height:62vh;padding:16px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:500 15px/1.7 Pretendard,sans-serif;max-height:62vh;overflow:auto}
-.ac{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:2px solid #14161c}#st{padding:0 16px 12px;font-weight:800;color:#1b33c4;min-height:1.6em}
+.doc pre{min-height:62vh;padding:16px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:500 15px/1.7 Pretendard,sans-serif;max-height:62vh;overflow:auto}
+.send{padding:0 16px 16px;font-size:14px;font-weight:700}.ac{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:2px solid #14161c}#st{padding:0 16px 12px;font-weight:800;color:#1b33c4;min-height:1.6em}
 @media(max-width:860px){.g{grid-template-columns:1fr}.doc{position:static}.doc pre{max-height:none;min-height:520px}.two{grid-template-columns:1fr}}
-</style></head><body><aside aria-label="시안 안내"><p class="dm"><b>시안·데모</b> 접수·결제·전송은 일어나지 않습니다. 가게와 수치는 예시입니다.</p></aside><header class="hd"><a class="logo" href="index.html">ONPAGE</a><nav aria-label="쇼케이스 메뉴"><a href="index.html">전체 목록</a><a href="request.html" aria-current="page">제작 요청서</a><a href="guide.html">제작 범위·과정</a></nav></header>
+</style></head><body><aside aria-label="시안 안내"><p class="dm"><b>시안·데모</b> 접수·결제·전송은 없습니다. 가게와 수치는 예시이며 실제 연동은 별도 개발입니다.</p></aside><header class="hd"><a class="logo" href="index.html">ONPAGE</a><nav aria-label="쇼케이스 메뉴"><a href="index.html">전체 목록</a><a href="request.html" aria-current="page">제작 요청서</a><a href="guide.html">제작 범위·과정</a></nav></header>
 <main><h1>제작 요청서 만들기</h1><p class="lead">고른 내용이 오른쪽 요청서에 바로 적힙니다. 다른 시안에서 고른 값이 있으면 채워져 있습니다. 요청서는 전송되지 않으며, 복사하거나 파일로 저장해서 직접 보내는 방식입니다.</p>
 <div class="g"><form id="fm" onsubmit="return false">
 <div class="two"><label class="f">업종<select name="biz"></select></label><label class="f">상호명<input name="name" maxlength="30" placeholder="예: 새벽로스터리" autocomplete="off"></label></div>
 <div class="two"><label class="f">제작 목적<select name="goal"><option>주문 받기</option><option>예약 받기</option><option>문의·상담 받기</option><option>가게 알리기</option><option>반복 업무 줄이기</option></select></label><label class="f">선호 디자인<select name="style"><option>밝고 깔끔하게</option><option>크고 강렬하게</option><option>따뜻하게</option><option>어둡고 고급스럽게</option><option>상담하며 정하기</option></select></label></div>
-<label class="f">구성(패키지)<select name="plan"><option>STANDARD</option><option>DELUXE</option><option>PREMIUM</option></select></label>
+<div class="two"><label class="f">구성(패키지)<select name="plan"><option>STANDARD</option><option>DELUXE</option><option>PREMIUM</option></select></label><label class="f">예산 범위<select name="budget"><option value="0">아직 정하지 않음</option><option value="300000">30만 원 이하</option><option value="600000">60만 원 이하</option><option value="1000000">100만 원 이하</option></select></label></div><label class="f">사업 규모<select name="size"><option>혼자 운영</option><option>직원 2~4명</option><option>직원 5명 이상</option></select></label>
 <fieldset><legend>맞춤 기능 흐름 (개당 10만 원부터, PREMIUM은 1개 포함)</legend><div id="fl" style="display:contents"></div></fieldset>
-<fieldset><legend>추가 화면 (화면당 5만 원)</legend><div id="ex" style="display:contents"></div></fieldset>
+<fieldset><legend>추가 화면 (화면당 5만 원, DELUXE 4장·PREMIUM 8장까지는 구성에 포함)</legend><div id="ex" style="display:contents"></div></fieldset>
 <label class="f">그 밖의 서브 화면 수<input name="more" type="number" min="0" max="20" value="0" inputmode="numeric"></label>
 <p style="font-size:14px">서브 화면이 여러 장이면 DELUXE·PREMIUM 구성도 비교해 보세요. 적용 금액은 상담에서 확정합니다.</p><fieldset><legend>옵션</legend><div id="op" style="display:contents"></div></fieldset>
-<label class="f">참고 시안<select name="ref"><option value="">없음</option><option>B 인터랙티브 쇼룸</option><option>C 스마트 컨설턴트</option><option>E 전후 비교</option><option>F 문장 채우기</option><option>G 기능 영수증</option><option>H 24시간 비교</option><option>I 첫 화면 미리보기</option><option>J 마감 레이스</option><option>K 업종 카드</option></select></label>
+<label class="f">참고 시안<select name="ref"><option value="">없음</option><option>인터랙티브 쇼룸</option><option>스마트 컨설턴트</option><option>전후 비교 스튜디오</option><option>문장 채우기</option><option>기능 영수증</option><option>24시간 비교</option><option>첫 화면 미리보기</option><option>마감 레이스</option><option>업종별 활용 카드</option></select></label>
 <label class="f">추가 요청사항<textarea name="memo" rows="4" maxlength="600" placeholder="전화번호, 주소 같은 개인정보는 적지 마세요"></textarea></label></form>
-<section class="doc" aria-label="요청서 미리보기"><div class="t">데모 요청서 · 접수되지 않았습니다</div><pre id="out"></pre><div class="ac"><button type="button" class="btn" id="cp">복사하기</button><button type="button" class="btn o" id="sv">파일로 저장</button><button type="button" class="btn o" id="rs">처음으로</button></div><p id="st" role="status"></p></section></div></main>
+<section class="doc" aria-label="요청서 미리보기"><div class="t">데모 요청서 · 접수되지 않았습니다</div><pre id="out" tabindex="0"></pre><div class="ac"><button type="button" class="btn" id="cp">복사하기</button><button type="button" class="btn o" id="sv">파일로 저장</button><button type="button" class="btn o" id="rs">처음으로</button></div><p id="st" role="status"></p><div class="send" id="send"></div></section></div></main>
 <footer>입력한 내용은 이 브라우저 탭 안에서만 쓰이고 서버로 보내지 않습니다. 금액은 판매 안내 초안 기준의 예상치이며 최종 확정은 상담에서 합니다.</footer>
 <script>// 판매 안내 초안(2026-12-14 크몽 서비스 설명)의 조건. 최종 확정은 상담.
 var OP = {
@@ -50,6 +51,11 @@ var OP = {
   extra: ["주문 표 화면", "매출 대시보드 화면"],
   biz: ["카페", "필라테스", "케이크·빵집", "인테리어", "캠핑장", "세무·회계", "기타"]
 };
+// 접수 창구를 승인하면 여기에 주소를 넣는다(https 만). 비어 있으면 "연결 안 됨"으로 표시한다.
+OP.channel = "";
+// 측정 후보 이벤트. 지금은 화면 메모리에만 남고 저장·전송하지 않는다. 입력값은 담지 않는다.
+window.onpageEvents = [];
+function track(name) { window.onpageEvents.push({ name: name, at: Date.now() }); }
 </script><script>
 (function(){var f=document.getElementById("fm"),$=function(i){return document.getElementById(i)},won=function(n){return n.toLocaleString("ko-KR")+"원"};
 f.elements.biz.innerHTML=OP.biz.map(function(b){return"<option>"+b+"</option>"}).join("");
@@ -58,17 +64,20 @@ chk("fl","flow",OP.flows.map(function(x){return[x,x]}));chk("ex","extra",OP.extr
 var vals=function(n){return[].map.call(f.querySelectorAll("[name="+n+"]:checked"),function(x){return x.value})};
 function text(){var e=f.elements,pl=e.plan.value,P=OP.plans[pl],flow=vals("flow"),ex=vals("extra"),op=vals("opt"),more=Math.max(0,Math.min(20,Math.floor(+e.more.value||0)));
 var rows=[[pl+" 기본",P[0]]],free=pl=="PREMIUM"?1:0;
-flow.forEach(function(x,i){rows.push(["맞춤 기능: "+x,i<free?0:OP.flowPrice])});ex.forEach(function(x){rows.push(["추가 화면: "+x,OP.addScreen])});if(more)rows.push(["서브 화면 "+more+"장",more*OP.addScreen]);
+var room={STANDARD:0,DELUXE:4,PREMIUM:8}[pl];flow.forEach(function(x,i){rows.push(["맞춤 기능: "+x,i<free?0:OP.flowPrice])});ex.forEach(function(x){rows.push(["추가 화면: "+x,room>0?0:OP.addScreen]);if(room>0)room--});if(more)rows.push(["서브 화면 "+more+"장",Math.max(0,more-room)*OP.addScreen]);
 op.forEach(function(k){var o=OP.opts.filter(function(o){return o[0]==k})[0];rows.push([o[1],k=="source"&&pl=="PREMIUM"?0:o[2]])});
 var sum=rows.reduce(function(a,r){return a+r[1]},0);
-return["[데모 요청서] 홈페이지 시안 제작","","업종: "+e.biz.value,"상호명: "+(e.name.value.trim()||"(미정)"),"제작 목적: "+e.goal.value,"선호 디자인: "+e.style.value,"참고 시안: "+(e.ref.value||"없음"),"선택 구성: "+pl+" ("+P[1]+", 작업 "+P[2]+")","원하는 기능: "+(flow.concat(ex,op.map(function(k){return OP.opts.filter(function(o){return o[0]==k})[0][1]})).join(", ")||"기본 화면만"),"","예시 견적 (판매 안내 초안 기준, 확정 아님)"].concat(rows.map(function(r){return"- "+r[0]+": "+(r[1]?won(r[1]):"구성에 포함")}),["- 합계: "+won(sum)+"부터","","수정: 3회 포함. 시안 제작이며 실제 사이트 개발, 결제·회원 연동은 포함되지 않습니다.","추가 요청사항: "+(e.memo.value.trim()||"없음")]).join("\n")}
+return["[데모 요청서] 홈페이지 시안 제작","","업종: "+e.biz.value,"상호명: "+(e.name.value.trim()||"(미정)"),"제작 목적: "+e.goal.value,"선호 디자인: "+e.style.value,"사업 규모: "+e.size.value,"예산 범위: "+e.budget.options[e.budget.selectedIndex].text,"참고 시안: "+(e.ref.value||"없음"),"선택 구성: "+pl+" ("+P[1]+", 작업 "+P[2]+")","원하는 기능: "+(flow.concat(ex,op.map(function(k){return OP.opts.filter(function(o){return o[0]==k})[0][1]})).join(", ")||"기본 화면만"),"","예시 견적 (판매 안내 초안 기준, 확정 아님)"].concat(rows.map(function(r){return"- "+r[0]+": "+(r[1]?won(r[1]):"구성에 포함")}),["- 합계: "+won(sum)+"부터","","수정: 3회 포함. 시안 제작이며 실제 사이트 개발, 결제·회원 연동은 포함되지 않습니다.","추가 요청사항: "+(e.memo.value.trim()||"없음"),"","상담에서 확인할 것"],ask(e,sum,flow,ex).map(function(x){return"- "+x})).join("\n")}
+function ask(e,sum,flow,ex){var q=["최종 금액, 일정, 환불·계약 조건","사진과 문구를 누가 준비할지"],b=+e.budget.value;if(b&&sum>b)q.push("예상 금액이 예산을 "+won(sum-b)+" 넘음: 줄일 항목");if(flow.length)q.push("기능 흐름은 눌러 보는 시안이며 실제 접수 연결은 별도 개발");if(ex.length)q.push("표·대시보드는 예시 화면이며 실제 데이터 연동은 포함되지 않음");if(e.plan.value=="STANDARD"&&+e.more.value>1)q.push("화면이 여러 장이면 DELUXE 구성과 비교");return q}
 function up(){$("out").textContent=text();$("st").textContent=""}
 var def;function load(){var s={};try{s=JSON.parse(sessionStorage.getItem("onpage-req")||"{}")||{}}catch(e){}
-["biz","name","goal","style","plan","ref","memo","more"].forEach(function(k){var el=f.elements[k],v=s[k];if(v==null)return;if(el.tagName=="SELECT"){if([].some.call(el.options,function(o){return o.value==v}))el.value=v}else el.value=String(v).slice(0,600)});
+["biz","name","goal","style","plan","ref","memo","more","budget","size"].forEach(function(k){var el=f.elements[k],v=s[k];if(v==null)return;if(el.tagName=="SELECT"){if([].some.call(el.options,function(o){return o.value==v}))el.value=v}else el.value=String(v).slice(0,600)});
 ["flow","extra","opt"].forEach(function(n){[].forEach.call(f.querySelectorAll("[name="+n+"]"),function(x){x.checked=Array.isArray(s[n])&&s[n].indexOf(x.value)>-1})})}
 f.addEventListener("input",up);f.addEventListener("change",up);
-$("cp").onclick=function(){var t=text(),done=function(){$("st").textContent="복사했습니다. 보낼 곳에 직접 붙여 넣으세요."},fail=function(){var r=document.createRange();r.selectNodeContents($("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);$("st").textContent="자동 복사가 막혀 있습니다. 선택된 글을 복사해 주세요."};navigator.clipboard?navigator.clipboard.writeText(t).then(done,fail):fail()};
-$("sv").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text()],{type:"text/plain;charset=utf-8"}));a.download="홈페이지-제작-요청서-데모.txt";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);$("st").textContent="파일로 저장했습니다."};
+$("cp").onclick=function(){var t=text(),done=function(){track("request_copy");$("st").textContent="복사했습니다. 보낼 곳에 직접 붙여 넣으세요."},fail=function(){var r=document.createRange();r.selectNodeContents($("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);$("st").textContent="자동 복사가 막혀 있습니다. 선택된 글을 복사해 주세요."};navigator.clipboard?navigator.clipboard.writeText(t).then(done,fail):fail()};
+$("sv").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text()],{type:"text/plain;charset=utf-8"}));a.download="홈페이지-제작-요청서-데모.txt";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);track("request_save");$("st").textContent="파일로 저장했습니다."};
 $("rs").onclick=function(){try{sessionStorage.removeItem("onpage-req")}catch(e){}f.reset();up()};
+var started=false;f.addEventListener("input",function(){if(!started){started=true;track("request_start")}});
+if(/^https:\/\//.test(OP.channel)){var a=document.createElement("a");a.className="btn";a.href=OP.channel;a.target="_blank";a.rel="noopener";a.textContent="상담 창구 열기(요청서를 붙여 넣으세요)";a.onclick=function(){track("channel_click")};$("send").append(a)}else $("send").textContent="보낼 곳: 아직 연결된 접수 창구가 없습니다. 이 화면에서는 문의가 접수되지 않습니다.";
 load();up()})();
 </script></body></html>
