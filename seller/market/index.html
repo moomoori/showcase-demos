@@ -55,7 +55,7 @@ footer{padding:24px 20px calc(30px + env(safe-area-inset-bottom));font-size:14px
 COL={visit:"#c2185b",recruit:"#5b3df5",quote:"#d9530b",sell:"#1c7c54",b2b:"#0b4f8a",pro:"#394150"},
 EX={visit:"미용실 · 뷰티 · 스튜디오",recruit:"학원 · 체육관 · 온라인 강의",quote:"인테리어 · 청소 · 이사 · 설비",sell:"레스토랑 · 카페 · 식품",b2b:"제조 · 도매·무역",pro:"부동산 · 세무 · 컨설팅"},
 ORDER=["quote","visit","b2b","recruit","sell","pro"],cat="",goal="",byN=function(n){return P.filter(function(p){return p.n===n})[0]},
-img=function(p){return"img/"+p.f.replace(".html",".webp")},two=function(n){return(n<10?"0":"")+n};
+img=function(p){return M+"img/"+p.f.replace(".html",".webp")},two=function(n){return(n<10?"0":"")+n};
 $("cg").innerHTML=ORDER.map(function(k){var c=P.filter(function(p){return p.cat===k}).length;return'<button type="button" data-v="'+k+'" aria-pressed="false" style="--c:'+COL[k]+'"><i aria-hidden="true"></i><b>'+X.CATS[k]+"</b><small>"+EX[k]+" · "+c+"종</small></button>"}).join("");
 var featured=[7,1,14].map(byN);
 $("ft").innerHTML=featured.map(function(p){return'<a href="'+M+p.f+'" style="--c:'+COL[p.cat]+'"><img src="'+img(p)+'" alt="'+p.name+' 첫 화면" width="780" height="580"><div><b>'+p.name+"</b>"+p.why+"</div></a>"}).join("");
