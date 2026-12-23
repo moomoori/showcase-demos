@@ -12,12 +12,12 @@
 - 03-2.webp | Project 290 | https://unsplash.com/photos/grayscale-photo-of-woman-in-black-leather-jacket-O9PGFf7fDEI | grayscale photo of woman in black leather jacket
 - 03-3.webp | Kate Laine | https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-KZ3WG94zV38 | a pair of glasses sitting on top of a table
 - 03-4.webp | Emmanuel Acua | https://unsplash.com/photos/black-and-gray-microphone-stand-f3P6xfrj2P8 | black and gray microphone stand
-- 04-1.webp | Vitaly Gariev | https://unsplash.com/photos/students-talking-and-studying-in-a-lecture-hall-wAgfqXpYqug | Students talking and studying in a lecture hall
+- 04-1.webp | Fajar Herlambang STUDIO | https://unsplash.com/photos/students-are-taking-a-test-in-a-classroom-TmdrCRVDOnQ | Students are taking a test in a classroom
 - 04-2.webp | Centre for Ageing Better | https://unsplash.com/photos/a-person-writing-on-a-whiteboard-cPyO3GEYjZ4 | a person writing on a whiteboard
 - 04-3.webp | Maccy | https://unsplash.com/photos/people-sitting-inside-room-DJsbfCjhnJ4 | people sitting inside room
-- 05-1.webp | Thao LEE | https://unsplash.com/photos/woman-in-white-suit-jc9UD4JQFRQ | woman in white suit
-- 05-2.webp | Edvinas Ivanovas | https://unsplash.com/photos/a-group-of-people-in-a-gym-playing-a-game-of-karate-6xIMAcL6cdc | a group of people in a gym playing a game of karate
-- 05-3.webp | Ashima Pargal | https://unsplash.com/photos/man-in-white-button-up-shirt-and-green-necktie-o3KQX_VLhVY | man in white button up shirt and green necktie
+- 05-1.webp | Uriel Soberanes | https://unsplash.com/photos/man-doing-karate-stunts-on-gym-ngd2uo1eyZg | man doing karate stunts on gym
+- 05-2.webp | Mondo Generator | https://unsplash.com/photos/man-in-white-jersey-shirt-and-pants-DMnjM6coDy0 | man in white jersey shirt and pants
+- 05-3.webp | Thao LEE | https://unsplash.com/photos/man-standing-wearing-white-karate-gi-XS5C2AmDsLU | man standing wearing white karate gi
 - 06-1.webp | Wes Hicks | https://unsplash.com/photos/man-wearing-headphones-while-sitting-on-chair-in-front-of-macbook-4-EeTnaC1S4 | man wearing headphones while sitting on chair in front of MacBook
 - 06-2.webp | Samantha Borges | https://unsplash.com/photos/macbook-pro-on-brown-wooden-table-q3zZHY5GHu0 | macbook pro on brown wooden table
 - 06-3.webp | Kelly Huang | https://unsplash.com/photos/black-video-camera-on-brown-wooden-table-2bZnaKfM2JA | black video camera on brown wooden table
@@ -43,8 +43,8 @@
 - 12-3.webp | Kul Ponmongkolchat | https://unsplash.com/photos/baked-bread-lot-NlsFze9o7Ps | baked bread lot
 - 12-4.webp | Nikita Pishchugin | https://unsplash.com/photos/assortment-of-pastries-and-sandwiches-displayed-in-a-bakery-1nu32BGvE_c | Assortment of pastries and sandwiches displayed in a bakery
 - 13-1.webp | Rob Wicks | https://unsplash.com/photos/three-jars-of-honey-sit-on-a-table-BRbCU_8uGEQ | three jars of honey sit on a table
-- 13-2.webp | Georg Eiermann | https://unsplash.com/photos/a-shelf-filled-with-lots-of-jars-of-jam-CWinRsOwB8c | a shelf filled with lots of jars of jam
-- 13-3.webp | Petr | https://unsplash.com/photos/man-in-white-dress-shirt-holding-white-plastic-bag-RyrBhEwzsbI | man in white dress shirt holding white plastic bag
+- 13-2.webp | Rob Wicks | https://unsplash.com/photos/a-pot-filled-with-food-sitting-on-top-of-a-stove-ylAi3Fr3mO0 | a pot filled with food sitting on top of a stove
+- 13-3.webp | Jametlene Reskp | https://unsplash.com/photos/a-wooden-spoon-in-a-bowl-of-red-liquid-aWGiy9_p-X4 | a wooden spoon in a bowl of red liquid
 - 14-1.webp | Jelifer Maniago | https://unsplash.com/photos/a-machine-that-is-cutting-a-piece-of-metal-8MBTn3Z71zI | a machine that is cutting a piece of metal
 - 14-2.webp | Mastars | https://unsplash.com/photos/silver-screw-driver-and-round-gold-coins-CKlMpMn28CA | silver screw driver and round gold coins
 - 14-3.webp | Homa Appliances | https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg | a large machine in a large building
