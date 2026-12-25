@@ -14,7 +14,7 @@
 - 03-4.webp | Emmanuel Acua | https://unsplash.com/photos/black-and-gray-microphone-stand-f3P6xfrj2P8 | black and gray microphone stand
 - 04-1.webp | Fajar Herlambang STUDIO | https://unsplash.com/photos/students-are-taking-a-test-in-a-classroom-TmdrCRVDOnQ | Students are taking a test in a classroom
 - 04-2.webp | Centre for Ageing Better | https://unsplash.com/photos/a-person-writing-on-a-whiteboard-cPyO3GEYjZ4 | a person writing on a whiteboard
-- 04-3.webp | Maccy | https://unsplash.com/photos/people-sitting-inside-room-DJsbfCjhnJ4 | people sitting inside room
+- 04-3.webp | Darklanlan | https://commons.wikimedia.org/wiki/File:Classroom2.jpg | Classroom2 (CC0)
 - 05-1.webp | Uriel Soberanes | https://unsplash.com/photos/man-doing-karate-stunts-on-gym-ngd2uo1eyZg | man doing karate stunts on gym
 - 05-2.webp | Mondo Generator | https://unsplash.com/photos/man-in-white-jersey-shirt-and-pants-DMnjM6coDy0 | man in white jersey shirt and pants
 - 05-3.webp | Thao LEE | https://unsplash.com/photos/man-standing-wearing-white-karate-gi-XS5C2AmDsLU | man standing wearing white karate gi
@@ -38,10 +38,10 @@
 - 11-2.webp | Delightin Dee | https://unsplash.com/photos/stainless-steel-fork-on-white-ceramic-plate-gVvSNWuw6kQ | stainless steel fork on white ceramic plate
 - 11-3.webp | Alessio Dandi | https://unsplash.com/photos/brown-wooden-table-with-chairs-LusjIyLfZ70 | brown wooden table with chairs
 - 11-4.webp | Nima Naseri | https://unsplash.com/photos/a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A | a white plate topped with fish and vegetables
-- 12-1.webp | Angelo Pantazis | https://unsplash.com/photos/grilled-meat-on-black-grill-2-U0A2tNYhM | grilled meat on black grill
+- 12-1.webp | Redd Francisco | https://unsplash.com/photos/5HC8MhpE7dA | almond croissants on a marble tray
 - 12-2.webp | lee seunghyub | https://unsplash.com/photos/freshly-baked-loaves-of-bread-are-visible-fwW_uZAu610 | Freshly baked loaves of bread are visible
 - 12-3.webp | Kul Ponmongkolchat | https://unsplash.com/photos/baked-bread-lot-NlsFze9o7Ps | baked bread lot
-- 12-4.webp | Nikita Pishchugin | https://unsplash.com/photos/assortment-of-pastries-and-sandwiches-displayed-in-a-bakery-1nu32BGvE_c | Assortment of pastries and sandwiches displayed in a bakery
+- 12-4.webp | Pille R. Priske | https://unsplash.com/photos/U0PiIS4Uvkc | chickpea salad sandwich on seeded bread
 - 13-1.webp | Rob Wicks | https://unsplash.com/photos/three-jars-of-honey-sit-on-a-table-BRbCU_8uGEQ | three jars of honey sit on a table
 - 13-2.webp | Rob Wicks | https://unsplash.com/photos/a-pot-filled-with-food-sitting-on-top-of-a-stove-ylAi3Fr3mO0 | a pot filled with food sitting on top of a stove
 - 13-3.webp | Jametlene Reskp | https://unsplash.com/photos/a-wooden-spoon-in-a-bowl-of-red-liquid-aWGiy9_p-X4 | a wooden spoon in a bowl of red liquid
@@ -62,3 +62,74 @@
 - 18-1.webp | Amélie Mourichon | https://unsplash.com/photos/person-writing-on-printing-paper-wusOJ-2uY6w | person writing on printing paper
 - 18-2.webp | FORTYTWO | https://unsplash.com/photos/person-holding-yellow-sticky-notes-MDu-53qRVr4 | person holding yellow sticky notes
 - 18-3.webp | Nathan Dumlao | https://unsplash.com/photos/yellow-sticky-notes-on-white-wall-zIgmSQdTIpA | yellow sticky notes on white wall
+- 04-4.webp | blue sky | https://unsplash.com/photos/two-colleagues-discussing-work-at-a-table-XJ0afa1D6ZU | Two colleagues discussing work at a table
+- 05-4.webp | Lance Cpl. Frederick J. Coleman | https://commons.wikimedia.org/wiki/File:USMC-02644.jpg | USMC-02644 (Public domain) · 얼굴이 나오지 않게 잘라 씀
+- 05-5.webp | Camila Sanabria | https://unsplash.com/photos/girl-wearing-karate-gi-sitting-on-pink-puzzle-mat-42f0omhWez4 | girl wearing karate gi sitting on pink puzzle mat · 얼굴이 나오지 않게 잘라 씀
+- 10-4.webp | Joel Muniz | https://unsplash.com/photos/L5sEqpQukJI | technician servicing an outdoor air conditioner unit
+- 10-5.webp | Illia Horokhovsky | https://unsplash.com/photos/SJnak9YYFWU | white air conditioner mounted on a wall
+- 10-6.webp | Tekton | https://unsplash.com/photos/EcE9dFfXwwE | gray toolbox filled with hand tools
+- 10-7.webp | Ticka Kao | https://unsplash.com/photos/1KNFO2dpoiM | outdoor air conditioner unit on the side of a building
+- 11-5.webp | Jon Fell | https://unsplash.com/photos/USkjT6vED8A | seared scallops with croquette and pea shoots
+- 11-6.webp | Anna Przepiorka | https://unsplash.com/photos/GDsNK33sb_A | roasted rainbow carrots with feta cheese
+- 11-7.webp | Ionela Mat | https://unsplash.com/photos/AKKA80RmL34 | white plate with fruit and ice cream
+- 11-8.webp | Hayley Kim Studios | https://unsplash.com/photos/B-AfYMCrf-o | setting on a dark wooden table
+- 11-9.webp | Andreas Conrad (FrontRowSociety_net) | https://unsplash.com/photos/1t38JMgyjO8 | chefs plating a dish in a professional kitchen
+- 12-5.webp | Nam Quach | https://unsplash.com/photos/YzhCLuEUZsc | latte art coffee on a wooden tray
+- 12-6.webp | Jude Infantini | https://unsplash.com/photos/rYOqbTcGp1c | sliced whole grain bread
+- 12-7.webp | Sergio Arze | https://unsplash.com/photos/8JGA8LZv9i4 | multigrain loaf topped with oats
+- 12-8.webp | Ben Stein | https://unsplash.com/photos/NPYmhef4kX4 | a loaf of bread sitting on a counter
+- 01-5.webp | Felicia Varzari | https://unsplash.com/photos/young-woman-with-short-brown-hair-backlit-by-sun-Phz4l-BWJnY | Young woman with short brown hair backlit by sun
+- 01-6.webp | see plus | https://unsplash.com/photos/a-woman-in-a-white-dress-posing-for-a-picture-SeKz_7CAQYY | a woman in a white dress posing for a picture
+- 01-7.webp | Omid Armin | https://unsplash.com/photos/woman-in-blue-sleeveless-top-smiling-o0HLA4defew | woman in blue sleeveless top smiling
+- 01-8.webp | 光术 山影 | https://unsplash.com/photos/young-woman-with-long-brown-hair-in-profile-outdoors-P2R6MR_Qx3s | Young woman with long brown hair in profile outdoors
+- 01-9.webp | Imansyah Muhamad Putera | https://unsplash.com/photos/boys-face-close-up-photography-n4KewLKFOZw | boy's face close-up photography
+- 02-5.webp | Felicia Montenegro | https://unsplash.com/photos/a-womans-hand-holding-onto-a-pair-of-sunglasses-4Vp_eftTERA | a woman's hand holding onto a pair of sunglasses
+- 02-6.webp | Yosuke Ota | https://unsplash.com/photos/a-person-holding-a-cup-VWvTbDUwbUM | a person holding a cup
+- 02-7.webp | Shutter Speed | https://unsplash.com/photos/closed-eye-with-prominent-eyelashes-Hb2HLpl3s-c | Closed eye with prominent eyelashes
+- 02-8.webp | Adrian "Rosco" Stef | https://unsplash.com/photos/persons-brown-and-black-hair-5-97k05RtNU | persons brown and black hair
+- 02-9.webp | Frank Flores | https://unsplash.com/photos/a-close-up-of-a-person-with-a-cell-phone-8IWjJCcHNR4 | a close up of a person with a cell phone
+- 03-5.webp | Laurence Cruz | https://unsplash.com/photos/mens-blue-jacket-P7yvmajPvkM | men's blue jacket
+- 03-6.webp | Takashi Miyazaki | https://unsplash.com/photos/boy-in-red-crew-neck-shirt-8n-utUEVSEA | boy in red crew neck shirt
+- 03-7.webp | pmv chamara | https://unsplash.com/photos/a-table-topped-with-lots-of-different-types-of-cosmetics-ILhf4VsPn_w | a table topped with lots of different types of cosmetics
+- 03-8.webp | Hc Digital | https://unsplash.com/photos/black-and-white-music-stand-7L2h4zTYiNI | black and white music stand
+- 03-9.webp | William Thomas | https://unsplash.com/photos/black-canon-dslr-camera-beside-camera-lens-ny6tO4ItOEY | black Canon DSLR camera beside camera lens
+- 07-5.webp | Ibrar Tariq | https://unsplash.com/photos/modern-bathroom-with-double-sinks-freestanding-tub-and-wooden-accents-M6a_MWnHJd4 | Modern bathroom with double sinks, freestanding tub, and wooden accents
+- 07-6.webp | Juliana Morales Ramírez | https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-plant-in-the-corner-1_tx9_Hxv9E | a bedroom with a bed and a plant in the corner
+- 07-7.webp | 99.films | https://unsplash.com/photos/round-brown-wooden-tables-beside-black-leather-sofa-yr9l_xQPDL0 | round brown wooden tables beside black leather sofa
+- 07-8.webp | Nastuh Abootalebi | https://unsplash.com/photos/photo-of-dining-table-and-chairs-inside-room-eHD8Y1Znfpk | photo of dining table and chairs inside room
+- 07-9.webp | 07-1·07-3·07-4·07-5·07-7·07-8 원본에서 자재 부분만 잘라 모은 견본판 | (위 각 사진 주소) | material swatches cropped from the photos above
+- 08-4.webp | Aurum Gebäudereinigung Kassel | https://unsplash.com/photos/steam-cleaner-sanitizing-tiled-wall-in-bathroom-LB3y1u7h61c | Steam cleaner sanitizing tiled wall in bathroom
+- 08-5.webp | Lotus Design N Print | https://unsplash.com/photos/gray-stainless-steel-faucet--iQYdCr4EpE | gray stainless steel faucet
+- 위 01-5~01-9, 02-5~02-9, 03-5~03-9 는 2026-12-25 내려받음 (Unsplash License: 상업적 이용 무료, 출처 표기 의무 없음, Unsplash+ 아님)
+- 16-5.webp | Justin Schüler | https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg | Budapest Apartment (CC0, Wikimedia Commons, 2026-12-25 내려받음)
+- 16-6.webp | Naomi Hébert | https://commons.wikimedia.org/wiki/File:Kitchen_(Unsplash).jpg | Kitchen (CC0, Wikimedia Commons, 2026-12-25 내려받음)
+- 16-7.webp | chuttersnap | https://commons.wikimedia.org/wiki/File:Identical_Apartment_Units_(Unsplash).jpg | Identical Apartment Units (CC0, Wikimedia Commons, 2026-12-25 내려받음)
+- 16-8.webp | pepe nero | https://commons.wikimedia.org/wiki/File:Zen_Garden_(Unsplash).jpg | Zen Garden (CC0, Wikimedia Commons, 2026-12-25 내려받음)
+- 05-6.webp | Lance Cpl. Frederick J. Coleman | https://commons.wikimedia.org/wiki/File:USMC-02699.jpg | USMC-02699 (Public domain) · 얼굴이 나오지 않게 잘라 씀
+- 05-7.webp | Lance Cpl. Frederick J. Coleman | https://commons.wikimedia.org/wiki/File:USMC-02634.jpg | USMC-02634 (Public domain) · 얼굴이 나오지 않게 잘라 씀
+- 05-8.webp | Sgt. Robert Golden | https://commons.wikimedia.org/wiki/File:Kicking_it_with_champions_121002-A-LH369-006.jpg | Kicking it with champions 121002-A-LH369-006 (Public domain) · 얼굴이 나오지 않게 잘라 씀
+- 05-9.webp | Joceline Painho | https://unsplash.com/photos/a-pair-of-red-and-black-shoes-sitting-on-top-of-a-wooden-floor-n6rQRVxuuQo | a pair of red and black shoes sitting on top of a wooden floor
+- 08-6.webp | Navy Medicine (Public domain, 손과 손잡이 부분만 자름) | https://commons.wikimedia.org/wiki/File:200311-N-NI812-0009_(49679753253).jpg | hand wiping a glass door handle with a cloth
+- 12-9.webp | Anhelina Vasylyk | https://unsplash.com/photos/DmDxtByuaAI | raspberry-filled Danish pastry on parchment
+- 10-8.webp | Elimende Inagella | https://unsplash.com/photos/n2ZufifTbSo | water flowing from an old brass pipe
+- 10-9.webp | Mark Kats | https://unsplash.com/photos/ufo5IiRdqjc | circuit breakers in a white panel
+
+# 2026-12-25 교체분 (Wikimedia Commons, 분류·파일 페이지에서 라이선스 확인). 위의 01-2, 02-2, 02-5 줄은 이전 사진이라 더 쓰지 않음
+- 01-2.webp (교체) | JodyHongFilms | https://commons.wikimedia.org/wiki/File:Feel_The_Wind_(Unsplash).jpg | CC0 1.0 | 파란 산을 바라보는 긴 머리 뒷모습
+- 02-2.webp (교체) | chuttersnap | https://commons.wikimedia.org/wiki/File:Chuttersnap_2016-12-17_(Unsplash).jpg | CC0 1.0 | 포갠 두 손 (일부만 잘라 씀)
+- 02-5.webp (교체) | Jasminmaaroufi | https://commons.wikimedia.org/wiki/File:Biab_nagels.jpg | CC BY-SA 4.0 (저작자 표시 의무: 뷰티 화면에 표시함) | 빨간 네일 근접, WebP 변환
+- 10-7.webp 편집: 실외기 앞면의 상표판(한자)을 같은 면의 빈 부분으로 덮음 (2026-12-25)
+
+# 2026-12-25 뷰티 2차 교체 (Wikimedia Commons). 위의 02-4, 02-5 줄은 더 쓰지 않음
+- 02-0.webp | Unsplash 게시자 | https://commons.wikimedia.org/wiki/File:Crossed_hands_(Unsplash).jpg | CC0 1.0 | 가슴에 포갠 빨간 네일 (잘라 씀)
+- 02-4.webp (교체) | https://commons.wikimedia.org/wiki/File:Female_hands.jpg | Public domain | 흰 네일 두 손 (잘라 씀)
+- 02-5.webp (교체) | https://commons.wikimedia.org/wiki/File:Hands_in_the_spring_(Unsplash).jpg | CC0 1.0 | 꽃 위의 두 손
+
+# 2026-12-25 식품 예시 사진 (Wikimedia Commons, 960px 미리보기를 WebP 변환. 화면에 "예시 사진"으로 표기)
+- 13-4.webp | Ilj | https://commons.wikimedia.org/wiki/File:H%C3%A1zi_k%C3%A9sz%C3%ADt%C3%A9s%C5%B1_s%C3%A1rgabarack_lekv%C3%A1r.JPG | CC0 | 살구 잼 병 (현재 미사용: 식품 선반은 라벨만 씀)
+- 13-5.webp | Moonsun1981 | https://commons.wikimedia.org/wiki/File:Az-Strawberry_jam,_making_by_e-citizen_(moonsun1981).JPG | CC BY-SA 3.0 (저작자 표시: 식품 화면 선반 아래에 표시함) | 딸기 조림 (현재 미사용: 식품 선반은 라벨만 씀)
+- 13-6.webp | Drew Lietzow | https://commons.wikimedia.org/wiki/File:Korean_yuja_tea.jpg | Public domain | 유자차 (현재 미사용: 식품 선반은 라벨만 씀)
+- 13-7.webp | Miansari66 | https://commons.wikimedia.org/wiki/File:Fresh_Ginger.JPG | Public domain | 생강 (현재 미사용: 식품 선반은 라벨만 씀)
+- 13-8.webp | Dennis Klein | https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg | CC0 | 토마토 소스 (현재 미사용: 식품 선반은 라벨만 씀)
+- 13-9.webp | Flusel | https://commons.wikimedia.org/wiki/File:BasilkumPesto.jpg | Public domain | 바질 페스토 (현재 미사용: 식품 선반은 라벨만 씀)
+- 16-9.webp | Adbar | https://commons.wikimedia.org/wiki/File:Interior_of_a_traditional_Korean_house.JPG | Interior of a traditional Korean house (CC BY-SA 3.0, Wikimedia Commons, 960px·webp 변환, 2026-12-25 내려받음)
